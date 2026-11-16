@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import "./globals.css";
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Casamento Jair & Aimée • 24 de Outubro de 2025",
+  description:
+    "Portal oficial do casamento de Jair & Aimée: nossa história, curiosidades, lista de presentes e confirmação de presença (RSVP).",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="pt-BR"
+      className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
+    >
+      <body className="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col">
+        <SiteHeader />
+        <main className="flex-1 w-full bg-surface">{children}</main>
+        <SiteFooter />
+        <MobileBottomNav />
+      </body>
+    </html>
+  );
+}

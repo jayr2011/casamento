@@ -1,0 +1,135 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
+const SLIDES = [
+  {
+    chapter: "Capítulo 1",
+    title: "O Primeiro Encontro para Comer Poke",
+    description:
+      "Uma conversa leve sem hora para acabar, um prato compartilhado e a certeza de que ali nascia algo incomparável.",
+    image:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuA4LN45erZzaDgJu1d_b8I8kvLTsWdSZIi6Bv3o5GS2M5kzt3f32Q10LEMD0Ui2L6uhUa7B7QJ98Ocgu8F-KIv4ogVdEsjN6i2cGUtadj5CFCYA9z06HZwmHSe1nBfl05NfT1zCD33zEDXlrrB_zd1rnteqQiV-koFs-ihA3a8AGPN5LgrrXJKVTEYPnDXIwnM26V4Ruz5kUuPi4wbHnuMdqsogVrbNzUoB4Pl1Mhc7",
+  },
+  {
+    chapter: "Capítulo 2",
+    title: "O Primeiro Beijo no Mercado de São Braz",
+    description:
+      "O burburinho ao redor silenciou por um instante e o mundo inteiro se resumiu ao compasso do nosso abraço.",
+    image:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAp4Sw2aNMGVfU_g3IfAZNYejTiZmvfE6DIrPQ5yYBBCpT8LBgf3vxAhyAhC0-DxFzJeAlBGzuZqN_1YynDk2AtPFdU54LTFssEnNoL9zrxJTZupd4wSIeaJLDgWQ88bCjuR2Evu57nvH1TnHyrZpk91bAQyogiVcKXDf1KElbR04YXOInabNZ5i3hmAsDQyzoVh8CUXLLqw6rC8RdDqyAok0UQlTnw6LrARSO9xgav",
+  },
+  {
+    chapter: "Capítulo 3",
+    title: "O Pedido de Noivado",
+    description:
+      "Lágrimas de felicidade, um anel dourado e o sim mais seguro e apaixonado que já ecoou em nossos corações.",
+    image:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuD3DkZ9BpOoWZ4UBaEOfQ7idU8KOO0Npg8x5txWRQ0YB2U3i3MsOaobJCesOg_cXOF-Oc25bjZUbuUBL3pdVTOHcvlmkpqht_bVpsiurmC7U5vOQxVWijNQFAEYiHhiqBwtp-t4hwFeEWdE-szL5zSBOVSRTE9eVV-nj6e0d5aFNhfQLJO-WzwYPLrVdJkBMSbYHAPefZaD3jnf5rBLiXpnO83O-xAoGC6No7WIccH4",
+  },
+];
+
+export function StoryCarousel() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  function handlePrev() {
+    setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  }
+
+  function handleNext() {
+    setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+  }
+
+  return (
+    <Card
+      className="border-0 rounded-xl shadow-xl overflow-hidden p-4 sm:p-6 lg:p-8"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className="relative w-full overflow-hidden rounded-lg aspect-[4/3] sm:aspect-[21/9]">
+        {SLIDES.map((slide, index) => {
+          const isActive = index === currentSlide;
+          return (
+            <div
+              key={slide.chapter}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out flex flex-col justify-end ${
+                isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{ backgroundImage: `url('${slide.image}')` }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent" />
+              <div className="relative z-10 p-6 sm:p-10 max-w-3xl text-on-primary">
+                <span className="block font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary-fixed mb-2">
+                  {slide.chapter}
+                </span>
+                <h3 className="font-headline-md sm:font-headline-lg text-headline-md sm:text-headline-lg text-on-primary mb-2">
+                  {slide.title}
+                </h3>
+                <p className="font-body-md text-body-md text-on-primary/90 max-w-2xl line-clamp-2 sm:line-clamp-none">
+                  {slide.description}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+
+        <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 z-20 flex justify-between pointer-events-none">
+          <Button
+            type="button"
+            variant="icon"
+            size="icon"
+            aria-label="Foto anterior"
+            onClick={handlePrev}
+            className="pointer-events-auto bg-surface-container-lowest/80 backdrop-blur-md shadow-lg hover:bg-surface-container-lowest hover:scale-105 active:scale-95"
+          >
+            <ArrowLeft className="h-5 w-5" strokeWidth={1.5} />
+          </Button>
+          <Button
+            type="button"
+            variant="icon"
+            size="icon"
+            aria-label="Próxima foto"
+            onClick={handleNext}
+            className="pointer-events-auto bg-surface-container-lowest/80 backdrop-blur-md shadow-lg hover:bg-surface-container-lowest hover:scale-105 active:scale-95"
+          >
+            <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
+          </Button>
+        </div>
+
+        <div className="absolute bottom-4 right-6 z-20 flex items-center gap-2">
+          {SLIDES.map((slide, index) => {
+            const isActive = index === currentSlide;
+            return (
+              <button
+                key={slide.chapter}
+                type="button"
+                aria-label={`Slide ${index + 1}`}
+                onClick={() => setCurrentSlide(index)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "w-8 bg-on-primary"
+                    : "w-2 bg-on-primary/40 hover:bg-on-primary/80"
+                }`}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </Card>
+  );
+}
