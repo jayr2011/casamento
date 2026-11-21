@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Frown, Heart, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -269,17 +268,13 @@ export function GiftsCatalog() {
 
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
             <div className="relative flex-1 sm:w-64">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-on-surface-variant"
-                strokeWidth={1.5}
-              />
               <Input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar presente..."
                 aria-label="Buscar presente"
-                className="pl-10 rounded-xl bg-surface-container-lowest border-outline-variant/30 shadow-sm text-body-sm font-body-sm"
+                className="rounded-xl bg-surface-container-lowest border-outline-variant/30 shadow-sm text-body-sm font-body-sm"
               />
             </div>
 
@@ -385,10 +380,6 @@ export function GiftsCatalog() {
           </div>
         ) : (
           <div className="text-center py-16 flex flex-col items-center justify-center">
-            <Frown
-              className="h-12 w-12 text-outline mb-3"
-              strokeWidth={1.5}
-            />
             <h3 className="font-headline-sm text-headline-sm text-primary mb-1">
               Nenhum presente encontrado
             </h3>
@@ -509,16 +500,12 @@ export function GiftsCatalog() {
                       size="lg"
                       className="w-full py-3.5 h-auto uppercase tracking-wider font-semibold shadow-lg"
                     >
-                      <Heart className="h-4.5 w-4.5" strokeWidth={1.5} />
                       <span>Confirmar &amp; Ir para Pagamento</span>
                     </Button>
                   </div>
                 </form>
               ) : (
                 <div className="text-center py-6">
-                  <div className="w-16 h-16 rounded-full bg-secondary-container/80 text-secondary mx-auto flex items-center justify-center mb-4">
-                    <Check className="h-8 w-8" strokeWidth={1.75} />
-                  </div>
                   <h4 className="font-headline-md text-headline-md text-primary mb-2">
                     Muito Obrigado de Coração!
                   </h4>

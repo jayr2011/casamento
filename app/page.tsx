@@ -1,13 +1,4 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Compass,
-  Gift,
-  Heart,
-  QrCode,
-  Quote,
-} from "lucide-react";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { PixCopyBlock } from "@/components/PixCopyBlock";
 import { PixQrCode } from "@/components/PixQrCode";
@@ -87,10 +78,6 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
             <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
               <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-on-surface-variant mb-space-md">
-                <Heart
-                  className="h-4 w-4 text-secondary"
-                  strokeWidth={1.5}
-                />
                 <span>Bem-vindos ao nosso site</span>
               </div>
 
@@ -102,12 +89,8 @@ export default function HomePage() {
                 Jair &amp; Aimée
               </h1>
 
-              <div className="relative max-w-lg mb-space-lg">
-                <Quote
-                  className="h-7 w-7 absolute -top-3 -left-4 sm:-left-6 text-secondary-fixed opacity-60 select-none"
-                  strokeWidth={1.5}
-                />
-                <p className="font-headline-sm text-headline-sm text-on-surface-variant italic font-normal leading-relaxed pl-3">
+              <div className="max-w-lg mb-space-lg">
+                <p className="font-headline-sm text-headline-sm text-on-surface-variant italic font-normal leading-relaxed">
                   &ldquo;O amor não se vê com os olhos, mas com o coração.&rdquo;
                 </p>
               </div>
@@ -130,10 +113,6 @@ export default function HomePage() {
                 >
                   <Link href="/confirmacao-rsvp">
                     <span>Confirmar Presença (RSVP)</span>
-                    <CheckCircle2
-                      className="h-[18px] w-[18px]"
-                      strokeWidth={1.5}
-                    />
                   </Link>
                 </Button>
                 <Button
@@ -143,10 +122,6 @@ export default function HomePage() {
                   className="w-full sm:w-auto"
                 >
                   <Link href="/lista-de-presentes">
-                    <Gift
-                      className="h-[18px] w-[18px]"
-                      strokeWidth={1.5}
-                    />
                     <span>Ver Lista de Presentes</span>
                   </Link>
                 </Button>
@@ -211,7 +186,6 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-margin-mobile md:px-margin">
           <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-xl">
             <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-space-xs">
-              <Compass className="h-4 w-4 text-secondary" strokeWidth={1.5} />
               <span>Nosso Espaço</span>
             </div>
             <h2 className="font-headline-display text-headline-lg-mobile md:text-headline-display text-primary font-semibold tracking-tight">
@@ -255,10 +229,6 @@ export default function HomePage() {
                     >
                       <Link href={href}>
                         <span>{cta}</span>
-                        <ArrowRight
-                          className="h-[18px] w-[18px]"
-                          strokeWidth={1.5}
-                        />
                       </Link>
                     </Button>
                   </div>
@@ -276,7 +246,6 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
               <div className="lg:col-span-8">
                 <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-space-xs">
-                  <QrCode className="h-4 w-4" strokeWidth={1.5} />
                   <span>Contribuição Espontânea</span>
                 </div>
                 <h3 className="font-headline-md text-headline-md text-primary font-semibold mb-space-xs">

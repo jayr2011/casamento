@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Accordion = AccordionPrimitive.Root;
@@ -30,16 +29,12 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex flex-1 items-center justify-between py-5 px-6 text-left font-label-lg text-label-lg text-primary font-medium transition-all hover:text-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 cursor-pointer [&[data-state=open]>svg]:rotate-180",
+        "flex flex-1 items-center justify-between py-5 px-6 text-left font-label-lg text-label-lg text-primary font-medium transition-all hover:text-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 cursor-pointer",
         className
       )}
       {...props}
     >
       <span className="pr-4">{children}</span>
-      <ChevronDown
-        className="h-5 w-5 shrink-0 text-secondary transition-transform duration-300"
-        strokeWidth={1.5}
-      />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 ));

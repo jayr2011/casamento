@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Dialog = DialogPrimitive.Root;
@@ -42,9 +41,9 @@ const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Fechar janela"
-        className="absolute right-5 top-5 rounded-full p-1 text-on-surface-variant opacity-80 transition-colors hover:bg-surface-container hover:text-on-surface hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-secondary/50 cursor-pointer"
+        className="absolute right-5 top-5 rounded-full px-3 py-1.5 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant opacity-80 transition-colors hover:bg-surface-container hover:text-on-surface hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-secondary/50 cursor-pointer"
       >
-        <X className="h-5 w-5" strokeWidth={1.5} />
+        Fechar
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>

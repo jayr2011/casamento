@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCheck, Heart, HeartCrack } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -57,9 +57,6 @@ export function RsvpForm() {
   if (submitted) {
     return (
       <div className="flex flex-col items-center justify-center text-center py-12 px-6">
-        <div className="w-20 h-20 rounded-full bg-secondary-fixed/50 text-secondary flex items-center justify-center mb-6 shadow-md">
-          <Heart className="h-10 w-10 fill-secondary" strokeWidth={1.5} />
-        </div>
         <h3 className="font-headline-md text-headline-md text-primary mb-3">
           Obrigado pela sua resposta{fullName ? `, ${fullName}` : ""}!
         </h3>
@@ -166,10 +163,7 @@ export function RsvpForm() {
                 : "bg-surface-container-low border-transparent"
             )}
           >
-            <div className="flex items-center justify-between mb-2">
-              <div className="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
-                <CheckCheck className="h-[18px] w-[18px]" strokeWidth={1.75} />
-              </div>
+            <div className="flex items-center justify-end mb-2">
               <RadioGroupItem value="yes" id="attendance-yes" />
             </div>
             <span className="font-label-lg text-label-lg text-primary font-semibold">
@@ -189,10 +183,7 @@ export function RsvpForm() {
                 : "bg-surface-container-low border-transparent"
             )}
           >
-            <div className="flex items-center justify-between mb-2">
-              <div className="w-8 h-8 rounded-full bg-surface-dim text-on-surface-variant flex items-center justify-center">
-                <HeartCrack className="h-[18px] w-[18px]" strokeWidth={1.5} />
-              </div>
+            <div className="flex items-center justify-end mb-2">
               <RadioGroupItem value="no" id="attendance-no" />
             </div>
             <span className="font-label-lg text-label-lg text-primary font-semibold">

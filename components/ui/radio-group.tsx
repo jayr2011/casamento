@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-import { Circle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const RadioGroup = React.forwardRef<
@@ -24,15 +23,11 @@ const RadioGroupItem = React.forwardRef<
   <RadioGroupPrimitive.Item
     ref={ref}
     className={cn(
-      "aspect-square h-4 w-4 rounded-full border border-primary-container text-primary-container ring-offset-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
+      "aspect-square h-4 w-4 rounded-full border border-primary-container text-primary-container ring-offset-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer data-[state=checked]:bg-primary-container",
       className
     )}
     {...props}
-  >
-    <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
-      <Circle className="h-2.5 w-2.5 fill-primary-container text-primary-container" />
-    </RadioGroupPrimitive.Indicator>
-  </RadioGroupPrimitive.Item>
+  />
 ));
 RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName;
 

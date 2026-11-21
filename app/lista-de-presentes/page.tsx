@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Gift, Zap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { GiftsCatalog } from "@/components/GiftsCatalog";
@@ -23,7 +22,6 @@ export default function ListaDePresentesPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-4">
-                <Gift className="h-4 w-4 text-secondary" strokeWidth={1.5} />
                 <span>Lista de Presentes Oficial</span>
               </div>
               <h1 className="font-headline-display text-headline-display-mobile sm:text-headline-display text-primary tracking-tight mb-5">
@@ -84,7 +82,6 @@ export default function ListaDePresentesPage() {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 flex flex-col items-start">
               <div className="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary-fixed mb-4">
-                <Zap className="h-4 w-4" strokeWidth={1.5} />
                 <span>Sem taxas intermediárias</span>
               </div>
               <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary mb-4 leading-tight">

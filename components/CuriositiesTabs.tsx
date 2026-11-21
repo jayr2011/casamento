@@ -1,16 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import {
-  AlarmClock,
-  Check,
-  Clock,
-  Heart,
-  PlaneTakeoff,
-  SlidersHorizontal,
-  Utensils,
-  Vote,
-} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import {
   Select,
@@ -59,7 +49,6 @@ export function CuriositiesTabs() {
         <Card className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-0 p-6 sm:p-8 lg:p-12 rounded-2xl shadow-[0_4px_24px_-4px_rgba(41,16,12,0.06)]">
           <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
             <div className="inline-flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest font-bold">
-              <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
               Confissão Inesperada
             </div>
             <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
@@ -85,10 +74,7 @@ export function CuriositiesTabs() {
               </em>
               .
             </p>
-            <Card className="p-5 rounded-xl bg-surface-container border-0 shadow-none flex items-center gap-5 mt-4">
-              <div className="w-14 h-14 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-sm">
-                <Vote className="h-6 w-6" strokeWidth={1.5} />
-              </div>
+            <Card className="p-5 rounded-xl bg-surface-container border-0 shadow-none mt-4">
               <div className="flex flex-col">
                 <div className="flex items-baseline gap-2">
                   <span className="font-headline-sm text-headline-sm text-primary font-bold">
@@ -128,7 +114,6 @@ export function CuriositiesTabs() {
           </div>
           <div className="lg:col-span-7 flex flex-col justify-center space-y-5 order-1 lg:order-2">
             <div className="inline-flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest font-bold">
-              <Utensils className="h-[18px] w-[18px]" strokeWidth={1.5} />
               Gastronomia Afetiva
             </div>
             <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
@@ -148,11 +133,9 @@ export function CuriositiesTabs() {
             </p>
             <div className="flex flex-col gap-2 pt-2">
               <span className="inline-flex items-center gap-2 font-label-md text-label-md text-on-surface font-medium">
-                <Check className="h-4 w-4 text-secondary shrink-0" strokeWidth={1.75} />
                 Jair: Base de Arroz Branco &amp; Molho Tarê
               </span>
               <span className="inline-flex items-center gap-2 font-label-md text-label-md text-on-surface font-medium">
-                <Check className="h-4 w-4 text-secondary shrink-0" strokeWidth={1.75} />
                 Aimée: Mix de Folhas &amp; Extra Crisp de Couve
               </span>
             </div>
@@ -164,7 +147,6 @@ export function CuriositiesTabs() {
         <Card className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-0 p-6 sm:p-8 lg:p-12 rounded-2xl shadow-[0_4px_24px_-4px_rgba(41,16,12,0.06)]">
           <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
             <div className="inline-flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest font-bold">
-              <PlaneTakeoff className="h-[18px] w-[18px]" strokeWidth={1.5} />
               Próxima Parada
             </div>
             <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
@@ -224,7 +206,6 @@ export function CuriositiesTabs() {
           </div>
           <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
             <div className="inline-flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest font-bold">
-              <AlarmClock className="h-[18px] w-[18px]" strokeWidth={1.5} />
               A Dança do Relógio
             </div>
             <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
@@ -237,11 +218,7 @@ export function CuriositiesTabs() {
               pacientemente o brinco ideal ouvindo podcast.
             </p>
             <div className="space-y-3 pt-2">
-              <Card className="p-4 rounded-xl bg-surface-container border-0 shadow-none flex items-start gap-4">
-                <Clock
-                  className="h-5 w-5 text-primary-container mt-0.5 shrink-0"
-                  strokeWidth={1.5}
-                />
+              <Card className="p-4 rounded-xl bg-surface-container border-0 shadow-none">
                 <div>
                   <h3 className="font-label-lg text-label-lg text-primary font-bold">
                     A fórmula de paz
@@ -253,11 +230,7 @@ export function CuriositiesTabs() {
                   </p>
                 </div>
               </Card>
-              <Card className="p-4 rounded-xl bg-surface-container border-0 shadow-none flex items-start gap-4">
-                <SlidersHorizontal
-                  className="h-5 w-5 text-secondary mt-0.5 shrink-0"
-                  strokeWidth={1.5}
-                />
+              <Card className="p-4 rounded-xl bg-surface-container border-0 shadow-none">
                 <div>
                   <h3 className="font-label-lg text-label-lg text-primary font-bold">
                     Mania de temperatura

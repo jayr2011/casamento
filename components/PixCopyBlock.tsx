@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, KeyRound } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -53,7 +53,7 @@ export function PixCopyBlock({ variant = "light" }: PixCopyBlockProps) {
         </div>
         {copied ? (
           <p className="text-secondary-fixed font-label-sm text-label-sm mt-2 transition-all duration-300">
-            ✓ Chave PIX copiada com sucesso para a área de transferência!
+            Chave PIX copiada com sucesso para a área de transferência!
           </p>
         ) : null}
       </div>
@@ -63,10 +63,6 @@ export function PixCopyBlock({ variant = "light" }: PixCopyBlockProps) {
   return (
     <div className="bg-surface rounded-2xl p-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm shadow-sm max-w-lg">
       <div className="flex items-center gap-space-sm px-space-xs truncate w-full sm:w-auto">
-        <KeyRound
-          className="h-6 w-6 text-secondary shrink-0"
-          strokeWidth={1.5}
-        />
         <div className="truncate">
           <span className="block font-label-sm text-label-sm text-on-surface-variant">
             Chave PIX (E-mail):

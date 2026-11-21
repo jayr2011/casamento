@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -92,22 +91,22 @@ export function StoryCarousel() {
           <Button
             type="button"
             variant="icon"
-            size="icon"
+            size="pill"
             aria-label="Foto anterior"
             onClick={handlePrev}
-            className="pointer-events-auto bg-surface-container-lowest/80 backdrop-blur-md shadow-lg hover:bg-surface-container-lowest hover:scale-105 active:scale-95"
+            className="pointer-events-auto h-auto px-4 py-2 bg-surface-container-lowest/80 backdrop-blur-md shadow-lg hover:bg-surface-container-lowest hover:scale-105 active:scale-95 font-label-sm text-label-sm uppercase tracking-wider"
           >
-            <ArrowLeft className="h-5 w-5" strokeWidth={1.5} />
+            Anterior
           </Button>
           <Button
             type="button"
             variant="icon"
-            size="icon"
+            size="pill"
             aria-label="Próxima foto"
             onClick={handleNext}
-            className="pointer-events-auto bg-surface-container-lowest/80 backdrop-blur-md shadow-lg hover:bg-surface-container-lowest hover:scale-105 active:scale-95"
+            className="pointer-events-auto h-auto px-4 py-2 bg-surface-container-lowest/80 backdrop-blur-md shadow-lg hover:bg-surface-container-lowest hover:scale-105 active:scale-95 font-label-sm text-label-sm uppercase tracking-wider"
           >
-            <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
+            Próximo
           </Button>
         </div>
 

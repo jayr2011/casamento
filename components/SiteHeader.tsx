@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Gift, Heart, User } from "lucide-react";
+import { User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const NAV_ITEMS = [
@@ -21,16 +21,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,16,12,0.04)]">
-      <div className="bg-primary-container text-surface px-margin-mobile md:px-margin py-space-xs text-center flex items-center justify-center gap-space-sm font-label-sm text-label-sm uppercase tracking-widest">
-        <Heart
-          className="h-3.5 w-3.5 text-secondary-fixed fill-secondary-fixed"
-          strokeWidth={1.5}
-        />
+      <div className="bg-primary-container text-surface px-margin-mobile md:px-margin py-space-xs text-center font-label-sm text-label-sm uppercase tracking-widest">
         <span>24 de Outubro de 2025 • Quinta das Flores</span>
-        <Heart
-          className="h-3.5 w-3.5 text-secondary-fixed fill-secondary-fixed"
-          strokeWidth={1.5}
-        />
       </div>
 
       <div className="h-16 md:h-20 max-w-[1200px] mx-auto px-margin-mobile md:px-gutter flex items-center justify-between gap-space-md">
@@ -79,7 +71,6 @@ export function SiteHeader() {
             className="hidden sm:inline-flex h-auto py-2 px-4 font-label-md text-label-md tracking-wider uppercase shadow-[0_4px_16px_rgba(90,29,34,0.18)]"
           >
             <Link href="/lista-de-presentes">
-              <Gift className="h-[18px] w-[18px]" strokeWidth={1.5} />
               <span>Presentear os Noivos</span>
             </Link>
           </Button>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowLeft, ArrowRight, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -52,7 +51,6 @@ export function MomentsCarousel() {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
           <div className="inline-flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest font-bold mb-2">
-            <Camera className="h-4 w-4" strokeWidth={1.5} />
             Memórias Vivas
           </div>
           <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
@@ -64,20 +62,22 @@ export function MomentsCarousel() {
           <Button
             type="button"
             variant="icon"
-            size="icon"
+            size="pill"
             aria-label="Momento anterior"
             onClick={() => scrollByAmount(-360)}
+            className="h-auto px-4 py-2 font-label-sm text-label-sm uppercase tracking-wider"
           >
-            <ArrowLeft className="h-5 w-5" strokeWidth={1.5} />
+            Anterior
           </Button>
           <Button
             type="button"
             variant="icon"
-            size="icon"
+            size="pill"
             aria-label="Próximo momento"
             onClick={() => scrollByAmount(360)}
+            className="h-auto px-4 py-2 font-label-sm text-label-sm uppercase tracking-wider"
           >
-            <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
+            Próximo
           </Button>
         </div>
       </div>

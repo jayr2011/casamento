@@ -2,13 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  ArrowRight,
-  Award,
-  CheckCircle2,
-  HelpCircle,
-  XCircle,
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -159,7 +152,6 @@ export function CoupleQuiz() {
     <Card className="border-0 rounded-3xl p-6 sm:p-12 shadow-[0_8px_32px_-4px_rgba(41,16,12,0.06)] relative overflow-hidden">
       <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-3">
-          <HelpCircle className="h-4 w-4" strokeWidth={1.5} />
           <span>Quiz dos Convidados</span>
         </div>
         <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">
@@ -240,17 +232,6 @@ export function CoupleQuiz() {
               }`}
             >
               <div className="flex items-center gap-2 font-body-sm text-body-sm">
-                {selectedOption.isCorrect ? (
-                  <CheckCircle2
-                    className="h-5 w-5 text-secondary shrink-0"
-                    strokeWidth={1.5}
-                  />
-                ) : (
-                  <XCircle
-                    className="h-5 w-5 text-error shrink-0"
-                    strokeWidth={1.5}
-                  />
-                )}
                 <span>
                   {selectedOption.isCorrect ? (
                     <>
@@ -276,16 +257,12 @@ export function CoupleQuiz() {
                     ? "Próxima"
                     : "Ver Resultado"}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
               </Button>
             </div>
           ) : null}
         </div>
       ) : (
         <div className="flex flex-col items-center text-center py-6 space-y-6">
-          <div className="w-20 h-20 rounded-full bg-secondary-container flex items-center justify-center text-secondary shadow-inner">
-            <Award className="h-10 w-10" strokeWidth={1.5} />
-          </div>
           <div>
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">
               Resultado Concluído
