@@ -89,7 +89,7 @@ export function MomentsCarousel() {
         {MOMENTS.map((moment) => (
           <Card
             key={moment.title}
-            className="min-w-[280px] sm:min-w-[340px] md:min-w-[380px] border-0 rounded-2xl overflow-hidden shadow-sm flex flex-col shrink-0"
+            className="min-w-70 sm:min-w-85 md:min-w-95 border-0 rounded-2xl overflow-hidden shadow-sm flex flex-col shrink-0"
           >
             <div className="h-72 w-full overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}

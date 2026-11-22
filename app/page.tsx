@@ -73,8 +73,8 @@ export default function HomePage() {
     <div className="flex flex-col w-full">
       {/* HERO & WELCOME PORTAL SECTION */}
       <section className="relative w-full pt-8 pb-space-xl md:py-space-xl overflow-hidden bg-surface-container-low">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-secondary-fixed/25 via-surface to-surface pointer-events-none" />
-        <div className="relative max-w-[1200px] mx-auto px-margin-mobile md:px-margin">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-secondary-fixed/25 via-surface to-surface pointer-events-none" />
+        <div className="relative max-w-300 mx-auto px-margin-mobile md:px-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
             <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
               <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-on-surface-variant mb-space-md">
@@ -129,17 +129,17 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-[500px]">
-                <div className="absolute -inset-2 bg-gradient-to-tr from-secondary-fixed via-primary-container/20 to-transparent rounded-3xl blur-xl opacity-60" />
+              <div className="relative w-full max-w-125">
+                <div className="absolute -inset-2 bg-linear-to-tr from-secondary-fixed via-primary-container/20 to-transparent rounded-3xl blur-xl opacity-60" />
                 <Card className="relative bg-surface border-0 rounded-2xl p-space-sm shadow-xl overflow-hidden">
-                  <div className="relative w-full h-[360px] sm:h-[480px] rounded-xl overflow-hidden">
+                  <div className="relative w-full h-90 sm:h-120 rounded-xl overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={HERO_IMAGE_URL}
                       alt="Jair e Aimée"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-transparent to-transparent" />
                     <div className="absolute bottom-space-md left-space-md right-space-md text-surface">
                       <span className="block font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary-fixed mb-space-xs">
                         Ensaio dos Noivos
@@ -159,7 +159,7 @@ export default function HomePage() {
 
       {/* SECTION: INFORMAÇÕES ESSENCIAIS DO GRANDE DIA */}
       <section className="w-full py-space-xl bg-surface">
-        <div className="max-w-[1200px] mx-auto px-margin-mobile md:px-margin">
+        <div className="max-w-300 mx-auto px-margin-mobile md:px-margin">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
             {ESSENTIAL_INFO.map(({ label, title, description }) => (
               <Card
@@ -183,7 +183,7 @@ export default function HomePage() {
 
       {/* SECTION: EXPLORE NOSSO CASAMENTO */}
       <section className="w-full py-space-xl bg-surface-container-low">
-        <div className="max-w-[1200px] mx-auto px-margin-mobile md:px-margin">
+        <div className="max-w-300 mx-auto px-margin-mobile md:px-margin">
           <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-xl">
             <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-space-xs">
               <span>Nosso Espaço</span>
@@ -241,7 +241,7 @@ export default function HomePage() {
 
       {/* SECTION: BANNER DE AGRADECIMENTO & PIX DIRETO */}
       <section className="w-full py-space-xl bg-surface">
-        <div className="max-w-[1200px] mx-auto px-margin-mobile md:px-margin">
+        <div className="max-w-300 mx-auto px-margin-mobile md:px-margin">
           <Card className="w-full bg-surface-container-low rounded-3xl p-space-md md:p-space-xl shadow-sm relative overflow-hidden border border-outline-variant/30">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
               <div className="lg:col-span-8">

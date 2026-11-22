@@ -33,7 +33,7 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        "relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest text-on-surface shadow-lg",
+        "relative z-50 max-h-96 min-w-32 overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest text-on-surface shadow-lg",
         position === "popper" &&
           "data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
         className
@@ -45,7 +45,7 @@ const SelectContent = React.forwardRef<
         className={cn(
           "p-1.5",
           position === "popper" &&
-            "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+            "h-(--radix-select-trigger-height) w-full min-w-(--radix-select-trigger-width)"
         )}
       >
         {children}
@@ -62,7 +62,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-2 pl-3 pr-3 font-body-sm text-body-sm outline-none focus:bg-surface-container focus:text-primary data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[state=checked]:bg-surface-container data-[state=checked]:font-semibold",
+      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-2 pl-3 pr-3 font-body-sm text-body-sm outline-none focus:bg-surface-container focus:text-primary data-disabled:pointer-events-none data-disabled:opacity-50 data-[state=checked]:bg-surface-container data-[state=checked]:font-semibold",
       className
     )}
     {...props}

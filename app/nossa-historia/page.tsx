@@ -46,7 +46,7 @@ export default function NossaHistoriaPage() {
     <div className="flex flex-col w-full">
       {/* Top Intimate Hero Banner with Bleed */}
       <section className="relative w-full overflow-hidden bg-surface-container-low py-16 lg:py-24">
-        <div className="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(#bfb065_1px,transparent_1px)] [background-size:24px_24px]" />
+        <div className="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(#bfb065_1px,transparent_1px)] bg-size-[24px_24px]" />
         <div className="relative max-w-6xl mx-auto px-5 lg:px-12 flex flex-col items-center text-center">
           <span className="font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-4">
             Nossa Jornada • 2025 - Para Sempre
@@ -155,14 +155,14 @@ export default function NossaHistoriaPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          <div className="group relative rounded-xl overflow-hidden shadow-md md:col-span-2 md:row-span-2 aspect-[4/5] md:aspect-auto">
+          <div className="group relative rounded-xl overflow-hidden shadow-md md:col-span-2 md:row-span-2 aspect-4/5 md:aspect-auto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={FEATURE_PHOTO_URL}
               alt="Escapada de Final de Semana"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+            <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
             <div className="absolute bottom-6 left-6 right-6 text-on-primary">
               <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed block mb-1">
                 Nosso Paraíso
@@ -184,7 +184,7 @@ export default function NossaHistoriaPage() {
                 alt={photo.alt}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-linear-to-t from-primary/70 via-transparent to-transparent opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity" />
               <div className="absolute bottom-4 left-4 right-4 text-on-primary md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                 <span className="font-label-sm text-label-sm uppercase">
                   {photo.caption}

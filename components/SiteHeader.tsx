@@ -13,8 +13,6 @@ const NAV_ITEMS = [
   { href: "/confirmacao-rsvp", label: "Confirmação (RSVP)" },
 ];
 
-const MONOGRAM_URL =
-  "https://lh3.googleusercontent.com/aida/ALJJyrBT6v1QkE8-LRwFWNdaCEEXiovQNYdoVasyplDQt4LhsbYmpP7rQx03ALJ5TsfcOs0J11UQdJJdNuEKnS04Z4LonPzYP_CZpECIYQlKIVA5cddxRVf6oqzux9o1vFoSke77DtmtryiwwY0ABKMlNrETiAkEtsgjwAInrSt2Ms7dUTtXkNi6gon6BAg90DI9LaBMAK3wxlhKXb5LZl-FFvZ0GXM8FTBby779tQb323zNMA";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -25,7 +23,7 @@ export function SiteHeader() {
         <span>24 de Outubro de 2025 • Quinta das Flores</span>
       </div>
 
-      <div className="h-16 md:h-20 max-w-[1200px] mx-auto px-margin-mobile md:px-gutter flex items-center justify-between gap-space-md">
+      <div className="h-16 md:h-20 max-w-300 mx-auto px-margin-mobile md:px-gutter flex items-center justify-between gap-space-md">
         <Link href="/" className="flex items-center gap-space-sm group">
           <div className="flex flex-col items-start">
             <span className="font-headline-sm text-headline-sm text-primary tracking-tight font-medium group-hover:text-primary-container transition-colors">
@@ -81,7 +79,7 @@ export function SiteHeader() {
             className="w-8 h-8 shadow-sm"
           >
             <Link href="/confirmacao-rsvp" aria-label="Confirmação de Presença">
-              <User className="h-[18px] w-[18px]" strokeWidth={1.5} />
+              <User className="h-4.5 w-4.5" strokeWidth={1.5} />
             </Link>
           </Button>
         </div>

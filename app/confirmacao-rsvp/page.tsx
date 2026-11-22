@@ -94,7 +94,7 @@ export default function ConfirmacaoRsvpPage() {
                   alt="Jair & Aimée"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-on-primary">
                   <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary-fixed">
                     Comemoração Íntima

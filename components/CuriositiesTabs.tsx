@@ -91,7 +91,7 @@ export function CuriositiesTabs() {
               </div>
             </Card>
           </div>
-          <div className="lg:col-span-5 h-[320px] sm:h-[380px] rounded-xl overflow-hidden shadow-md">
+          <div className="lg:col-span-5 h-80 sm:h-95 rounded-xl overflow-hidden shadow-md">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbDplXJJhzFpbYFoyCSZ6S56-alR36pVnkgoPJDLz5m5-gKa6G3EZhZadxMB-IFwl600qFb2Rjuf6ou-sGTr6PV8bNB0wgxA1_cbix5L4P5F9s41gqqxyDNlFru9977cfhV9K-kMj2cn_HhGC8nguoKNrBVF1QZe9R8_6q3GQ5nZarYoh9pgp4FLPZvH_jjwKIeayCE7TQHxuAJQbA7CJM_yC-olI4BeOPUmgcEwQe"
@@ -104,7 +104,7 @@ export function CuriositiesTabs() {
 
       {activeTab === "poke" && (
         <Card className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-0 p-6 sm:p-8 lg:p-12 rounded-2xl shadow-[0_4px_24px_-4px_rgba(41,16,12,0.06)]">
-          <div className="lg:col-span-5 h-[320px] sm:h-[380px] rounded-xl overflow-hidden shadow-md order-2 lg:order-1">
+          <div className="lg:col-span-5 h-80 sm:h-95 rounded-xl overflow-hidden shadow-md order-2 lg:order-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuChxSZh_A6ZKEt2o_9biRsgEL6YgF--5CJUPzNjNqe6HRmQg4PV3bmi_zDD8ShTI18n4rG5OztcT0rntnzwEpO0RzvB90wxxwj_7VplJ28S0qhd4Cu0N6Du8RJ7CqZ2EClZXzhpxh1NAB-xMfk0j4qTnDCdLmQbIvd3hIGkX9W2BSynb2J9umF2Bq4DAKPXDKr4pFw6QTG4meSW3fpyg2Ut4On4NXbRDzfy1naHsKyH"
@@ -183,7 +183,7 @@ export function CuriositiesTabs() {
               ))}
             </div>
           </div>
-          <div className="lg:col-span-5 h-[320px] sm:h-[380px] rounded-xl overflow-hidden shadow-md">
+          <div className="lg:col-span-5 h-80 sm:h-95 rounded-xl overflow-hidden shadow-md">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs_cZlEtc6-TqM6xUrdSIeZlg56fiTT3U71CnE1E6XLlpoLnsF0uIH9nfo_HkBvOR4nKT312Y3xZUMeSJ1NqloGgtpEXC4MsHMGj93ZjiHzRR_t2wnldD554lpBWUfrxMwIdgz7WLbrFmi8gAJfxYmUmLAN2PybHsXil8XltugvgO_GvsKP5-kvEyclH2edaM_GZLP1FIH4YBIKX_sczIxyAJyfXeRwpNZubJfDAuL"
@@ -196,7 +196,7 @@ export function CuriositiesTabs() {
 
       {activeTab === "manias" && (
         <Card className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-0 p-6 sm:p-8 lg:p-12 rounded-2xl shadow-[0_4px_24px_-4px_rgba(41,16,12,0.06)]">
-          <div className="lg:col-span-5 h-[320px] sm:h-[380px] rounded-xl overflow-hidden shadow-md">
+          <div className="lg:col-span-5 h-80 sm:h-95 rounded-xl overflow-hidden shadow-md">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7qOaTdSAzIDGwK8IJNwCyYFXQCat8Luycl_ZgkZfYxZ3aNSs0MJ0pNfz9xmKovxyqG2XFE0Q-jSeZKLRjmvw-jR2qnexjJtlAbCfkfg8tdfja9i90OUTetQIMSl82yOMwMicFwtIHxcX85kbqXKegLvpSSh8wgyuj-4uhv_1KPEyqYiHqu9cYtEcmZ3sEGtlxDOoOwrVoe9_D_AvAVkSP3Ffyw_2jDWR7bza-odMw"

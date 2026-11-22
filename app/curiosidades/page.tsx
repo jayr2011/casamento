@@ -41,7 +41,7 @@ export default function CuriosidadesPage() {
               key={stat.label}
               className="bg-surface-container border-0 p-6 rounded-xl flex flex-col items-center text-center shadow-sm"
             >
-              <span className="font-headline-md text-headline-md text-primary font-serif">
+              <span className="font-headline-md text-headline-md text-primary">
                 {stat.value}
               </span>
               <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary mt-1">
@@ -74,7 +74,7 @@ export default function CuriosidadesPage() {
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim font-bold">
               Faça parte dessa história
             </span>
-            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-serif">
+            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg">
               Tem alguma memória engraçada com a gente?
             </h2>
             <p className="font-body-md text-body-md text-inverse-on-surface/80">

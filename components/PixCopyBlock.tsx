@@ -11,7 +11,7 @@ interface PixCopyBlockProps {
 
 const PIX_KEY = "casamento.jairyaimee@gmail.com";
 
-export function PixCopyBlock({ variant = "light" }: PixCopyBlockProps) {
+export function PixCopyBlock({ variant = "light" }: Readonly<PixCopyBlockProps>) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -44,9 +44,9 @@ export function PixCopyBlock({ variant = "light" }: PixCopyBlockProps) {
             className="h-10 px-5 rounded-lg bg-secondary text-on-primary tracking-wider uppercase hover:bg-secondary-fixed hover:text-on-secondary-fixed shrink-0"
           >
             {copied ? (
-              <Check className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              <Check className="h-4.5 w-4.5" strokeWidth={1.75} />
             ) : (
-              <Copy className="h-[18px] w-[18px]" strokeWidth={1.5} />
+              <Copy className="h-4.5 w-4.5" strokeWidth={1.5} />
             )}
             <span>{copied ? "Copiado!" : "Copiar Chave"}</span>
           </Button>
@@ -79,9 +79,9 @@ export function PixCopyBlock({ variant = "light" }: PixCopyBlockProps) {
         className="w-full sm:w-auto text-on-surface shrink-0"
       >
         {copied ? (
-          <Check className="h-[18px] w-[18px]" strokeWidth={1.75} />
+          <Check className="h-4.5 w-4.5" strokeWidth={1.75} />
         ) : (
-          <Copy className="h-[18px] w-[18px]" strokeWidth={1.5} />
+          <Copy className="h-4.5 w-4.5" strokeWidth={1.5} />
         )}
         <span>{copied ? "Copiado!" : "Copiar Chave"}</span>
       </Button>

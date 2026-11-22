@@ -57,7 +57,7 @@ export function StoryCarousel() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="relative w-full overflow-hidden rounded-lg aspect-[4/3] sm:aspect-[21/9]">
+      <div className="relative w-full overflow-hidden rounded-lg aspect-4/3 sm:aspect-21/9">
         {SLIDES.map((slide, index) => {
           const isActive = index === currentSlide;
           return (
@@ -71,7 +71,7 @@ export function StoryCarousel() {
                 className="absolute inset-0 bg-cover bg-center"
                 style={{ backgroundImage: `url('${slide.image}')` }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent" />
               <div className="relative z-10 p-6 sm:p-10 max-w-3xl text-on-primary">
                 <span className="block font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary-fixed mb-2">
                   {slide.chapter}

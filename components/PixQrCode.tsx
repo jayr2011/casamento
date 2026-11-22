@@ -18,7 +18,7 @@ export function PixQrCode({
   size = 168,
   title = "QR Code PIX",
   className,
-}: PixQrCodeProps) {
+}: Readonly<PixQrCodeProps>) {
   return (
     <QRCodeSVG
       value={value}

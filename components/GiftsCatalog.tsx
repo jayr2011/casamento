@@ -450,7 +450,7 @@ export function GiftsCatalog() {
                       <Select
                         value={String(quotaCount)}
                         onValueChange={(value) =>
-                          setQuotaCount(parseInt(value, 10))
+                          setQuotaCount(Number.parseInt(value, 10))
                         }
                       >
                         <SelectTrigger

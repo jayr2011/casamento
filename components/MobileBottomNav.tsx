@@ -31,8 +31,8 @@ export function MobileBottomNav() {
             aria-current={isActive ? "page" : undefined}
             className={
               isActive
-                ? "flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 px-2.5 rounded-xl text-primary-container font-semibold transition-colors"
-                : "flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 px-2.5 rounded-xl text-on-surface-variant hover:text-primary-container transition-colors"
+                ? "flex flex-col items-center justify-center min-w-11 min-h-11 py-1 px-2.5 rounded-xl text-primary-container font-semibold transition-colors"
+                : "flex flex-col items-center justify-center min-w-11 min-h-11 py-1 px-2.5 rounded-xl text-on-surface-variant hover:text-primary-container transition-colors"
             }
           >
             <div className="relative flex items-center justify-center">
