@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -27,6 +27,12 @@ export const metadata: Metadata = {
     "Portal oficial do casamento de Jair & Aimée: nossa história, curiosidades, lista de presentes e confirmação de presença (RSVP).",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,7 +46,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://lh3.googleusercontent.com" />
       </head>
-      <body className="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col">
+      <body className="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-dvh flex flex-col">
         <SiteHeader />
         <main className="flex-1 w-full bg-surface">{children}</main>
         <SiteFooter />

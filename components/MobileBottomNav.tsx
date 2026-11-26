@@ -18,7 +18,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegação mobile"
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-xl border-t border-surface-variant/40 px-2 py-1.5 flex items-center justify-around shadow-[0_-2px_16px_rgba(41,16,12,0.06)]"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-xl border-t border-surface-variant/40 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom,0px))] pl-[max(0.5rem,env(safe-area-inset-left,0px))] pr-[max(0.5rem,env(safe-area-inset-right,0px))] flex items-center justify-around shadow-[0_-2px_16px_rgba(41,16,12,0.06)]"
     >
       {MOBILE_NAV_ITEMS.map(({ href, label, Icon }) => {
         const isActive =

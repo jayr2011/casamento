@@ -19,7 +19,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,16,12,0.04)]">
-      <div className="bg-primary-container text-surface px-margin-mobile md:px-margin py-space-xs text-center font-label-sm text-label-sm uppercase tracking-widest">
+      <div className="bg-primary-container text-surface px-margin-mobile md:px-margin pb-space-xs pt-[max(var(--spacing-space-xs),env(safe-area-inset-top,0px))] text-center font-label-sm text-label-sm uppercase tracking-widest">
         <span>24 de Outubro de 2025 • Quinta das Flores</span>
       </div>
 
@@ -76,7 +76,7 @@ export function SiteHeader() {
             asChild
             variant="primary"
             size="icon"
-            className="w-8 h-8 shadow-sm"
+            className="shadow-sm"
           >
             <Link href="/confirmacao-rsvp" aria-label="Confirmação de Presença">
               <User className="h-4.5 w-4.5" strokeWidth={1.5} />

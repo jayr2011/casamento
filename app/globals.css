@@ -145,6 +145,17 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 7.5rem;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-bottom: 2rem;
+    }
+  }
+
   html,
   body {
     margin: 0;
@@ -152,9 +163,9 @@
   }
 
   body {
-    overscroll-behavior: none;
     background-color: var(--color-surface);
     color: var(--color-on-surface);
+    overflow-wrap: break-word;
   }
 }
 
@@ -201,4 +212,16 @@
 .defer-render-card {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 28rem;
+}
+
+:where(input, textarea, select):is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--color-error);
+  background-color: color-mix(in oklab, var(--color-error-container) 35%, var(--color-surface-container-lowest));
+}
+
+.field-auto-size {
+  field-sizing: content;
+  height: auto;
+  min-block-size: 6rem;
+  max-block-size: 16rem;
 }

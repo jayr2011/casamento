@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -198,8 +198,11 @@ export function GiftsCatalog() {
   const [selectedGift, setSelectedGift] = useState<GiftItem | null>(null);
   const [quotaCount, setQuotaCount] = useState(1);
   const [guestName, setGuestName] = useState("");
+  const [guestNameDirty, setGuestNameDirty] = useState(false);
+  const [guestNameError, setGuestNameError] = useState<string | null>(null);
   const [guestMessage, setGuestMessage] = useState("");
   const [modalSubmitted, setModalSubmitted] = useState(false);
+  const guestNameRef = useRef<HTMLInputElement>(null);
 
   const filteredGifts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -224,20 +227,38 @@ export function GiftsCatalog() {
     return list;
   }, [category, searchQuery, sortBy]);
 
+  function validateGuestName(value: string) {
+    return value.trim().length < 2
+      ? "Erro: informe seu nome completo."
+      : null;
+  }
+
   function openModal(gift: GiftItem) {
     setSelectedGift(gift);
     setQuotaCount(1);
     setGuestName("");
+    setGuestNameDirty(false);
+    setGuestNameError(null);
     setGuestMessage("");
     setModalSubmitted(false);
   }
 
   function closeModal() {
     setSelectedGift(null);
+    setGuestNameDirty(false);
+    setGuestNameError(null);
   }
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    const err = validateGuestName(guestName);
+    if (err) {
+      setGuestNameDirty(true);
+      setGuestNameError(err);
+      guestNameRef.current?.focus();
+      return;
+    }
+    setGuestNameError(null);
     setModalSubmitted(true);
   }
 
@@ -251,7 +272,10 @@ export function GiftsCatalog() {
     <>
       <section className="max-w-7xl mx-auto px-6 lg:px-12 py-12 w-full">
         {/* Filter & Sort Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8">
+        <search
+          aria-label="Filtrar presentes"
+          className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8"
+        >
           <Tabs
             value={category}
             onValueChange={(value) => setCategory(value as CategoryFilter)}
@@ -269,12 +293,16 @@ export function GiftsCatalog() {
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
             <div className="relative flex-1 sm:w-64">
               <Input
-                type="text"
+                type="search"
+                name="q"
+                enterKeyHint="search"
+                autoCorrect="off"
+                spellCheck={false}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar presente..."
                 aria-label="Buscar presente"
-                className="rounded-xl bg-surface-container-lowest border-outline-variant/30 shadow-sm text-body-sm font-body-sm"
+                className="rounded-xl bg-surface-container-lowest border-outline-variant/30 shadow-sm"
               />
             </div>
 
@@ -284,7 +312,7 @@ export function GiftsCatalog() {
             >
               <SelectTrigger
                 aria-label="Ordenar presentes"
-                className="w-45 rounded-xl bg-surface-container-lowest border-outline-variant/30 text-label-md font-label-md"
+                className="w-45 min-h-12 rounded-xl bg-surface-container-lowest border-outline-variant/30 text-label-md font-label-md"
               >
                 <SelectValue placeholder="Ordenar por" />
               </SelectTrigger>
@@ -296,7 +324,7 @@ export function GiftsCatalog() {
               </SelectContent>
             </Select>
           </div>
-        </div>
+        </search>
 
         {/* Product Grid */}
         {filteredGifts.length > 0 ? (
@@ -420,22 +448,53 @@ export function GiftsCatalog() {
               </DialogHeader>
 
               {!modalSubmitted ? (
-                <form className="space-y-4" onSubmit={handleSubmit}>
+                <form className="space-y-4" noValidate onSubmit={handleSubmit}>
                   <div className="space-y-1.5">
                     <Label
                       htmlFor="gift-guest-name"
                       className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
                     >
-                      Seu Nome Completo
+                      Seu Nome Completo{" "}
+                      <span className="text-error" aria-hidden="true">
+                        *
+                      </span>
                     </Label>
                     <Input
+                      ref={guestNameRef}
                       id="gift-guest-name"
+                      name="guestName"
                       type="text"
                       required
+                      autoComplete="name"
+                      enterKeyHint="next"
+                      aria-invalid={guestNameError ? "true" : "false"}
+                      aria-describedby={
+                        guestNameError ? "gift-guest-name-error" : undefined
+                      }
                       value={guestName}
-                      onChange={(e) => setGuestName(e.target.value)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setGuestName(val);
+                        setGuestNameDirty(true);
+                        if (guestNameError && !validateGuestName(val)) {
+                          setGuestNameError(null);
+                        }
+                      }}
+                      onBlur={(e) => {
+                        if (guestNameDirty || guestNameError) {
+                          setGuestNameError(validateGuestName(e.target.value));
+                        }
+                      }}
                       placeholder="Como quer ser identificado"
                     />
+                    {guestNameError ? (
+                      <p
+                        id="gift-guest-name-error"
+                        className="font-body-sm text-body-sm text-error"
+                      >
+                        {guestNameError}
+                      </p>
+                    ) : null}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -443,7 +502,7 @@ export function GiftsCatalog() {
                       <span className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
                         Valor da Cota
                       </span>
-                      <div className="h-11 px-4 flex items-center rounded-lg bg-surface-container-low border border-outline-variant/40 font-headline-sm text-headline-sm text-primary font-bold">
+                      <div className="min-h-12 px-4 flex items-center rounded-lg bg-surface-container-low border border-outline-variant/40 font-headline-sm text-headline-sm text-primary font-bold">
                         R$ {selectedGift.priceFormatted}
                       </div>
                     </div>
@@ -462,7 +521,7 @@ export function GiftsCatalog() {
                       >
                         <SelectTrigger
                           id="quota-count"
-                          className="h-11 rounded-lg"
+                          className="min-h-12 rounded-lg"
                         >
                           <SelectValue />
                         </SelectTrigger>
@@ -484,11 +543,13 @@ export function GiftsCatalog() {
                     </Label>
                     <Textarea
                       id="gift-guest-message"
+                      name="guestMessage"
                       rows={3}
+                      enterKeyHint="done"
                       value={guestMessage}
                       onChange={(e) => setGuestMessage(e.target.value)}
                       placeholder="Escreva votos de felicidade para Jair & Aimée..."
-                      className="min-h-21 resize-none"
+                      className="min-h-21"
                     />
                   </div>
 
@@ -512,7 +573,7 @@ export function GiftsCatalog() {
                   </div>
                 </form>
               ) : (
-                <div className="text-center py-6">
+                <div role="status" className="text-center py-6">
                   <h4 className="font-headline-md text-headline-md text-primary mb-2">
                     Muito Obrigado de Coração!
                   </h4>

@@ -6,7 +6,7 @@ const MONOGRAM_URL =
 
 export function SiteFooter() {
   return (
-    <footer className="w-full bg-surface-container pt-space-xl pb-24 lg:pb-space-xl border-t border-outline-variant/20">
+    <footer className="w-full bg-surface-container pt-space-xl pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-space-xl border-t border-outline-variant/20">
       <div className="max-w-300 mx-auto px-margin-mobile md:px-margin">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-space-xl items-center text-center md:text-left">
           <div className="flex flex-col items-center md:items-start gap-space-xs">
