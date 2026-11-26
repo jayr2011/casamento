@@ -96,6 +96,10 @@ export default function NossaHistoriaPage() {
               <img
                 src={HANDS_PHOTO_URL}
                 alt="Jair e Aimée de mãos dadas à mesa"
+                width={600}
+                height={432}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-72 object-cover"
               />
             </div>
@@ -133,12 +137,12 @@ export default function NossaHistoriaPage() {
       </section>
 
       {/* Detailed Vertical Timeline Section */}
-      <section className="w-full bg-surface-container-low py-20 lg:py-28">
+      <section className="w-full bg-surface-container-low py-20 lg:py-28 defer-render-section">
         <StoryTimeline />
       </section>
 
       {/* Editorial Memories Gallery (Bento Mosaic Layout) */}
-      <section className="w-full max-w-6xl mx-auto px-6 lg:px-12 py-20 lg:py-28">
+      <section className="w-full max-w-6xl mx-auto px-6 lg:px-12 py-20 lg:py-28 defer-render-section">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold mb-2 block">
@@ -160,6 +164,10 @@ export default function NossaHistoriaPage() {
             <img
               src={FEATURE_PHOTO_URL}
               alt="Escapada de Final de Semana"
+              width={800}
+              height={1000}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
@@ -182,6 +190,10 @@ export default function NossaHistoriaPage() {
               <img
                 src={photo.src}
                 alt={photo.alt}
+                width={600}
+                height={600}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-linear-to-t from-primary/70 via-transparent to-transparent opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity" />
@@ -196,7 +208,7 @@ export default function NossaHistoriaPage() {
       </section>
 
       {/* Final Call to Action Section */}
-      <section className="w-full bg-primary-container text-on-primary py-20 lg:py-24">
+      <section className="w-full bg-primary-container text-on-primary py-20 lg:py-24 defer-render-section">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
           <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tight mb-4 text-on-primary">
             Faça Parte do Próximo Capítulo

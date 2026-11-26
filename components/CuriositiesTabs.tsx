@@ -96,6 +96,9 @@ export function CuriositiesTabs() {
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbDplXJJhzFpbYFoyCSZ6S56-alR36pVnkgoPJDLz5m5-gKa6G3EZhZadxMB-IFwl600qFb2Rjuf6ou-sGTr6PV8bNB0wgxA1_cbix5L4P5F9s41gqqxyDNlFru9977cfhV9K-kMj2cn_HhGC8nguoKNrBVF1QZe9R8_6q3GQ5nZarYoh9pgp4FLPZvH_jjwKIeayCE7TQHxuAJQbA7CJM_yC-olI4BeOPUmgcEwQe"
               alt="Piquenique do primeiro eu te amo"
+              width={600}
+              height={640}
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -109,6 +112,10 @@ export function CuriositiesTabs() {
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuChxSZh_A6ZKEt2o_9biRsgEL6YgF--5CJUPzNjNqe6HRmQg4PV3bmi_zDD8ShTI18n4rG5OztcT0rntnzwEpO0RzvB90wxxwj_7VplJ28S0qhd4Cu0N6Du8RJ7CqZ2EClZXzhpxh1NAB-xMfk0j4qTnDCdLmQbIvd3hIGkX9W2BSynb2J9umF2Bq4DAKPXDKr4pFw6QTG4meSW3fpyg2Ut4On4NXbRDzfy1naHsKyH"
               alt="O Sagrado Poke dos Finais de Semana"
+              width={600}
+              height={640}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -188,6 +195,10 @@ export function CuriositiesTabs() {
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs_cZlEtc6-TqM6xUrdSIeZlg56fiTT3U71CnE1E6XLlpoLnsF0uIH9nfo_HkBvOR4nKT312Y3xZUMeSJ1NqloGgtpEXC4MsHMGj93ZjiHzRR_t2wnldD554lpBWUfrxMwIdgz7WLbrFmi8gAJfxYmUmLAN2PybHsXil8XltugvgO_GvsKP5-kvEyclH2edaM_GZLP1FIH4YBIKX_sczIxyAJyfXeRwpNZubJfDAuL"
               alt="Costa Amalfitana"
+              width={600}
+              height={640}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -201,6 +212,10 @@ export function CuriositiesTabs() {
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7qOaTdSAzIDGwK8IJNwCyYFXQCat8Luycl_ZgkZfYxZ3aNSs0MJ0pNfz9xmKovxyqG2XFE0Q-jSeZKLRjmvw-jR2qnexjJtlAbCfkfg8tdfja9i90OUTetQIMSl82yOMwMicFwtIHxcX85kbqXKegLvpSSh8wgyuj-4uhv_1KPEyqYiHqu9cYtEcmZ3sEGtlxDOoOwrVoe9_D_AvAVkSP3Ffyw_2jDWR7bza-odMw"
               alt="Pontualidade e manias do casal"
+              width={600}
+              height={640}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>

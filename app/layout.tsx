@@ -7,7 +7,7 @@ import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
@@ -15,7 +15,7 @@ const playfairDisplay = Playfair_Display({
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-jakarta",
   display: "swap",
@@ -37,6 +37,9 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+      </head>
       <body className="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col">
         <SiteHeader />
         <main className="flex-1 w-full bg-surface">{children}</main>

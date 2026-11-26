@@ -74,7 +74,7 @@ export default function ListaDePresentesPage() {
       <GiftsCatalog />
 
       {/* Special Spotlight: PIX Direto Card */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-12 pb-20 w-full">
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-12 pb-20 w-full defer-render-section">
         <div className="relative rounded-3xl overflow-hidden bg-primary text-on-primary shadow-2xl p-8 lg:p-14">
           <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-secondary/20 blur-3xl pointer-events-none" />
           <div className="absolute left-1/4 -top-24 w-72 h-72 rounded-full bg-on-primary/5 blur-2xl pointer-events-none" />

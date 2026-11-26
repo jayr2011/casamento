@@ -15,6 +15,10 @@ export function SiteFooter() {
               <img
                 src={MONOGRAM_URL}
                 alt="Monograma Jair & Aimée"
+                width={48}
+                height={24}
+                loading="lazy"
+                decoding="async"
                 className="h-6 w-auto object-contain"
               />
               <span className="font-headline-sm text-headline-sm text-primary">

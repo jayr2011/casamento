@@ -92,6 +92,9 @@ export default function ConfirmacaoRsvpPage() {
                 <img
                   src={RSVP_IMAGE_URL}
                   alt="Jair & Aimée"
+                  width={600}
+                  height={640}
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-transparent to-transparent" />
@@ -141,7 +144,7 @@ export default function ConfirmacaoRsvpPage() {
       </section>
 
       {/* FAQ Accordion Section */}
-      <section className="w-full bg-surface-container-low py-16 px-6 lg:px-12">
+      <section className="w-full bg-surface-container-low py-16 px-6 lg:px-12 defer-render-section">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
           <div className="text-center mb-12">
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold block mb-2">

@@ -301,16 +301,23 @@ export function GiftsCatalog() {
         {/* Product Grid */}
         {filteredGifts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
-            {filteredGifts.map((gift) => (
+            {filteredGifts.map((gift, index) => (
               <Card
                 key={gift.id}
-                className="group flex flex-col overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className={cn(
+                  "group flex flex-col overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300",
+                  index >= 4 && "defer-render-card"
+                )}
               >
                 <div className="relative h-56 w-full overflow-hidden bg-surface-container-high">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={gift.image}
                     alt={gift.title}
+                    width={600}
+                    height={448}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>

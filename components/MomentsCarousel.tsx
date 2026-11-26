@@ -96,6 +96,10 @@ export function MomentsCarousel() {
               <img
                 src={moment.image}
                 alt={moment.title}
+                width={600}
+                height={432}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
               />
             </div>

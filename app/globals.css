@@ -192,3 +192,13 @@
 .animate-accordion-up {
   animation: accordion-up 0.2s ease-out;
 }
+
+.defer-render-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 36rem;
+}
+
+.defer-render-card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 28rem;
+}

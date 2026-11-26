@@ -58,17 +58,17 @@ export default function CuriosidadesPage() {
       </section>
 
       {/* PHOTO CAROUSEL: MOMENTOS DESCONTRAÍDOS */}
-      <section className="w-full bg-surface-container-low py-16 my-8">
+      <section className="w-full bg-surface-container-low py-16 my-8 defer-render-section">
         <MomentsCarousel />
       </section>
 
       {/* INTERACTIVE QUIZ SECTION */}
-      <section className="w-full max-w-5xl mx-auto px-6 lg:px-12 py-16">
+      <section className="w-full max-w-5xl mx-auto px-6 lg:px-12 py-16 defer-render-section">
         <CoupleQuiz />
       </section>
 
       {/* BOTTOM CALLOUT BANNER */}
-      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 pb-16">
+      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 pb-16 defer-render-section">
         <Card className="bg-primary text-on-primary border-0 rounded-3xl p-8 lg:p-14 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
           <div className="space-y-2 max-w-xl text-center md:text-left">
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim font-bold">

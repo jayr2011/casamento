@@ -67,9 +67,16 @@ export function StoryCarousel() {
                 isActive ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url('${slide.image}')` }}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={slide.image}
+                alt={slide.title}
+                width={1200}
+                height={600}
+                decoding="async"
+                fetchPriority={index === 0 ? "high" : "low"}
+                loading={index === 0 ? undefined : "lazy"}
+                className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent" />
               <div className="relative z-10 p-6 sm:p-10 max-w-3xl text-on-primary">

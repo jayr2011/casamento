@@ -137,6 +137,10 @@ export default function HomePage() {
                     <img
                       src={HERO_IMAGE_URL}
                       alt="Jair e Aimée"
+                      width={800}
+                      height={960}
+                      fetchPriority="high"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-transparent to-transparent" />
@@ -182,7 +186,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION: EXPLORE NOSSO CASAMENTO */}
-      <section className="w-full py-space-xl bg-surface-container-low">
+      <section className="w-full py-space-xl bg-surface-container-low defer-render-section">
         <div className="max-w-300 mx-auto px-margin-mobile md:px-margin">
           <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-xl">
             <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-space-xs">
@@ -240,7 +244,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION: BANNER DE AGRADECIMENTO & PIX DIRETO */}
-      <section className="w-full py-space-xl bg-surface">
+      <section className="w-full py-space-xl bg-surface defer-render-section">
         <div className="max-w-300 mx-auto px-margin-mobile md:px-margin">
           <Card className="w-full bg-surface-container-low rounded-3xl p-space-md md:p-space-xl shadow-sm relative overflow-hidden border border-outline-variant/30">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
