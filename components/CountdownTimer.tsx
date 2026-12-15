@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Card } from "@/components/ui/card";
 
-const TARGET_TIMESTAMP = new Date("2025-10-24T16:00:00").getTime();
+// Cerimônia às 16h no horário de Belém (UTC-3, sem horário de verão).
+const TARGET_TIMESTAMP = new Date("2025-10-24T16:00:00-03:00").getTime();
+
+const EMPTY_SUBSCRIBE = () => () => {};
 
 interface TimeLeft {
   days: string;
@@ -12,15 +15,20 @@ interface TimeLeft {
   seconds: string;
 }
 
-const DEFAULT_DISPLAY: TimeLeft = {
-  days: "214",
-  hours: "14",
-  minutes: "36",
-  seconds: "52",
+const PLACEHOLDER_DISPLAY: TimeLeft = {
+  days: "--",
+  hours: "--",
+  minutes: "--",
+  seconds: "--",
 };
 
 export function CountdownTimer() {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(DEFAULT_DISPLAY);
+  const isClient = useSyncExternalStore(
+    EMPTY_SUBSCRIBE,
+    () => true,
+    () => false
+  );
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(PLACEHOLDER_DISPLAY);
 
   useEffect(() => {
     function updateCountdown() {
@@ -47,10 +55,10 @@ export function CountdownTimer() {
   }, []);
 
   const units = [
-    { value: timeLeft.days, label: "Dias" },
-    { value: timeLeft.hours, label: "Horas" },
-    { value: timeLeft.minutes, label: "Min" },
-    { value: timeLeft.seconds, label: "Seg" },
+    { value: isClient ? timeLeft.days : "--", label: "Dias" },
+    { value: isClient ? timeLeft.hours : "--", label: "Horas" },
+    { value: isClient ? timeLeft.minutes : "--", label: "Min" },
+    { value: isClient ? timeLeft.seconds : "--", label: "Seg" },
   ];
 
   return (

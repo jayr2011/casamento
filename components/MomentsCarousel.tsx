@@ -43,7 +43,13 @@ export function MomentsCarousel() {
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   function scrollByAmount(delta: number) {
-    wrapperRef.current?.scrollBy({ left: delta, behavior: "smooth" });
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    wrapperRef.current?.scrollBy({
+      left: delta,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
   }
 
   return (

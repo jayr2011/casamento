@@ -145,9 +145,13 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
   html {
     scroll-padding-top: 7.5rem;
-    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
   }
 
   @media (min-width: 1024px) {
@@ -167,6 +171,33 @@
     color: var(--color-on-surface);
     overflow-wrap: break-word;
   }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.skip-link:focus-visible {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -224,4 +255,189 @@
   height: auto;
   min-block-size: 6rem;
   max-block-size: 16rem;
+}
+
+/* Apple iOS 26 Liquid Glass mobile navigation */
+.liquid-glass-surface {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(252, 249, 240, 0.38) 54%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
+  backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 0 0 0.5px rgba(62, 7, 15, 0.1),
+    0 12px 32px -6px rgba(41, 16, 12, 0.18),
+    0 4px 12px -2px rgba(41, 16, 12, 0.1),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.45),
+    inset 0 0 14px rgba(255, 255, 255, 0.25);
+}
+
+.liquid-glass-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 34%,
+    transparent 58%
+  );
+}
+
+.liquid-glass-refraction {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  backdrop-filter: url(#liquid-glass-refract);
+}
+
+.liquid-glass-pill {
+  background: color-mix(
+    in oklab,
+    var(--color-primary-container) 7%,
+    rgba(255, 255, 255, 0.84)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 3px 12px rgba(41, 16, 12, 0.11),
+    0 1px 2px rgba(41, 16, 12, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(62, 7, 15, 0.06);
+}
+
+.liquid-glass-pill[data-scrubbing="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 6px 20px rgba(41, 16, 12, 0.16),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+.liquid-glass-orb-active {
+  position: relative;
+  isolation: isolate;
+  background: color-mix(in oklab, var(--color-primary-container) 86%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 10px 28px -4px rgba(62, 7, 15, 0.38),
+    0 4px 12px -2px rgba(41, 16, 12, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.16);
+}
+
+.liquid-glass-orb-active::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    transparent 65%
+  );
+}
+
+.liquid-glass-transition,
+.liquid-glass-morph {
+  transition-property: background-color, color, opacity, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .liquid-glass-pill {
+    transition-property: transform, width, opacity, background-color, box-shadow;
+    transition-duration: 420ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-timing-function: linear(
+      0,
+      0.28 12%,
+      0.86 30%,
+      1.05 48%,
+      0.99 68%,
+      1.005 84%,
+      1
+    );
+  }
+
+  .liquid-glass-pill[data-scrubbing="true"] {
+    transition-property: opacity, background-color, box-shadow;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+
+  .liquid-glass-morph {
+    transition-property: transform, opacity, width, height, padding, background-color, box-shadow;
+    transition-duration: 360ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-timing-function: linear(
+      0,
+      0.28 12%,
+      0.86 30%,
+      1.05 48%,
+      0.99 68%,
+      1.005 84%,
+      1
+    );
+  }
+
+  .liquid-glass-morph:active {
+    transform: scale(0.96);
+  }
+}
+
+.liquid-glass-nav :where(a, button):focus-visible {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-smooth {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass-surface {
+    background: rgba(252, 249, 240, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: rgba(83, 67, 67, 0.25);
+  }
+
+  .liquid-glass-refraction {
+    display: none;
+  }
+
+  .liquid-glass-orb-active {
+    background: var(--color-primary-container);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .liquid-glass-surface,
+  .liquid-glass-orb-active {
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+
+  .liquid-glass-pill {
+    border: 2px solid Highlight;
+    background: Canvas;
+  }
 }

@@ -22,7 +22,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 
 interface GiftItem {
@@ -216,13 +215,13 @@ export function GiftsCatalog() {
     });
 
     if (sortBy === "price-asc") {
-      return [...list].sort((a, b) => a.price - b.price);
+      return list.toSorted((a, b) => a.price - b.price);
     }
     if (sortBy === "price-desc") {
-      return [...list].sort((a, b) => b.price - a.price);
+      return list.toSorted((a, b) => b.price - a.price);
     }
     if (sortBy === "progress-desc") {
-      return [...list].sort((a, b) => b.progress - a.progress);
+      return list.toSorted((a, b) => b.progress - a.progress);
     }
     return list;
   }, [category, searchQuery, sortBy]);
@@ -276,19 +275,31 @@ export function GiftsCatalog() {
           aria-label="Filtrar presentes"
           className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8"
         >
-          <Tabs
-            value={category}
-            onValueChange={(value) => setCategory(value as CategoryFilter)}
-            className="max-w-full"
+          <div
+            role="group"
+            aria-label="Filtrar presentes por categoria"
+            className="inline-flex items-center justify-start p-1.5 rounded-full bg-surface-container-high/70 backdrop-blur-md shadow-inner overflow-x-auto max-w-full no-scrollbar"
           >
-            <TabsList>
-              {CATEGORY_TABS.map((tab) => (
-                <TabsTrigger key={tab.key} value={tab.key}>
+            {CATEGORY_TABS.map((tab) => {
+              const isActive = category === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setCategory(tab.key)}
+                  className={cn(
+                    "inline-flex items-center justify-center whitespace-nowrap rounded-full px-5 py-2 font-label-md text-label-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 cursor-pointer",
+                    isActive
+                      ? "bg-surface-container-lowest text-primary shadow-sm font-semibold"
+                      : "text-on-surface-variant hover:text-on-surface"
+                  )}
+                >
                   {tab.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+                </button>
+              );
+            })}
+          </div>
 
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
             <div className="relative flex-1 sm:w-64">
