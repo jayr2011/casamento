@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -11,16 +11,33 @@ interface PixCopyBlockProps {
 
 const PIX_KEY = "casamento.jairyaimee@gmail.com";
 
+async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      return document.execCommand("copy");
+    } finally {
+      textarea.remove();
+    }
+  }
+}
+
 export function PixCopyBlock({ variant = "light" }: Readonly<PixCopyBlockProps>) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(PIX_KEY);
+    const success = await copyToClipboard(PIX_KEY);
+    if (success) {
       setCopied(true);
       setTimeout(() => setCopied(false), 3000);
-    } catch {
-      setCopied(false);
     }
   }
 
@@ -44,9 +61,9 @@ export function PixCopyBlock({ variant = "light" }: Readonly<PixCopyBlockProps>)
             className="h-10 px-5 rounded-lg bg-secondary text-on-primary tracking-wider uppercase hover:bg-secondary-fixed hover:text-on-secondary-fixed shrink-0"
           >
             {copied ? (
-              <Check className="h-4.5 w-4.5" strokeWidth={1.75} />
+              <CheckIcon className="h-4.5 w-4.5" weight="bold" aria-hidden="true" />
             ) : (
-              <Copy className="h-4.5 w-4.5" strokeWidth={1.5} />
+              <CopyIcon className="h-4.5 w-4.5" weight="regular" aria-hidden="true" />
             )}
             <span>{copied ? "Copiado!" : "Copiar Chave"}</span>
           </Button>
@@ -56,6 +73,9 @@ export function PixCopyBlock({ variant = "light" }: Readonly<PixCopyBlockProps>)
             Chave PIX copiada com sucesso para a área de transferência!
           </p>
         ) : null}
+        <p className="sr-only" aria-live="polite">
+          {copied ? "Chave PIX copiada para a área de transferência." : ""}
+        </p>
       </div>
     );
   }
@@ -79,12 +99,15 @@ export function PixCopyBlock({ variant = "light" }: Readonly<PixCopyBlockProps>)
         className="w-full sm:w-auto text-on-surface shrink-0"
       >
         {copied ? (
-          <Check className="h-4.5 w-4.5" strokeWidth={1.75} />
+          <CheckIcon className="h-4.5 w-4.5" weight="bold" aria-hidden="true" />
         ) : (
-          <Copy className="h-4.5 w-4.5" strokeWidth={1.5} />
+          <CopyIcon className="h-4.5 w-4.5" weight="regular" aria-hidden="true" />
         )}
         <span>{copied ? "Copiado!" : "Copiar Chave"}</span>
       </Button>
+      <p className="sr-only" aria-live="polite">
+        {copied ? "Chave PIX copiada para a área de transferência." : ""}
+      </p>
     </div>
   );
 }

@@ -46,7 +46,7 @@ const MILESTONES = [
 export function StoryTimeline() {
   const [isReversed, setIsReversed] = useState(false);
 
-  const items = isReversed ? [...MILESTONES].reverse() : MILESTONES;
+  const items = isReversed ? MILESTONES.toReversed() : MILESTONES;
 
   return (
     <div className="max-w-5xl mx-auto px-6 lg:px-12 flex flex-col items-center">

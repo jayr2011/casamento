@@ -97,6 +97,7 @@ export function CoupleQuiz() {
   const [selectedOption, setSelectedOption] = useState<QuizOption | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
 
   const currentQuestion = QUESTIONS[stepIndex];
   const progressPercent = finished
@@ -108,6 +109,9 @@ export function CoupleQuiz() {
     setSelectedOption(option);
     if (option.isCorrect) {
       setScore((prev) => prev + 1);
+      setAnnouncement("Correto! Você acertou em cheio.");
+    } else {
+      setAnnouncement("Quase! Essa não era a resposta certa.");
     }
   }
 
@@ -117,6 +121,9 @@ export function CoupleQuiz() {
       setSelectedOption(null);
     } else {
       setFinished(true);
+      setAnnouncement(
+        `Quiz concluído. Você acertou ${score + (selectedOption?.isCorrect ? 1 : 0)} de ${QUESTIONS.length} perguntas.`
+      );
     }
   }
 
@@ -150,6 +157,9 @@ export function CoupleQuiz() {
 
   return (
     <Card className="border-0 rounded-3xl p-6 sm:p-12 shadow-[0_8px_32px_-4px_rgba(41,16,12,0.06)] relative overflow-hidden">
+      <div className="sr-only" aria-live="polite">
+        {announcement}
+      </div>
       <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-3">
           <span>Quiz dos Convidados</span>
@@ -166,6 +176,7 @@ export function CoupleQuiz() {
           value={progressPercent}
           className="mt-6"
           indicatorClassName="bg-none bg-primary"
+          aria-label="Progresso do quiz"
         />
         <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mt-2 font-semibold">
           {finished

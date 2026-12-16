@@ -31,6 +31,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#fcf9f0",
 };
 
 export default function RootLayout({
@@ -47,8 +48,17 @@ export default function RootLayout({
         <link rel="preconnect" href="https://lh3.googleusercontent.com" />
       </head>
       <body className="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-dvh flex flex-col">
+        <a href="#conteudo-principal" className="skip-link">
+          Pular para o conteúdo
+        </a>
         <SiteHeader />
-        <main className="flex-1 w-full bg-surface">{children}</main>
+        <main
+          id="conteudo-principal"
+          tabIndex={-1}
+          className="flex-1 w-full bg-surface"
+        >
+          {children}
+        </main>
         <SiteFooter />
         <MobileBottomNav />
       </body>

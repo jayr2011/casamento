@@ -21,9 +21,14 @@ type CuriosityKey = (typeof TABS)[number]["value"];
 
 export function CuriositiesTabs() {
   const [activeTab, setActiveTab] = useState<CuriosityKey>("eu-te-amo");
+  const activeLabel =
+    TABS.find((tab) => tab.value === activeTab)?.label ?? "";
 
   return (
     <div className="flex flex-col gap-10">
+      <div className="sr-only" aria-live="polite">
+        Curiosidade exibida: {activeLabel}
+      </div>
       <div className="flex items-center justify-center">
         <Select
           value={activeTab}
@@ -98,6 +103,7 @@ export function CuriositiesTabs() {
               alt="Piquenique do primeiro eu te amo"
               width={600}
               height={640}
+              loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"
             />

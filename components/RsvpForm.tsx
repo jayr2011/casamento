@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { RsvpAttendanceSection } from "@/components/rsvp/RsvpAttendanceSection";
@@ -90,9 +90,10 @@ export function RsvpForm() {
           className="w-full py-4 h-auto px-8 uppercase tracking-wider shadow-[0_8px_24px_rgba(90,29,34,0.22)] hover:shadow-[0_12px_28px_rgba(191,176,101,0.35)] gap-3 group"
         >
           <span>Confirmar Presença no Casamento</span>
-          <ArrowRight
+          <ArrowRightIcon
             className="h-5 w-5 transition-transform group-hover:translate-x-1"
-            strokeWidth={1.5}
+            weight="regular"
+            aria-hidden="true"
           />
         </Button>
         <p className="text-center font-body-sm text-body-sm text-on-surface-variant mt-3">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -31,17 +31,38 @@ const SLIDES = [
   },
 ];
 
+function subscribeReducedMotion(callback: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function StoryCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocusWithin, setIsFocusWithin] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
+
+  const autoPaused =
+    isHovered || isFocusWithin || userPaused || prefersReducedMotion;
 
   useEffect(() => {
-    if (isPaused) return;
+    if (autoPaused) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [autoPaused]);
 
   function handlePrev() {
     setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
@@ -51,11 +72,19 @@ export function StoryCarousel() {
     setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
   }
 
+  const activeSlide = SLIDES[currentSlide];
+
   return (
     <Card
       className="border-0 rounded-xl shadow-xl overflow-hidden p-4 sm:p-6 lg:p-8"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocusWithin(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setIsFocusWithin(false);
+        }
+      }}
     >
       <div className="relative w-full overflow-hidden rounded-lg aspect-4/3 sm:aspect-21/9">
         {SLIDES.map((slide, index) => {
@@ -117,23 +146,42 @@ export function StoryCarousel() {
           </Button>
         </div>
 
-        <div className="absolute bottom-4 right-6 z-20 flex items-center gap-2">
+        <div className="absolute bottom-4 right-6 z-20 flex items-center gap-1">
           {SLIDES.map((slide, index) => {
             const isActive = index === currentSlide;
             return (
               <button
                 key={slide.chapter}
                 type="button"
-                aria-label={`Slide ${index + 1}`}
+                aria-label={`Ir para: ${slide.title}`}
+                aria-current={isActive ? "true" : undefined}
                 onClick={() => setCurrentSlide(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "w-8 bg-on-primary"
-                    : "w-2 bg-on-primary/40 hover:bg-on-primary/80"
-                }`}
-              />
+                className="flex h-6 w-8 items-center justify-center cursor-pointer hover:bg-on-primary/10 rounded-full"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    isActive ? "w-8 bg-on-primary" : "w-2 bg-on-primary/40"
+                  }`}
+                />
+              </button>
             );
           })}
+        </div>
+
+        <div className="absolute bottom-4 left-6 z-20">
+          <Button
+            type="button"
+            variant="icon"
+            size="pill"
+            onClick={() => setUserPaused((prev) => !prev)}
+            className="h-auto px-3 py-1.5 bg-surface-container-lowest/80 backdrop-blur-md shadow-lg font-label-sm text-label-sm uppercase tracking-wider"
+          >
+            {userPaused ? "Retomar" : "Pausar"}
+          </Button>
+        </div>
+
+        <div className="sr-only" aria-live="polite">
+          Slide {currentSlide + 1} de {SLIDES.length}: {activeSlide.title}
         </div>
       </div>
     </Card>

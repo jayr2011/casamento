@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { User } from "lucide-react";
+import { UserIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 
 const NAV_ITEMS = [
@@ -79,7 +79,7 @@ export function SiteHeader() {
             className="shadow-sm"
           >
             <Link href="/confirmacao-rsvp" aria-label="Confirmação de Presença">
-              <User className="h-4.5 w-4.5" strokeWidth={1.5} />
+              <UserIcon className="h-4.5 w-4.5" weight="regular" aria-hidden="true" />
             </Link>
           </Button>
         </div>
