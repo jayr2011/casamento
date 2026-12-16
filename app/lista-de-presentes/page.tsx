@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { GiftsCatalog } from "@/components/GiftsCatalog";
 import { PixCopyBlock } from "@/components/PixCopyBlock";
 import { PixQrCode } from "@/components/PixQrCode";
@@ -8,7 +7,7 @@ import { PixQrCode } from "@/components/PixQrCode";
 export const metadata: Metadata = {
   title: "Lista de Presentes • Casamento Jair & Aimée",
   description:
-    "Lista de presentes oficial e cotas de lua de mel para o casamento de Jair & Aimée.",
+    "Lista de presentes oficial para mobiliar a nova casa de Jair & Aimée.",
 };
 
 export default function ListaDePresentesPage() {
@@ -25,47 +24,15 @@ export default function ListaDePresentesPage() {
                 <span>Lista de Presentes Oficial</span>
               </div>
               <h1 className="font-headline-display text-headline-display-mobile sm:text-headline-display text-primary tracking-tight mb-5">
-                Presentes &amp; Cotas de Lua de Mel
+                Presentes para o Novo Lar
               </h1>
               <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
                 Sua presença é nosso maior presente! Se desejar nos agraciar,
-                criamos cotas simbólicas para nossa nova casa e experiências
-                inesquecíveis da nossa lua de mel pela Costa Amalfitana.
+                criamos uma lista de presentes para equipar a cozinha e a
+                lavanderia do nosso novo lar. Contribua com o valor que desejar
+                em cada presente.
               </p>
             </div>
-
-            <Card className="flex items-center gap-6 p-6 self-start lg:self-auto">
-              <div className="flex flex-col">
-                <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary">
-                  Cotas Realizadas
-                </span>
-                <div className="flex items-baseline gap-1 mt-1">
-                  <span className="font-headline-md text-headline-md text-primary font-bold">
-                    28
-                  </span>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    / 44
-                  </span>
-                </div>
-              </div>
-              <Separator
-                orientation="vertical"
-                className="h-10 bg-surface-container-high"
-              />
-              <div className="flex flex-col">
-                <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary">
-                  Sonho da Viagem
-                </span>
-                <div className="flex items-baseline gap-1 mt-1">
-                  <span className="font-headline-md text-headline-md text-secondary font-bold">
-                    64%
-                  </span>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    arrecadado
-                  </span>
-                </div>
-              </div>
-            </Card>
           </div>
         </div>
       </section>
@@ -85,7 +52,7 @@ export default function ListaDePresentesPage() {
                 <span>Sem taxas intermediárias</span>
               </div>
               <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary mb-4 leading-tight">
-                Prefere presentear com qualquer valor via PIX direto?
+                Prefere presentear sem escolher um item da lista?
               </h2>
               <p className="font-body-lg text-body-lg text-surface-container-high/90 mb-8 leading-relaxed">
                 Se preferir definir um valor livre com carinho para nossa

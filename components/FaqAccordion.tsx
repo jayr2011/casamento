@@ -49,10 +49,10 @@ const FAQ_ITEMS = [
     question: "Como funciona a lista de presentes?",
     answer: (
       <>
-        Disponibilizamos nossa lista virtual completa de cotas de lua de mel e
-        itens para nosso novo lar diretamente na aba{" "}
-        <em>Lista de Presentes</em> do menu superior, com pagamento prático e
-        seguro via Pix ou cartão de crédito.
+        Disponibilizamos nossa lista virtual completa de presentes para o novo
+        lar diretamente na aba <em>Lista de Presentes</em> do menu superior. Em
+        cada presente, você escolhe o valor que deseja contribuir, com pagamento
+        prático e seguro via Pix ou cartão de crédito.
       </>
     ),
   },

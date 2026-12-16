@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,14 +13,6 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Progress } from "@/components/ui/progress";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -29,202 +21,75 @@ interface GiftItem {
   title: string;
   modalTitle: string;
   description: string;
-  category: "lua-de-mel" | "casa-nova" | "experiencias";
+  category: "cozinha" | "lavanderia";
   categoryLabel: string;
   categoryColorClass: string;
-  price: number;
-  priceFormatted: string;
-  quotasDone: number;
-  quotasTotal: number;
-  progress: number;
   image: string;
 }
 
 const GIFTS: GiftItem[] = [
   {
-    id: "jantar-positano",
-    title: "Jantar Romântico em Positano",
-    modalTitle: "Jantar Romântico em Positano",
+    id: "geladeira-side-by-side",
+    title: "Geladeira Side by Side Inox",
+    modalTitle: "Geladeira Side by Side para a Cozinha Nova",
     description:
-      "Uma noite especial debruçada sobre as falésias iluminadas, saboreando massas frescas e vinhos da Campânia.",
-    category: "experiencias",
-    categoryLabel: "Experiência",
+      "Para manter sempre fresquinhos os ingredientes dos nossos almoços em família e os brindes com os amigos.",
+    category: "cozinha",
+    categoryLabel: "Cozinha",
+    categoryColorClass: "text-tertiary",
+    image:
+      "https://images.unsplash.com/photo-1721613877687-c9099b698faa?auto=format&fit=crop&w=600&q=70",
+  },
+  {
+    id: "fogao-cinco-bocas",
+    title: "Fogão 5 Bocas",
+    modalTitle: "Fogão 5 Bocas para Nossas Receitas",
+    description:
+      "Para cozinharmos juntos nossas receitas favoritas e inventarmos novos sabores a dois.",
+    category: "cozinha",
+    categoryLabel: "Cozinha",
+    categoryColorClass: "text-tertiary",
+    image:
+      "https://plus.unsplash.com/premium_photo-1661319207947-85b8238a85b4?auto=format&fit=crop&w=600&q=70",
+  },
+  {
+    id: "lava-e-seca",
+    title: "Lava e Seca",
+    modalTitle: "Lava e Seca para a Lavanderia",
+    description:
+      "Roupas limpinhas e sequinhas em qualquer estação, com mais tempo livre para aproveitarmos juntos.",
+    category: "lavanderia",
+    categoryLabel: "Lavanderia",
     categoryColorClass: "text-primary",
-    price: 280,
-    priceFormatted: "280,00",
-    quotasDone: 3,
-    quotasTotal: 5,
-    progress: 60,
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCLNSutmO5172BMM_KhC-f_RNdvcB61hcTURG0MiqXdnNIrH0NqrNv6ONgfKigiEjLf71BcOy4VNUI2fXTFk2Fgv1Ozr-HX5YoC8ezETNXHUeeu4MRtAfZThmGbm3Na2r-5BWOSBczRlsSRWJqKwRIvtLQPyaYPOsRedkZpKC6nSU_HNyKleh7N4vf5KGMwySGVaWP4zLP9OGPXpLuy1UetDNtmHdqm6Zz2IVg-o4QO",
+      "https://plus.unsplash.com/premium_photo-1664372899366-d5fb20b332d1?auto=format&fit=crop&w=600&q=70",
   },
   {
-    id: "barco-capri",
-    title: "Passeio de Barco em Capri",
-    modalTitle: "Passeio de Barco em Capri ao Pôr do Sol",
+    id: "lava-loucas",
+    title: "Lava-Louças",
+    modalTitle: "Lava-Louças para a Cozinha Nova",
     description:
-      "Contornando os icônicos Faraglioni ao entardecer com brinde de prosecco e banho nas águas cristalinas.",
-    category: "lua-de-mel",
-    categoryLabel: "Lua de Mel",
-    categoryColorClass: "text-secondary",
-    price: 450,
-    priceFormatted: "450,00",
-    quotasDone: 4,
-    quotasTotal: 6,
-    progress: 66,
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBpTqlVSpz2-DakVcPnXT3cynph-O6ON4RGnPCOFsIZ_M5nEcpX1cBjmiLFtzfldpWhMON5-_tQdq6jK4UgplH2VSxvUJNw5QiBUfvBDpZrfSfqyRnJU2vyeHweh1Nh2pTkZOdYjvMS0Rs8Z1zTyt_3tmMvmY0GbLMoiuJL2YiYquTLwb6qI3ZGCWjkvFppCwAr0YUdjRiNxS6rPZb8pfhsLtp_EPjl34eZOt2-PfpA",
-  },
-  {
-    id: "panelas-le-creuset",
-    title: "Panelas dos Sonhos Le Creuset",
-    modalTitle: "Jogo de Panelas dos Sonhos Le Creuset",
-    description:
-      "Para prepararmos almoços em família e jantares memoráveis para nossos amigos queridos no novo lar.",
-    category: "casa-nova",
-    categoryLabel: "Casa Nova",
+      "Menos tempo na pia depois dos jantares e mais tempo a dois aproveitando o novo lar.",
+    category: "cozinha",
+    categoryLabel: "Cozinha",
     categoryColorClass: "text-tertiary",
-    price: 380,
-    priceFormatted: "380,00",
-    quotasDone: 2,
-    quotasTotal: 4,
-    progress: 50,
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDZQEAgXbeqTJuAOmPvFqjLt5O6sTAFPVCyNMA8ZHPfgTiTNJqC0m8xrdwaVdI1sblIC5V9T3sxtLbQf9yn3kIXTR58Jr4_jTAboOSmJPkQBzViK2ni4hewsSR-O84w9jR3NXCcvRiI9IuGS3ql7ro4Wz6w-qbqOq5Sw7tdEDwoFRflzZ6bpIXfV8Vkp6ccnEi27MTONm2LSfqajrSaW34-QRODcjc9nsvoYp_6P9cU",
-  },
-  {
-    id: "cafeteira-barista",
-    title: "Cafeteira Expresso Barista",
-    modalTitle: "Cafeteira Expresso Barista",
-    description:
-      "Para manhãs preguiçosas de domingo com o aroma irresistível de café recém moído a dois.",
-    category: "casa-nova",
-    categoryLabel: "Casa Nova",
-    categoryColorClass: "text-tertiary",
-    price: 320,
-    priceFormatted: "320,00",
-    quotasDone: 3,
-    quotasTotal: 4,
-    progress: 75,
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuA9zcNN_5dnbhUirxwcZOpvXWuDJ9Xt1y0eay3lH-wYsrXSnhIJn2TOU3gMi8-O4XyTNBxjX2I1KehUgITdgT_MZioaT5ccDGX8CP0LdrZ2F4btjPwu5AG4rb3x8siKDOiXiGXPs9PAHI6cvEOAGuMEUOHeBViHY8ZzHtakt4A4xtE1hY1zacHlwkFu3WZQYs9aFp0hu_lWsYLmBH0yRuyKwd-0-L3yHW6iEtT15ExI",
-  },
-  {
-    id: "drinks-piscina",
-    title: "Drinks Tropicais na Piscina",
-    modalTitle: "Drinks Tropicais na Piscina",
-    description:
-      "Limoncello spritz geladinho para refrescar nossas tardes sob o sol italiano e celebrar o casamento.",
-    category: "lua-de-mel",
-    categoryLabel: "Lua de Mel",
-    categoryColorClass: "text-secondary",
-    price: 90,
-    priceFormatted: "90,00",
-    quotasDone: 8,
-    quotasTotal: 10,
-    progress: 80,
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuC-V1nXunL2w9zZMSxPgppTPwj-ru2CIUe4Nsr7d5ytE1NHGmPV82w9o6v9g2E79VhwZKKIJHKNAwY5lvl-8B70v_rxqRL13ZDxhyq70ELG70ZwpdhAMdUmuNJNwXLGbYoCvK1pirGABm8bVX7U2AvsVsIwIxB9g6aKtK-jxzige9BM7H9PUig_8S2Bs7IgJTD3QAdWQg7fUFkhQ27Np7xDpYUwBoYADz2wWKzoL5Ff",
-  },
-  {
-    id: "spa-relaxamento",
-    title: "Spa & Relaxamento Pós-Festa",
-    modalTitle: "Spa & Relaxamento Pós-Festa",
-    description:
-      "Massagem revigorante para recarregar as energias depois de tanto dançar e brindar a nossa união!",
-    category: "experiencias",
-    categoryLabel: "Experiência",
-    categoryColorClass: "text-primary",
-    price: 240,
-    priceFormatted: "240,00",
-    quotasDone: 1,
-    quotasTotal: 3,
-    progress: 33,
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBBXclA2qHa9zeAdodic7lw1cAl40BSgG3P0sx_74g7DChRI9vW2fx1GLxe_DlvOV-DK-Yx9cz64Whpzbb6k_gJ1UVvw9AJVthJf_hAg4dJPdNm8FnFyeNIY9pDPWefAa1iofyMaOgXHfcCVIgELjYBC7M4wfXtttNol_8gMGnD25pfmLzQfd8J5O0YBQT_uRenMPEWLMdemsrdU0nIkxp3E_nJVpwE0TRm_z_GBIxC",
-  },
-  {
-    id: "enxoval-600-fios",
-    title: "Enxoval de Cama 600 Fios",
-    modalTitle: "Enxoval de Cama 600 Fios",
-    description:
-      "Conforto de hotel cinco estrelas para nosso refúgio diário, garantindo noites tranquilas e revigorantes.",
-    category: "casa-nova",
-    categoryLabel: "Casa Nova",
-    categoryColorClass: "text-tertiary",
-    price: 350,
-    priceFormatted: "350,00",
-    quotasDone: 2,
-    quotasTotal: 4,
-    progress: 50,
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuA97GMsEAom9eiy-zraHfMBlnFWjjWT4EuNOgGMKxOoQ9cQh8n9z_2Urgv0ieqd5qvDttsE8J8LDFMljBq4NCBzXJ6C4Etg2sfIgC-T4nAp0w7-70CftldBz1aHCIbYFrV9UYpD3Vbj2HchqpsxBYoZA6-1Mok-Md_m8FdTFAPYY7E50YMmGatUSfBVZtxBcVr2l9eFmfuwTG9dPFdyjLSF_HoHhVR40Z5HIyczRwET",
-  },
-  {
-    id: "adega-climatizada",
-    title: "Adega para o Novo Lar",
-    modalTitle: "Adega Climatizada para o Novo Lar",
-    description:
-      "Para conservar os rótulos colecionados em viagens e brindar com os amigos em visitas inesquecíveis.",
-    category: "casa-nova",
-    categoryLabel: "Casa Nova",
-    categoryColorClass: "text-tertiary",
-    price: 490,
-    priceFormatted: "490,00",
-    quotasDone: 5,
-    quotasTotal: 8,
-    progress: 62,
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuD8R-HL4UFgmpj7cu-vANt3jqXMCdXjmSyZYyauIJDScqOTPmWrlFWh4xwGhmw4EWYJ22kyJucHC6N7JKhw4uhh6xO05thQzBa6HJI5QpWYMx4zhtzgDfrFamErOz8i6U1zQuLN4Pcg9A8MMDKY94yef8p5S68jzlfbQ3hidIA2apzxvQR9UCcT3s7qA4-jZzLsmFVwpTvV3wyaX4k2vF3tiGVg6NPDXikb4Wa_EF7j",
+      "https://plus.unsplash.com/premium_photo-1677354539664-a7d5212ad42f?auto=format&fit=crop&w=600&q=70",
   },
 ];
 
-const CATEGORY_TABS = [
-  { key: "all", label: "Todos os Presentes" },
-  { key: "lua-de-mel", label: "Lua de Mel" },
-  { key: "casa-nova", label: "Casa Nova" },
-  { key: "experiencias", label: "Jantares & Experiências Românticas" },
-] as const;
-
-type CategoryFilter = (typeof CATEGORY_TABS)[number]["key"];
-type SortOption = "featured" | "price-asc" | "price-desc" | "progress-desc";
-
 export function GiftsCatalog() {
-  const [category, setCategory] = useState<CategoryFilter>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState<SortOption>("featured");
-
   const [selectedGift, setSelectedGift] = useState<GiftItem | null>(null);
-  const [quotaCount, setQuotaCount] = useState(1);
+  const [giftAmount, setGiftAmount] = useState("");
+  const [giftAmountDirty, setGiftAmountDirty] = useState(false);
+  const [giftAmountError, setGiftAmountError] = useState<string | null>(null);
   const [guestName, setGuestName] = useState("");
   const [guestNameDirty, setGuestNameDirty] = useState(false);
   const [guestNameError, setGuestNameError] = useState<string | null>(null);
   const [guestMessage, setGuestMessage] = useState("");
   const [modalSubmitted, setModalSubmitted] = useState(false);
   const guestNameRef = useRef<HTMLInputElement>(null);
-
-  const filteredGifts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const list = GIFTS.filter((gift) => {
-      const matchCat = category === "all" || gift.category === category;
-      const matchQuery =
-        !q ||
-        gift.title.toLowerCase().includes(q) ||
-        gift.description.toLowerCase().includes(q);
-      return matchCat && matchQuery;
-    });
-
-    if (sortBy === "price-asc") {
-      return list.toSorted((a, b) => a.price - b.price);
-    }
-    if (sortBy === "price-desc") {
-      return list.toSorted((a, b) => b.price - a.price);
-    }
-    if (sortBy === "progress-desc") {
-      return list.toSorted((a, b) => b.progress - a.progress);
-    }
-    return list;
-  }, [category, searchQuery, sortBy]);
+  const giftAmountRef = useRef<HTMLInputElement>(null);
 
   function validateGuestName(value: string) {
     return value.trim().length < 2
@@ -232,9 +97,31 @@ export function GiftsCatalog() {
       : null;
   }
 
+  function parseGiftAmount(value: string) {
+    const normalized = value.trim().replace(/\s/g, "");
+    const validFormat =
+      /^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(normalized) ||
+      /^\d+(?:,\d{1,2})?$/.test(normalized);
+
+    if (!validFormat) {
+      return null;
+    }
+
+    const amount = Number(normalized.replace(/\./g, "").replace(",", "."));
+    return amount > 0 ? amount : null;
+  }
+
+  function validateGiftAmount(value: string) {
+    return parseGiftAmount(value) === null
+      ? "Erro: informe um valor válido maior que zero."
+      : null;
+  }
+
   function openModal(gift: GiftItem) {
     setSelectedGift(gift);
-    setQuotaCount(1);
+    setGiftAmount("");
+    setGiftAmountDirty(false);
+    setGiftAmountError(null);
     setGuestName("");
     setGuestNameDirty(false);
     setGuestNameError(null);
@@ -244,25 +131,37 @@ export function GiftsCatalog() {
 
   function closeModal() {
     setSelectedGift(null);
+    setGiftAmountDirty(false);
+    setGiftAmountError(null);
     setGuestNameDirty(false);
     setGuestNameError(null);
   }
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    const err = validateGuestName(guestName);
-    if (err) {
-      setGuestNameDirty(true);
-      setGuestNameError(err);
+    const nameError = validateGuestName(guestName);
+    const amountError = validateGiftAmount(giftAmount);
+
+    setGuestNameDirty(true);
+    setGiftAmountDirty(true);
+    setGuestNameError(nameError);
+    setGiftAmountError(amountError);
+
+    if (nameError) {
       guestNameRef.current?.focus();
       return;
     }
-    setGuestNameError(null);
+    if (amountError) {
+      giftAmountRef.current?.focus();
+      return;
+    }
+
     setModalSubmitted(true);
   }
 
-  const totalFormatted = selectedGift
-    ? (selectedGift.price * quotaCount).toLocaleString("pt-BR", {
+  const parsedGiftAmount = parseGiftAmount(giftAmount);
+  const totalFormatted = parsedGiftAmount
+    ? parsedGiftAmount.toLocaleString("pt-BR", {
         minimumFractionDigits: 2,
       })
     : "0,00";
@@ -270,77 +169,10 @@ export function GiftsCatalog() {
   return (
     <>
       <section className="max-w-7xl mx-auto px-6 lg:px-12 py-12 w-full">
-        {/* Filter & Sort Bar */}
-        <search
-          aria-label="Filtrar presentes"
-          className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8"
-        >
-          <div
-            role="group"
-            aria-label="Filtrar presentes por categoria"
-            className="inline-flex items-center justify-start p-1.5 rounded-full bg-surface-container-high/70 backdrop-blur-md shadow-inner overflow-x-auto max-w-full no-scrollbar"
-          >
-            {CATEGORY_TABS.map((tab) => {
-              const isActive = category === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setCategory(tab.key)}
-                  className={cn(
-                    "inline-flex items-center justify-center whitespace-nowrap rounded-full px-5 py-2 font-label-md text-label-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 cursor-pointer",
-                    isActive
-                      ? "bg-surface-container-lowest text-primary shadow-sm font-semibold"
-                      : "text-on-surface-variant hover:text-on-surface"
-                  )}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
-            <div className="relative flex-1 sm:w-64">
-              <Input
-                type="search"
-                name="q"
-                enterKeyHint="search"
-                autoCorrect="off"
-                spellCheck={false}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar presente..."
-                aria-label="Buscar presente"
-                className="rounded-xl bg-surface-container-lowest border-outline-variant/30 shadow-sm"
-              />
-            </div>
-
-            <Select
-              value={sortBy}
-              onValueChange={(value) => setSortBy(value as SortOption)}
-            >
-              <SelectTrigger
-                aria-label="Ordenar presentes"
-                className="w-45 min-h-12 rounded-xl bg-surface-container-lowest border-outline-variant/30 text-label-md font-label-md"
-              >
-                <SelectValue placeholder="Ordenar por" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="featured">Destaques</SelectItem>
-                <SelectItem value="price-asc">Menor Valor</SelectItem>
-                <SelectItem value="price-desc">Maior Valor</SelectItem>
-                <SelectItem value="progress-desc">Mais Arrecadados</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </search>
-
         {/* Product Grid */}
-        {filteredGifts.length > 0 ? (
+        {GIFTS.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
-            {filteredGifts.map((gift, index) => (
+            {GIFTS.map((gift, index) => (
               <Card
                 key={gift.id}
                 className={cn(
@@ -380,34 +212,15 @@ export function GiftsCatalog() {
                   </div>
 
                   <div>
-                    <div className="mb-5">
-                      <div className="flex justify-between items-center text-label-sm font-label-sm text-on-surface-variant mb-2">
-                        <span>
-                          Cotas:{" "}
-                          <strong className="text-primary font-semibold">
-                            {gift.quotasDone} de {gift.quotasTotal}
-                          </strong>{" "}
-                          arrecadadas
-                        </span>
-                        <span className="text-secondary font-semibold">
-                          {gift.progress}%
-                        </span>
-                      </div>
-                      <Progress
-                        value={gift.progress}
-                        aria-label={`Progresso de cotas para ${gift.title}`}
-                      />
-                    </div>
-
                     <Separator className="mb-4 bg-surface-container" />
 
                     <div className="flex items-center justify-between">
                       <div>
                         <span className="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                          Por cota
+                          Contribuição
                         </span>
-                        <span className="font-headline-sm text-headline-sm text-primary font-bold">
-                          R$ {gift.priceFormatted}
+                        <span className="font-body-md text-body-md text-primary font-semibold">
+                          Valor livre
                         </span>
                       </div>
                       <Button
@@ -427,10 +240,10 @@ export function GiftsCatalog() {
         ) : (
           <div className="text-center py-16 flex flex-col items-center justify-center">
             <h3 className="font-headline-sm text-headline-sm text-primary mb-1">
-              Nenhum presente encontrado
+              Nenhum presente disponível
             </h3>
             <p className="font-body-md text-body-md text-on-surface-variant">
-              Tente mudar o termo da busca ou os filtros de categoria.
+              Volte em breve para conferir a lista de presentes.
             </p>
           </div>
         )}
@@ -508,41 +321,68 @@ export function GiftsCatalog() {
                     ) : null}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <span className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-                        Valor da Cota
+                  <div className="space-y-1.5">
+                    <Label
+                      htmlFor="gift-amount"
+                      className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
+                    >
+                      Valor do Presente{" "}
+                      <span className="text-error" aria-hidden="true">
+                        *
                       </span>
-                      <div className="min-h-12 px-4 flex items-center rounded-lg bg-surface-container-low border border-outline-variant/40 font-headline-sm text-headline-sm text-primary font-bold">
-                        R$ {selectedGift.priceFormatted}
-                      </div>
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label
-                        htmlFor="quota-count"
-                        className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
-                      >
-                        Quantidade de Cotas
-                      </Label>
-                      <Select
-                        value={String(quotaCount)}
-                        onValueChange={(value) =>
-                          setQuotaCount(Number.parseInt(value, 10))
+                    </Label>
+                    <p
+                      id="gift-amount-hint"
+                      className="font-body-sm text-body-sm text-on-surface-variant"
+                    >
+                      Escolha quanto deseja contribuir para este presente.
+                    </p>
+                    <div className="relative">
+                      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-body-md text-on-surface-variant">
+                        R$
+                      </span>
+                      <Input
+                        ref={giftAmountRef}
+                        id="gift-amount"
+                        name="giftAmount"
+                        type="text"
+                        required
+                        inputMode="decimal"
+                        enterKeyHint="next"
+                        aria-invalid={giftAmountError ? "true" : "false"}
+                        aria-describedby={
+                          giftAmountError
+                            ? "gift-amount-hint gift-amount-error"
+                            : "gift-amount-hint"
                         }
-                      >
-                        <SelectTrigger
-                          id="quota-count"
-                          className="min-h-12 rounded-lg"
-                        >
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="1">1 cota</SelectItem>
-                          <SelectItem value="2">2 cotas</SelectItem>
-                          <SelectItem value="3">3 cotas</SelectItem>
-                        </SelectContent>
-                      </Select>
+                        value={giftAmount}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setGiftAmount(val);
+                          setGiftAmountDirty(true);
+                          if (giftAmountError && !validateGiftAmount(val)) {
+                            setGiftAmountError(null);
+                          }
+                        }}
+                        onBlur={(e) => {
+                          if (giftAmountDirty || giftAmountError) {
+                            setGiftAmountError(
+                              validateGiftAmount(e.target.value)
+                            );
+                          }
+                        }}
+                        placeholder="150,00"
+                        className="pl-11"
+                      />
                     </div>
+                    {giftAmountError ? (
+                      <p
+                        id="gift-amount-error"
+                        className="font-body-sm text-body-sm text-error"
+                      >
+                        {giftAmountError}
+                      </p>
+                    ) : null}
                   </div>
 
                   <div className="space-y-1.5">
@@ -591,7 +431,7 @@ export function GiftsCatalog() {
                   <p className="font-body-md text-body-md text-on-surface-variant mb-6">
                     {guestName ? `${guestName}, seu` : "Seu"} presente e recado
                     aqueceram nossos corações. Finalize via PIX para nossa chave
-                    oficial (R$ {totalFormatted}) para confirmar a cota!
+                    oficial (R$ {totalFormatted}) para confirmar o presente!
                   </p>
                   <Button
                     type="button"

@@ -51,9 +51,9 @@ const HUB_CARDS = [
   {
     href: "/lista-de-presentes",
     eyebrow: "Lojinha & Lua de Mel",
-    title: "Lista de Presentes & Cotas",
+    title: "Lista de Presentes",
     description:
-      "Sua presença é nosso maior presente! Se desejar nos agraciar, criamos cotas simbólicas para itens da casa nova, passeios de lua de mel e chave PIX direta.",
+      "Sua presença é nosso maior presente! Se desejar nos agraciar, escolha um presente para o novo lar e contribua com o valor que desejar, ou use a chave PIX direta.",
     cta: "Acessar Lista de Presentes",
     primaryCta: false,
   },
