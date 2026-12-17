@@ -57,11 +57,6 @@ export default function CuriosidadesPage() {
         <CuriositiesTabs />
       </section>
 
-      {/* PHOTO CAROUSEL: MOMENTOS DESCONTRAÍDOS */}
-      <section className="w-full bg-surface-container-low py-16 my-8 defer-render-section">
-        <MomentsCarousel />
-      </section>
-
       {/* INTERACTIVE QUIZ SECTION */}
       <section className="w-full max-w-5xl mx-auto px-6 lg:px-12 py-16 defer-render-section">
         <CoupleQuiz />

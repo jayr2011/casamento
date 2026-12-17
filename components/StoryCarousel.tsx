@@ -5,23 +5,20 @@ import { Card } from "@/components/ui/card";
 
 const SLIDES = [
   {
-    chapter: "Capítulo 1",
-    title: "O Primeiro Encontro para Comer Poke",
+    title: "A Primeira tarde",
     description:
-      "Uma conversa leve sem hora para acabar, um prato compartilhado e a certeza de que ali nascia algo incomparável.",
+      "Primeira tarde que passamos juntos.",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuA4LN45erZzaDgJu1d_b8I8kvLTsWdSZIi6Bv3o5GS2M5kzt3f32Q10LEMD0Ui2L6uhUa7B7QJ98Ocgu8F-KIv4ogVdEsjN6i2cGUtadj5CFCYA9z06HZwmHSe1nBfl05NfT1zCD33zEDXlrrB_zd1rnteqQiV-koFs-ihA3a8AGPN5LgrrXJKVTEYPnDXIwnM26V4Ruz5kUuPi4wbHnuMdqsogVrbNzUoB4Pl1Mhc7",
+      "https://kteasxmauipqfossqfoq.supabase.co/storage/v1/object/public/fotos-casal/primeira-tarde.jpg",
   },
   {
-    chapter: "Capítulo 2",
-    title: "O Primeiro Beijo no Mercado de São Braz",
+    title: "A Primeira viagem",
     description:
-      "O burburinho ao redor silenciou por um instante e o mundo inteiro se resumiu ao compasso do nosso abraço.",
+      "A primeira veajem juntos para Bragança.",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAp4Sw2aNMGVfU_g3IfAZNYejTiZmvfE6DIrPQ5yYBBCpT8LBgf3vxAhyAhC0-DxFzJeAlBGzuZqN_1YynDk2AtPFdU54LTFssEnNoL9zrxJTZupd4wSIeaJLDgWQ88bCjuR2Evu57nvH1TnHyrZpk91bAQyogiVcKXDf1KElbR04YXOInabNZ5i3hmAsDQyzoVh8CUXLLqw6rC8RdDqyAok0UQlTnw6LrARSO9xgav",
+      "https://kteasxmauipqfossqfoq.supabase.co/storage/v1/object/public/fotos-casal/benquereca-braganca.jpg",
   },
   {
-    chapter: "Capítulo 3",
     title: "O Pedido de Noivado",
     description:
       "Lágrimas de felicidade, um anel dourado e o sim mais seguro e apaixonado que já ecoou em nossos corações.",
@@ -80,7 +77,7 @@ export function StoryCarousel() {
           const isActive = index === currentSlide;
           return (
             <div
-              key={slide.chapter}
+              key={index}
               className={`absolute inset-0 transition-opacity duration-700 ease-in-out flex flex-col justify-end ${
                 isActive ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
@@ -96,11 +93,8 @@ export function StoryCarousel() {
                 loading={index === 0 ? undefined : "lazy"}
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent" />
+              <div className="absolute inset-0 from-primary/95 via-primary/40 to-transparent" />
               <div className="relative z-10 p-6 sm:p-10 max-w-3xl text-on-primary">
-                <span className="block font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary-fixed mb-2">
-                  {slide.chapter}
-                </span>
                 <h3 className="font-headline-md sm:font-headline-lg text-headline-md sm:text-headline-lg text-on-primary mb-2">
                   {slide.title}
                 </h3>
@@ -117,7 +111,7 @@ export function StoryCarousel() {
             const isActive = index === currentSlide;
             return (
               <button
-                key={slide.chapter}
+                key={slide.title}
                 type="button"
                 aria-label={`Ir para: ${slide.title}`}
                 aria-current={isActive ? "true" : undefined}
