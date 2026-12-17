@@ -66,7 +66,6 @@ export default function NossaHistoriaPage() {
               </div>
             </Card>
             <div className="rounded-xl overflow-hidden shadow-md">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={HANDS_PHOTO_URL}
                 alt="Jair e Aimée de mãos dadas à mesa"

@@ -88,7 +88,6 @@ export default function ConfirmacaoRsvpPage() {
           <div className="lg:col-span-5 flex flex-col gap-6">
             <Card className="p-6 sm:p-8 shadow-[0_4px_24px_rgba(41,16,12,0.04)] relative">
               <div className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden mb-6 shadow-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={RSVP_IMAGE_URL}
                   alt="Jair & Aimée"

@@ -181,7 +181,6 @@ export function GiftsCatalog() {
                 )}
               >
                 <div className="relative h-56 w-full overflow-hidden bg-surface-container-high">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={gift.image}
                     alt={gift.title}

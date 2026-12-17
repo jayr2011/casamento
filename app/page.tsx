@@ -133,7 +133,6 @@ export default function HomePage() {
                 <div className="absolute -inset-2 bg-linear-to-tr from-secondary-fixed via-primary-container/20 to-transparent rounded-3xl blur-xl opacity-60" />
                 <Card className="relative bg-surface border-0 rounded-2xl p-space-sm shadow-xl overflow-hidden">
                   <div className="relative w-full h-90 sm:h-120 rounded-xl overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={HERO_IMAGE_URL}
                       alt="Jair e Aimée"
