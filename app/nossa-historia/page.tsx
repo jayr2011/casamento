@@ -61,7 +61,7 @@ export default function NossaHistoriaPage() {
       </section>
 
       {/* Editorial Photo Carousel Section */}
-      <section className="w-full max-w-6xl mx-auto px-6 lg:px-12 -mt-6 lg:-mt-10 z-10">
+      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 -mt-6 lg:-mt-10 z-10">
         <StoryCarousel />
       </section>
 

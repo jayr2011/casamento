@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 const SLIDES = [
@@ -45,7 +44,6 @@ export function StoryCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusWithin, setIsFocusWithin] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
 
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -53,8 +51,7 @@ export function StoryCarousel() {
     () => false
   );
 
-  const autoPaused =
-    isHovered || isFocusWithin || userPaused || prefersReducedMotion;
+  const autoPaused = isHovered || isFocusWithin || prefersReducedMotion;
 
   useEffect(() => {
     if (autoPaused) return;
@@ -63,14 +60,6 @@ export function StoryCarousel() {
     }, 6000);
     return () => clearInterval(timer);
   }, [autoPaused]);
-
-  function handlePrev() {
-    setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
-  }
-
-  function handleNext() {
-    setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
-  }
 
   const activeSlide = SLIDES[currentSlide];
 
@@ -86,7 +75,7 @@ export function StoryCarousel() {
         }
       }}
     >
-      <div className="relative w-full overflow-hidden rounded-lg aspect-4/3 sm:aspect-21/9">
+      <div className="relative w-full overflow-hidden rounded-lg aspect-4/5 sm:aspect-16/9">
         {SLIDES.map((slide, index) => {
           const isActive = index === currentSlide;
           return (
@@ -123,29 +112,6 @@ export function StoryCarousel() {
           );
         })}
 
-        <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 z-20 flex justify-between pointer-events-none">
-          <Button
-            type="button"
-            variant="icon"
-            size="pill"
-            aria-label="Foto anterior"
-            onClick={handlePrev}
-            className="pointer-events-auto h-auto px-4 py-2 bg-surface-container-lowest/80 backdrop-blur-md shadow-lg hover:bg-surface-container-lowest hover:scale-105 active:scale-95 font-label-sm text-label-sm uppercase tracking-wider"
-          >
-            Anterior
-          </Button>
-          <Button
-            type="button"
-            variant="icon"
-            size="pill"
-            aria-label="Próxima foto"
-            onClick={handleNext}
-            className="pointer-events-auto h-auto px-4 py-2 bg-surface-container-lowest/80 backdrop-blur-md shadow-lg hover:bg-surface-container-lowest hover:scale-105 active:scale-95 font-label-sm text-label-sm uppercase tracking-wider"
-          >
-            Próximo
-          </Button>
-        </div>
-
         <div className="absolute bottom-4 right-6 z-20 flex items-center gap-1">
           {SLIDES.map((slide, index) => {
             const isActive = index === currentSlide;
@@ -166,18 +132,6 @@ export function StoryCarousel() {
               </button>
             );
           })}
-        </div>
-
-        <div className="absolute bottom-4 left-6 z-20">
-          <Button
-            type="button"
-            variant="icon"
-            size="pill"
-            onClick={() => setUserPaused((prev) => !prev)}
-            className="h-auto px-3 py-1.5 bg-surface-container-lowest/80 backdrop-blur-md shadow-lg font-label-sm text-label-sm uppercase tracking-wider"
-          >
-            {userPaused ? "Retomar" : "Pausar"}
-          </Button>
         </div>
 
         <div className="sr-only" aria-live="polite">
