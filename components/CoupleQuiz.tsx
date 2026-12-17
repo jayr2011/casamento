@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import {
+  LiquidGlassToast,
+  type LiquidGlassToastData,
+} from "@/components/LiquidGlassToast";
 
 interface QuizOption {
   letter: string;
@@ -65,12 +69,12 @@ const QUESTIONS: QuizQuestion[] = [
       {
         letter: "C",
         label: "Tentando desatar um nó da cesta de piquenique",
-        isCorrect: true,
+        isCorrect: false,
       },
       {
         letter: "D",
-        label: "Num bilhete escondido dentro de um livro",
-        isCorrect: false,
+        label: "Numa fala enigmatica durante uma conversa",
+        isCorrect: true,
       },
     ],
   },
@@ -80,11 +84,11 @@ const QUESTIONS: QuizQuestion[] = [
     question:
       "Qual o destino escolhido para o roteiro dos sonhos da Lua de Mel?",
     options: [
-      { letter: "A", label: "Cabanas de gelo na Noruega", isCorrect: false },
+      { letter: "A", label: "Cabanas de gelo na Noruega", isCorrect: true },
       {
         letter: "B",
         label: "Costa Amalfitana, Positano e Ilha de Capri",
-        isCorrect: true,
+        isCorrect: false,
       },
       { letter: "C", label: "Parques temáticos em Orlando", isCorrect: false },
       { letter: "D", label: "Safári selvagem na Tanzânia", isCorrect: false },
@@ -98,6 +102,40 @@ export function CoupleQuiz() {
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [toastContent, setToastContent] = useState<LiquidGlassToastData | null>(
+    null,
+  );
+  const [toastVisible, setToastVisible] = useState(false);
+
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  function hideToast() {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    setToastVisible(false);
+  }
+
+  function showToast(toast: LiquidGlassToastData) {
+    setToastContent(toast);
+    setToastVisible(true);
+
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastVisible(false);
+    }, 2800);
+  }
 
   const currentQuestion = QUESTIONS[stepIndex];
   const progressPercent = finished
@@ -110,28 +148,39 @@ export function CoupleQuiz() {
     if (option.isCorrect) {
       setScore((prev) => prev + 1);
       setAnnouncement("Correto! Você acertou em cheio.");
+      showToast({
+        kind: "success",
+        message: "Na mosca! Você acertou em cheio!",
+      });
     } else {
       setAnnouncement("Quase! Essa não era a resposta certa.");
+      showToast({
+        kind: "error",
+        message: "Quase! Mas os noivos vão te perdoar essa gafe.",
+      });
     }
   }
 
   function handleNext() {
+    hideToast();
     if (stepIndex + 1 < QUESTIONS.length) {
       setStepIndex((prev) => prev + 1);
       setSelectedOption(null);
     } else {
       setFinished(true);
       setAnnouncement(
-        `Quiz concluído. Você acertou ${score + (selectedOption?.isCorrect ? 1 : 0)} de ${QUESTIONS.length} perguntas.`
+        `Quiz concluído. Você acertou ${score} de ${QUESTIONS.length} perguntas.`,
       );
     }
   }
 
   function handleRestart() {
+    hideToast();
     setStepIndex(0);
     setSelectedOption(null);
     setScore(0);
     setFinished(false);
+    setAnnouncement("");
   }
 
   function getResultCopy() {
@@ -156,7 +205,8 @@ export function CoupleQuiz() {
   const resultCopy = getResultCopy();
 
   return (
-    <Card className="border-0 rounded-3xl p-6 sm:p-12 shadow-[0_8px_32px_-4px_rgba(41,16,12,0.06)] relative overflow-hidden">
+    <>
+      <Card className="border-0 rounded-3xl p-6 sm:p-12 shadow-[0_8px_32px_-4px_rgba(41,16,12,0.06)] relative overflow-hidden">
       <div className="sr-only" aria-live="polite">
         {announcement}
       </div>
@@ -235,33 +285,13 @@ export function CoupleQuiz() {
           </div>
 
           {selectedOption ? (
-            <div
-              className={`mt-4 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                selectedOption.isCorrect
-                  ? "bg-secondary-container/40 text-on-secondary-container"
-                  : "bg-error-container/40 text-on-error-container"
-              }`}
-            >
-              <div className="flex items-center gap-2 font-body-sm text-body-sm">
-                <span>
-                  {selectedOption.isCorrect ? (
-                    <>
-                      <strong>Na mosca!</strong> Você acertou em cheio!
-                    </>
-                  ) : (
-                    <>
-                      <strong>Quase!</strong> Mas os noivos vão te perdoar essa
-                      gafe.
-                    </>
-                  )}
-                </span>
-              </div>
+            <div className="flex justify-end">
               <Button
                 type="button"
                 variant="primary"
                 size="pill"
                 onClick={handleNext}
-                className="h-auto px-4 py-1.5 font-label-sm uppercase tracking-wider text-label-sm font-bold self-end sm:self-auto"
+                className="h-auto px-5 py-2 font-label-sm uppercase tracking-wider text-label-sm font-bold"
               >
                 <span>
                   {stepIndex + 1 < QUESTIONS.length
@@ -305,6 +335,8 @@ export function CoupleQuiz() {
           </div>
         </div>
       )}
-    </Card>
+      </Card>
+      <LiquidGlassToast toast={toastContent} visible={toastVisible} />
+    </>
   );
 }
