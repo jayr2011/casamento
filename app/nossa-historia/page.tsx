@@ -114,36 +114,6 @@ export default function NossaHistoriaPage() {
       <section className="w-full bg-surface-container-low py-20 lg:py-28 defer-render-section">
         <StoryTimeline />
       </section>
-
-      {/* Final Call to Action Section */}
-      <section className="w-full bg-primary-container text-on-primary py-20 lg:py-24 defer-render-section">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
-          <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tight mb-4 text-on-primary">
-            Faça Parte do Próximo Capítulo
-          </h2>
-          <p className="font-body-lg text-body-lg text-on-primary/80 max-w-xl mb-10">
-            A nossa história só faz sentido com a presença de quem sempre torceu
-            pelo nosso amor. Descubra nossas curiosidades ou confirme sua
-            presença com antecedência.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            {[
-              { href: "/confirmacao-rsvp", label: "Confirmar Presença (RSVP)" },
-              { href: "/curiosidades", label: "Ver Curiosidades do Casal" },
-            ].map(({ href, label }) => (
-              <Button
-                key={href}
-                asChild
-                variant="secondary"
-                size="pill"
-                className="w-full sm:w-auto px-8 py-3.5 h-auto tracking-wider uppercase shadow-md"
-              >
-                <Link href={href}>{label}</Link>
-              </Button>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

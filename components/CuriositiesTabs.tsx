@@ -60,22 +60,16 @@ export function CuriositiesTabs() {
               Quem teve a audácia de falar primeiro?
             </h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-              Era um piquenique de primavera em um domingo de sol suave, regado
-              a frutas frescas, risadas incontidas e uma playlist de bossa nova
-              e soul ao fundo. Jair estava visivelmente ansioso tentando desatar
-              um nó da cesta de piquenique quando, no meio de uma frase trivial
-              sobre a qualidade do queijo brie, simplesmente soltou:{" "}
+             Foi numa noite chuvosa em Belém depois de tantos momentos juntos Jair simplesmente soltou:{" "}
               <em className="text-primary font-serif font-medium">
                 &ldquo;Eu te amo, sabia?&rdquo;
               </em>
               .
             </p>
             <p className="font-body-md text-body-md text-on-surface-variant">
-              Aimée congelou por dois segundos, derrubou um morango no gramado e
-              riu alto antes de responder:{" "}
+              Aimée demorou pra responder, mas logo retribuiu dizendo:{" "}
               <em className="text-secondary font-serif">
-                &ldquo;Ainda bem, porque eu já estava cansada de esperar você
-                criar coragem!&rdquo;
+                &ldquo;Ainda bem, porque eu já estava pronta para falar!&rdquo;
               </em>
               .
             </p>

@@ -32,12 +32,12 @@ const QUESTIONS: QuizQuestion[] = [
       },
       {
         letter: "B",
-        label: "Poke delivery no sofá durante chuva torrencial",
+        label: "Poke numa noite qualquer",
         isCorrect: true,
       },
       {
         letter: "C",
-        label: "Churrasco de família no sítio",
+        label: "Churrasco de família",
         isCorrect: false,
       },
       {
