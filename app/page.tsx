@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 const HERO_IMAGE_URL =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuAZpjNXxogQHkh4kYKE6BZYjPPQAeZC6RQkgrGP_xJ0SukdW7332fl2V9g_eezO3l6cZgDxCOfKzo9C8RkM3i-cvJkZbO1pyj-o5YcawOkyK576VKzZzJPY5XtvhEA1T0ChfpVXyr7XCdlxjYTozcqNMKZV4c71N2pndhe-ibuPvIuuW6k65Qk3iEUJBh_RnnMkh_oYGKXjHTF6QaMJ3Pmwrvj4axTpYIV-MiolZTeJ";
+  "https://kteasxmauipqfossqfoq.supabase.co/storage/v1/object/public/fotos-casal/primeira-vez-afluar.PNG";
 
 const ESSENTIAL_INFO = [
   {
