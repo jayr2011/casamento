@@ -1,1 +1,126 @@
-# meme-consultas
+# Casamento Jair & Aimée
+
+Portal oficial do casamento de **Jair & Aimée**, desenvolvido como uma experiência editorial, responsiva e interativa para convidados.
+
+O site centraliza informações do evento, a história do casal, curiosidades, lista de presentes com PIX e confirmação de presença (RSVP).
+
+## Funcionalidades
+
+- **Página inicial** com informações essenciais da cerimônia, contagem regressiva e atalhos para as principais seções.
+- **Nossa História** com carrossel de fotos, narrativa do relacionamento, linha do tempo e galeria de memórias.
+- **Curiosidades** com estatísticas do casal, abas interativas, carrossel de momentos e quiz.
+- **Lista de Presentes** com catálogo de itens para o novo lar, contribuição de valor livre, modal de recado e área para PIX direto.
+- **RSVP** com formulário acessível de confirmação de presença, acompanhantes, restrições alimentares e mensagem aos noivos.
+- **Interface responsiva** com navegação principal, navegação inferior em dispositivos móveis e componentes acessíveis.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org/) + [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Radix UI](https://www.radix-ui.com/) e componentes no padrão shadcn/ui
+- [Phosphor Icons](https://phosphoricons.com/)
+- [Vite](https://vite.dev/) + [Vinext](https://vinext.dev/) para build/execução alternativa
+- [Cloudflare Workers](https://workers.cloudflare.com/) para deploy e cache com Workers Response Store
+
+## Rotas
+
+| Rota | Descrição |
+| --- | --- |
+| `/` | Página inicial e hub de navegação |
+| `/nossa-historia` | História do casal, linha do tempo e galeria |
+| `/curiosidades` | Curiosidades, bastidores e quiz interativo |
+| `/lista-de-presentes` | Catálogo de presentes e PIX |
+| `/confirmacao-rsvp` | Confirmação de presença e perguntas frequentes |
+
+## Requisitos
+
+- Node.js na versão definida em `.nvmrc` (**26**)
+- npm
+
+## Instalação
+
+```bash
+npm ci
+```
+
+## Desenvolvimento
+
+### Next.js
+
+```bash
+npm run dev
+```
+
+A aplicação ficará disponível em `http://localhost:3000`.
+
+### Vinext + Vite
+
+```bash
+npm run dev:vinext
+```
+
+A aplicação ficará disponível em `http://localhost:3001`.
+
+## Scripts
+
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento do Next.js |
+| `npm run build` | Gera o build de produção do Next.js |
+| `npm run start` | Inicia o build do Next.js em modo produção |
+| `npm run lint` | Executa o ESLint |
+| `npm run dev:vinext` | Inicia o ambiente Vinext/Vite na porta 3001 |
+| `npm run build:vinext` | Gera o build Vinext/Vite |
+| `npm run start:vinext` | Visualiza o build Vinext/Vite |
+| `npm run deploy:vinext` | Faz deploy para Cloudflare usando Vinext com warm cache |
+| `npm run deploy:response-store` | Faz deploy do worker auxiliar de Response Store |
+
+## Estrutura do projeto
+
+```text
+app/                         Rotas e layout da aplicação
+  confirmacao-rsvp/          Página de confirmação de presença
+  curiosidades/              Página de curiosidades e quiz
+  lista-de-presentes/        Página da lista de presentes
+  nossa-historia/            Página da história do casal
+components/                  Componentes de interface e seções interativas
+  rsvp/                      Estado, validação e seções do formulário RSVP
+  ui/                        Componentes base de UI
+lib/                         Utilitários compartilhados
+cloudflare.config.ts         Configuração dos workers Cloudflare
+vite.config.ts               Configuração Vinext/Vite/Cloudflare
+next.config.ts               Configuração Next.js
+```
+
+## Configurações específicas do evento
+
+Alguns dados do evento estão centralizados diretamente nos componentes:
+
+- Data/hora usada na contagem regressiva: `components/CountdownTimer.tsx`
+- Chave PIX exibida e copiada: `components/PixCopyBlock.tsx`
+- Valor padrão do QR Code PIX: `components/PixQrCode.tsx`
+- Opções e validações do RSVP: `components/rsvp/rsvp-config.ts`
+- Itens do catálogo de presentes: `components/GiftsCatalog.tsx`
+
+## Observações de implementação
+
+- O formulário de RSVP e o modal de presentes atualmente validam os dados e exibem o estado de sucesso no navegador, mas não enviam as informações para um backend ou serviço externo.
+- O QR Code PIX usa um valor padrão de demonstração em `PixQrCode.tsx`; substitua pelo payload PIX real antes da publicação final.
+- As imagens do casal são carregadas de URLs externas do Googleusercontent/Unsplash.
+- O deploy em Cloudflare utiliza o worker principal `casamento-jair-aimee` e o worker auxiliar `casamento-jair-aimee-response-store`, configurados em `cloudflare.config.ts`.
+
+## Verificação
+
+Antes de publicar alterações, execute:
+
+```bash
+npm run lint
+npm run build
+```
+
+Para validar o build voltado à Cloudflare/Vinext:
+
+```bash
+npm run build:vinext
+```
