@@ -22,7 +22,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Casamento Jair & Aimée • 24 de Outubro de 2025",
+  title: "Casamento Jair & Aimée",
   description:
     "Portal oficial do casamento de Jair & Aimée: nossa história, curiosidades, lista de presentes e confirmação de presença (RSVP).",
 };

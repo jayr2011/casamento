@@ -5,7 +5,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { RsvpForm } from "@/components/RsvpForm";
 
 export const metadata: Metadata = {
-  title: "Confirmação de Presença (RSVP) • Casamento Jair & Aimée",
+  title: "Confirmação de Presença (RSVP) • Jair & Aimée",
   description:
     "Confirme sua presença no casamento de Jair & Aimée e tire suas dúvidas sobre o grande dia.",
 };

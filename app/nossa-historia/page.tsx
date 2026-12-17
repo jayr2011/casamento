@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { StoryCarousel } from "@/components/StoryCarousel";
 import { StoryTimeline } from "@/components/StoryTimeline";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
-  title: "Nossa História • Casamento Jair & Aimée",
+  title: "Nossa História • Jair & Aimée",
   description:
     "Conheça a história e a linha do tempo de Jair & Aimée.",
 };

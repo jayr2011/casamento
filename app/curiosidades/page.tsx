@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CoupleQuiz } from "@/components/CoupleQuiz";
 import { CuriositiesTabs } from "@/components/CuriositiesTabs";
-import { MomentsCarousel } from "@/components/MomentsCarousel";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-  title: "Curiosidades dos Noivos • Casamento Jair & Aimée",
+  title: "Curiosidades dos Noivos • Jair & Aimée",
   description:
     "Segredos, manias cotidianas, bastidores e quiz interativo de Jair & Aimée.",
 };

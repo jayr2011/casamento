@@ -5,7 +5,7 @@ import { PixCopyBlock } from "@/components/PixCopyBlock";
 import { PixQrCode } from "@/components/PixQrCode";
 
 export const metadata: Metadata = {
-  title: "Lista de Presentes • Casamento Jair & Aimée",
+  title: "Lista de Presentes • Jair & Aimée",
   description:
     "Lista de presentes oficial para mobiliar a nova casa de Jair & Aimée.",
 };
