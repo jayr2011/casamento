@@ -1,24 +1,28 @@
-const REFRACT_MAP_SVG = [
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">',
-  "<defs>",
-  '<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">',
-  '<stop offset="0%" stop-color="#80e680"/>',
-  '<stop offset="20%" stop-color="#808080"/>',
-  '<stop offset="80%" stop-color="#808080"/>',
-  '<stop offset="100%" stop-color="#801a80"/>',
-  "</linearGradient>",
-  "</defs>",
-  '<rect width="100" height="100" fill="url(#g)"/>',
-  "</svg>",
-].join("");
+function buildRefractMapDataUri(gradientId: string) {
+  const svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">',
+    "<defs>",
+    `<linearGradient id="${gradientId}" x1="0" y1="0" x2="0" y2="1">`,
+    '<stop offset="0%" stop-color="#80e680"/>',
+    '<stop offset="20%" stop-color="#808080"/>',
+    '<stop offset="80%" stop-color="#808080"/>',
+    '<stop offset="100%" stop-color="#801a80"/>',
+    "</linearGradient>",
+    "</defs>",
+    `<rect width="100" height="100" fill="url(#${gradientId})"/>`,
+    "</svg>",
+  ].join("");
 
-const REFRACT_MAP_DATA_URI = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(REFRACT_MAP_SVG)}`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
 
 export function LiquidGlassFilter({
   id = "liquid-glass-refract",
 }: {
-  id?: string;
+  readonly id?: string;
 }) {
+  const refractMapDataUri = buildRefractMapDataUri(`${id}-gradient`);
+
   return (
     <svg
       aria-hidden="true"
@@ -37,7 +41,7 @@ export function LiquidGlassFilter({
           <feImage
             result="refract-map"
             preserveAspectRatio="none"
-            href={REFRACT_MAP_DATA_URI}
+            href={refractMapDataUri}
           />
           <feDisplacementMap
             in="SourceGraphic"

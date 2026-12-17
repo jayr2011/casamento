@@ -11,7 +11,7 @@ interface PixQrCodeProps {
 }
 
 const DEFAULT_PIX_QR_VALUE =
-  "https://casamento-jair-aimee.example/pix/casamento.jairyaimee@gmail.com";
+  "00020126430014BR.GOV.BCB.PIX0121memeamajair@gmail.com5204000053039865802BR5925JAIR COSTA DOS SANTOS JUN6009SAO PAULO622605224AI9HH2TYZ2RrurEPzj6qx6304481B";
 
 export function PixQrCode({
   value = DEFAULT_PIX_QR_VALUE,
