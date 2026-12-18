@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 
-const MONOGRAM_URL =
-  "https://lh3.googleusercontent.com/aida/ALJJyrBT6v1QkE8-LRwFWNdaCEEXiovQNYdoVasyplDQt4LhsbYmpP7rQx03ALJ5TsfcOs0J11UQdJJdNuEKnS04Z4LonPzYP_CZpECIYQlKIVA5cddxRVf6oqzux9o1vFoSke77DtmtryiwwY0ABKMlNrETiAkEtsgjwAInrSt2Ms7dUTtXkNi6gon6BAg90DI9LaBMAK3wxlhKXb5LZl-FFvZ0GXM8FTBby779tQb323zNMA";
-
 export function SiteFooter() {
   return (
     <footer className="w-full bg-surface-container pt-space-xl pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] lg:pb-space-xl border-t border-outline-variant/20">

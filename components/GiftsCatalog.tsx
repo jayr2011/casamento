@@ -27,6 +27,11 @@ interface GiftItem {
   image: string;
 }
 
+interface GiftSubmission {
+  guestName: string;
+  totalFormatted: string;
+}
+
 const GIFTS: GiftItem[] = [
   {
     id: "geladeira-side-by-side",
@@ -78,63 +83,183 @@ const GIFTS: GiftItem[] = [
   },
 ];
 
-export function GiftsCatalog() {
-  const [selectedGift, setSelectedGift] = useState<GiftItem | null>(null);
-  const [giftAmount, setGiftAmount] = useState("");
-  const [giftAmountDirty, setGiftAmountDirty] = useState(false);
-  const [giftAmountError, setGiftAmountError] = useState<string | null>(null);
+function validateGuestName(value: string) {
+  return value.trim().length < 2 ? "Erro: informe seu nome completo." : null;
+}
+
+function parseGiftAmount(value: string) {
+  const normalized = value.trim().replace(/\s/g, "");
+  const validFormat =
+    /^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(normalized) ||
+    /^\d+(?:,\d{1,2})?$/.test(normalized);
+
+  if (!validFormat) {
+    return null;
+  }
+
+  const amount = Number(normalized.replace(/\./g, "").replace(",", "."));
+  return amount > 0 ? amount : null;
+}
+
+function validateGiftAmount(value: string) {
+  return parseGiftAmount(value) === null
+    ? "Erro: informe um valor válido maior que zero."
+    : null;
+}
+
+function formatGiftAmount(value: string) {
+  const amount = parseGiftAmount(value);
+
+  return amount === null
+    ? "0,00"
+    : amount.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+}
+
+interface GiftCardProps {
+  gift: GiftItem;
+  deferred: boolean;
+  onSelect: (gift: GiftItem) => void;
+}
+
+function GiftCard({ gift, deferred, onSelect }: Readonly<GiftCardProps>) {
+  return (
+    <Card
+      className={cn(
+        "group flex flex-col overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300",
+        deferred && "defer-render-card"
+      )}
+    >
+      <div className="relative h-56 w-full overflow-hidden bg-surface-container-high">
+        <img
+          src={gift.image}
+          alt={gift.title}
+          width={600}
+          height={448}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+      </div>
+
+      <div className="p-6 flex flex-col flex-1 justify-between">
+        <div>
+          <span
+            className={cn(
+              "block font-label-sm text-label-sm uppercase tracking-widest font-semibold mb-1",
+              gift.categoryColorClass
+            )}
+          >
+            {gift.categoryLabel}
+          </span>
+          <h3 className="font-headline-sm text-headline-sm text-primary mb-2">
+            {gift.title}
+          </h3>
+          <p className="font-body-sm text-body-sm text-on-surface-variant mb-6 line-clamp-2">
+            {gift.description}
+          </p>
+        </div>
+
+        <div>
+          <Separator className="mb-4 bg-surface-container" />
+
+          <div className="flex items-center justify-between">
+            <div>
+              <span className="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                Contribuição
+              </span>
+              <span className="font-body-md text-body-md text-primary font-semibold">
+                Valor livre
+              </span>
+            </div>
+            <Button
+              type="button"
+              size="pill"
+              onClick={() => onSelect(gift)}
+              className="px-4 py-2.5 h-auto uppercase tracking-wider shadow-md"
+            >
+              Presentear
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+interface GiftThanksProps {
+  guestName: string;
+  totalFormatted: string;
+  onClose: () => void;
+}
+
+function GiftThanks({ guestName, totalFormatted, onClose }: Readonly<GiftThanksProps>) {
+  return (
+    <output className="block text-center py-6">
+      <h4 className="font-headline-md text-headline-md text-primary mb-2">
+        Muito Obrigado de Coração!
+      </h4>
+      <p className="font-body-md text-body-md text-on-surface-variant mb-6">
+        {guestName ? `${guestName}, seu` : "Seu"} presente e recado aqueceram
+        nossos corações. Finalize via PIX para nossa chave oficial (R${" "}
+        {totalFormatted}) para confirmar o presente!
+      </p>
+      <Button
+        type="button"
+        variant="primary"
+        size="pill"
+        onClick={onClose}
+        className="px-6 py-2.5 h-auto uppercase tracking-wider"
+      >
+        Fechar
+      </Button>
+    </output>
+  );
+}
+
+interface GiftFormProps {
+  onSubmit: (submission: GiftSubmission) => void;
+}
+
+function GiftForm({ onSubmit }: Readonly<GiftFormProps>) {
   const [guestName, setGuestName] = useState("");
   const [guestNameDirty, setGuestNameDirty] = useState(false);
   const [guestNameError, setGuestNameError] = useState<string | null>(null);
+  const [giftAmount, setGiftAmount] = useState("");
+  const [giftAmountDirty, setGiftAmountDirty] = useState(false);
+  const [giftAmountError, setGiftAmountError] = useState<string | null>(null);
   const [guestMessage, setGuestMessage] = useState("");
-  const [modalSubmitted, setModalSubmitted] = useState(false);
   const guestNameRef = useRef<HTMLInputElement>(null);
   const giftAmountRef = useRef<HTMLInputElement>(null);
+  const totalFormatted = formatGiftAmount(giftAmount);
 
-  function validateGuestName(value: string) {
-    return value.trim().length < 2
-      ? "Erro: informe seu nome completo."
-      : null;
-  }
+  function handleGuestNameChange(value: string) {
+    setGuestName(value);
+    setGuestNameDirty(true);
 
-  function parseGiftAmount(value: string) {
-    const normalized = value.trim().replace(/\s/g, "");
-    const validFormat =
-      /^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(normalized) ||
-      /^\d+(?:,\d{1,2})?$/.test(normalized);
-
-    if (!validFormat) {
-      return null;
+    if (guestNameError && !validateGuestName(value)) {
+      setGuestNameError(null);
     }
-
-    const amount = Number(normalized.replace(/\./g, "").replace(",", "."));
-    return amount > 0 ? amount : null;
   }
 
-  function validateGiftAmount(value: string) {
-    return parseGiftAmount(value) === null
-      ? "Erro: informe um valor válido maior que zero."
-      : null;
+  function handleGuestNameBlur(value: string) {
+    if (guestNameDirty || guestNameError) {
+      setGuestNameError(validateGuestName(value));
+    }
   }
 
-  function openModal(gift: GiftItem) {
-    setSelectedGift(gift);
-    setGiftAmount("");
-    setGiftAmountDirty(false);
-    setGiftAmountError(null);
-    setGuestName("");
-    setGuestNameDirty(false);
-    setGuestNameError(null);
-    setGuestMessage("");
-    setModalSubmitted(false);
+  function handleGiftAmountChange(value: string) {
+    setGiftAmount(value);
+    setGiftAmountDirty(true);
+
+    if (giftAmountError && !validateGiftAmount(value)) {
+      setGiftAmountError(null);
+    }
   }
 
-  function closeModal() {
-    setSelectedGift(null);
-    setGiftAmountDirty(false);
-    setGiftAmountError(null);
-    setGuestNameDirty(false);
-    setGuestNameError(null);
+  function handleGiftAmountBlur(value: string) {
+    if (giftAmountDirty || giftAmountError) {
+      setGiftAmountError(validateGiftAmount(value));
+    }
   }
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
@@ -151,89 +276,204 @@ export function GiftsCatalog() {
       guestNameRef.current?.focus();
       return;
     }
+
     if (amountError) {
       giftAmountRef.current?.focus();
       return;
     }
 
-    setModalSubmitted(true);
+    onSubmit({ guestName, totalFormatted });
   }
 
-  const parsedGiftAmount = parseGiftAmount(giftAmount);
-  const totalFormatted = parsedGiftAmount
-    ? parsedGiftAmount.toLocaleString("pt-BR", {
-        minimumFractionDigits: 2,
-      })
-    : "0,00";
+  return (
+    <form className="space-y-4" noValidate onSubmit={handleSubmit}>
+      <div className="space-y-1.5">
+        <Label
+          htmlFor="gift-guest-name"
+          className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
+        >
+          Seu Nome Completo{" "}
+          <span className="text-error" aria-hidden="true">
+            *
+          </span>
+        </Label>
+        <Input
+          ref={guestNameRef}
+          id="gift-guest-name"
+          name="guestName"
+          type="text"
+          required
+          autoComplete="name"
+          enterKeyHint="next"
+          aria-invalid={guestNameError ? "true" : "false"}
+          aria-describedby={
+            guestNameError ? "gift-guest-name-error" : undefined
+          }
+          value={guestName}
+          onChange={(e) => handleGuestNameChange(e.target.value)}
+          onBlur={(e) => handleGuestNameBlur(e.target.value)}
+          placeholder="Como quer ser identificado"
+        />
+        {guestNameError ? (
+          <p
+            id="gift-guest-name-error"
+            className="font-body-sm text-body-sm text-error"
+          >
+            {guestNameError}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="space-y-1.5">
+        <Label
+          htmlFor="gift-amount"
+          className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
+        >
+          Valor do Presente{" "}
+          <span className="text-error" aria-hidden="true">
+            *
+          </span>
+        </Label>
+        <p
+          id="gift-amount-hint"
+          className="font-body-sm text-body-sm text-on-surface-variant"
+        >
+          Escolha quanto deseja contribuir para este presente.
+        </p>
+        <div className="relative">
+          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-body-md text-on-surface-variant">
+            R$
+          </span>
+          <Input
+            ref={giftAmountRef}
+            id="gift-amount"
+            name="giftAmount"
+            type="text"
+            required
+            inputMode="decimal"
+            enterKeyHint="next"
+            aria-invalid={giftAmountError ? "true" : "false"}
+            aria-describedby={
+              giftAmountError
+                ? "gift-amount-hint gift-amount-error"
+                : "gift-amount-hint"
+            }
+            value={giftAmount}
+            onChange={(e) => handleGiftAmountChange(e.target.value)}
+            onBlur={(e) => handleGiftAmountBlur(e.target.value)}
+            placeholder="150,00"
+            className="pl-11"
+          />
+        </div>
+        {giftAmountError ? (
+          <p
+            id="gift-amount-error"
+            className="font-body-sm text-body-sm text-error"
+          >
+            {giftAmountError}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="space-y-1.5">
+        <Label
+          htmlFor="gift-guest-message"
+          className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
+        >
+          Mensagem de Carinho aos Noivos
+        </Label>
+        <Textarea
+          id="gift-guest-message"
+          name="guestMessage"
+          rows={3}
+          enterKeyHint="done"
+          value={guestMessage}
+          onChange={(e) => setGuestMessage(e.target.value)}
+          placeholder="Escreva votos de felicidade para Jair & Aimée..."
+          className="min-h-21"
+        />
+      </div>
+
+      <div className="pt-2">
+        <Separator className="bg-surface-container-high" />
+        <div className="flex justify-between items-center py-3">
+          <span className="font-label-lg text-label-lg text-on-surface-variant">
+            Total do Presente:
+          </span>
+          <span className="font-headline-sm text-headline-sm text-primary font-bold">
+            R$ {totalFormatted}
+          </span>
+        </div>
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full py-3.5 h-auto uppercase tracking-wider font-semibold shadow-lg"
+        >
+          <span>Confirmar &amp; Ir para Pagamento</span>
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+interface GiftCheckoutProps {
+  gift: GiftItem;
+  onClose: () => void;
+}
+
+function GiftCheckout({ gift, onClose }: Readonly<GiftCheckoutProps>) {
+  const [submission, setSubmission] = useState<GiftSubmission | null>(null);
+
+  return (
+    <>
+      <DialogHeader className="items-center text-center mb-2">
+        <span className="font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-2">
+          {gift.categoryLabel}
+        </span>
+        <DialogTitle>{gift.modalTitle}</DialogTitle>
+        <DialogDescription>
+          Preencha seus dados para enviar um recado com o presente.
+        </DialogDescription>
+      </DialogHeader>
+
+      {submission ? (
+        <GiftThanks
+          guestName={submission.guestName}
+          totalFormatted={submission.totalFormatted}
+          onClose={onClose}
+        />
+      ) : (
+        <GiftForm onSubmit={setSubmission} />
+      )}
+    </>
+  );
+}
+
+export function GiftsCatalog() {
+  const [selectedGift, setSelectedGift] = useState<GiftItem | null>(null);
+
+  function handleClose() {
+    setSelectedGift(null);
+  }
+
+  function handleOpenChange(open: boolean) {
+    if (!open) {
+      handleClose();
+    }
+  }
 
   return (
     <>
       <section className="max-w-7xl mx-auto px-6 lg:px-12 py-12 w-full">
-        {/* Product Grid */}
         {GIFTS.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
             {GIFTS.map((gift, index) => (
-              <Card
+              <GiftCard
                 key={gift.id}
-                className={cn(
-                  "group flex flex-col overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300",
-                  index >= 4 && "defer-render-card"
-                )}
-              >
-                <div className="relative h-56 w-full overflow-hidden bg-surface-container-high">
-                  <img
-                    src={gift.image}
-                    alt={gift.title}
-                    width={600}
-                    height={448}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-
-                <div className="p-6 flex flex-col flex-1 justify-between">
-                  <div>
-                    <span
-                      className={cn(
-                        "block font-label-sm text-label-sm uppercase tracking-widest font-semibold mb-1",
-                        gift.categoryColorClass
-                      )}
-                    >
-                      {gift.categoryLabel}
-                    </span>
-                    <h3 className="font-headline-sm text-headline-sm text-primary mb-2">
-                      {gift.title}
-                    </h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant mb-6 line-clamp-2">
-                      {gift.description}
-                    </p>
-                  </div>
-
-                  <div>
-                    <Separator className="mb-4 bg-surface-container" />
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                          Contribuição
-                        </span>
-                        <span className="font-body-md text-body-md text-primary font-semibold">
-                          Valor livre
-                        </span>
-                      </div>
-                      <Button
-                        type="button"
-                        size="pill"
-                        onClick={() => openModal(gift)}
-                        className="px-4 py-2.5 h-auto uppercase tracking-wider shadow-md"
-                      >
-                        Presentear
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </Card>
+                gift={gift}
+                deferred={index >= 4}
+                onSelect={setSelectedGift}
+              />
             ))}
           </div>
         ) : (
@@ -248,202 +488,14 @@ export function GiftsCatalog() {
         )}
       </section>
 
-      {/* Interactive Gift Checkout Dialog */}
-      <Dialog
-        open={Boolean(selectedGift)}
-        onOpenChange={(open) => {
-          if (!open) {
-            closeModal();
-          }
-        }}
-      >
+      <Dialog open={Boolean(selectedGift)} onOpenChange={handleOpenChange}>
         <DialogContent>
           {selectedGift ? (
-            <>
-              <DialogHeader className="items-center text-center mb-2">
-                <span className="font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-2">
-                  {selectedGift.categoryLabel}
-                </span>
-                <DialogTitle>{selectedGift.modalTitle}</DialogTitle>
-                <DialogDescription>
-                  Preencha seus dados para enviar um recado com o presente.
-                </DialogDescription>
-              </DialogHeader>
-
-              {!modalSubmitted ? (
-                <form className="space-y-4" noValidate onSubmit={handleSubmit}>
-                  <div className="space-y-1.5">
-                    <Label
-                      htmlFor="gift-guest-name"
-                      className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
-                    >
-                      Seu Nome Completo{" "}
-                      <span className="text-error" aria-hidden="true">
-                        *
-                      </span>
-                    </Label>
-                    <Input
-                      ref={guestNameRef}
-                      id="gift-guest-name"
-                      name="guestName"
-                      type="text"
-                      required
-                      autoComplete="name"
-                      enterKeyHint="next"
-                      aria-invalid={guestNameError ? "true" : "false"}
-                      aria-describedby={
-                        guestNameError ? "gift-guest-name-error" : undefined
-                      }
-                      value={guestName}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setGuestName(val);
-                        setGuestNameDirty(true);
-                        if (guestNameError && !validateGuestName(val)) {
-                          setGuestNameError(null);
-                        }
-                      }}
-                      onBlur={(e) => {
-                        if (guestNameDirty || guestNameError) {
-                          setGuestNameError(validateGuestName(e.target.value));
-                        }
-                      }}
-                      placeholder="Como quer ser identificado"
-                    />
-                    {guestNameError ? (
-                      <p
-                        id="gift-guest-name-error"
-                        className="font-body-sm text-body-sm text-error"
-                      >
-                        {guestNameError}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <Label
-                      htmlFor="gift-amount"
-                      className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
-                    >
-                      Valor do Presente{" "}
-                      <span className="text-error" aria-hidden="true">
-                        *
-                      </span>
-                    </Label>
-                    <p
-                      id="gift-amount-hint"
-                      className="font-body-sm text-body-sm text-on-surface-variant"
-                    >
-                      Escolha quanto deseja contribuir para este presente.
-                    </p>
-                    <div className="relative">
-                      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-body-md text-on-surface-variant">
-                        R$
-                      </span>
-                      <Input
-                        ref={giftAmountRef}
-                        id="gift-amount"
-                        name="giftAmount"
-                        type="text"
-                        required
-                        inputMode="decimal"
-                        enterKeyHint="next"
-                        aria-invalid={giftAmountError ? "true" : "false"}
-                        aria-describedby={
-                          giftAmountError
-                            ? "gift-amount-hint gift-amount-error"
-                            : "gift-amount-hint"
-                        }
-                        value={giftAmount}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setGiftAmount(val);
-                          setGiftAmountDirty(true);
-                          if (giftAmountError && !validateGiftAmount(val)) {
-                            setGiftAmountError(null);
-                          }
-                        }}
-                        onBlur={(e) => {
-                          if (giftAmountDirty || giftAmountError) {
-                            setGiftAmountError(
-                              validateGiftAmount(e.target.value)
-                            );
-                          }
-                        }}
-                        placeholder="150,00"
-                        className="pl-11"
-                      />
-                    </div>
-                    {giftAmountError ? (
-                      <p
-                        id="gift-amount-error"
-                        className="font-body-sm text-body-sm text-error"
-                      >
-                        {giftAmountError}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <Label
-                      htmlFor="gift-guest-message"
-                      className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
-                    >
-                      Mensagem de Carinho aos Noivos
-                    </Label>
-                    <Textarea
-                      id="gift-guest-message"
-                      name="guestMessage"
-                      rows={3}
-                      enterKeyHint="done"
-                      value={guestMessage}
-                      onChange={(e) => setGuestMessage(e.target.value)}
-                      placeholder="Escreva votos de felicidade para Jair & Aimée..."
-                      className="min-h-21"
-                    />
-                  </div>
-
-                  <div className="pt-2">
-                    <Separator className="bg-surface-container-high" />
-                    <div className="flex justify-between items-center py-3">
-                      <span className="font-label-lg text-label-lg text-on-surface-variant">
-                        Total do Presente:
-                      </span>
-                      <span className="font-headline-sm text-headline-sm text-primary font-bold">
-                        R$ {totalFormatted}
-                      </span>
-                    </div>
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="w-full py-3.5 h-auto uppercase tracking-wider font-semibold shadow-lg"
-                    >
-                      <span>Confirmar &amp; Ir para Pagamento</span>
-                    </Button>
-                  </div>
-                </form>
-              ) : (
-                <div role="status" className="text-center py-6">
-                  <h4 className="font-headline-md text-headline-md text-primary mb-2">
-                    Muito Obrigado de Coração!
-                  </h4>
-                  <p className="font-body-md text-body-md text-on-surface-variant mb-6">
-                    {guestName ? `${guestName}, seu` : "Seu"} presente e recado
-                    aqueceram nossos corações. Finalize via PIX para nossa chave
-                    oficial (R$ {totalFormatted}) para confirmar o presente!
-                  </p>
-                  <Button
-                    type="button"
-                    variant="primary"
-                    size="pill"
-                    onClick={closeModal}
-                    className="px-6 py-2.5 h-auto uppercase tracking-wider"
-                  >
-                    Fechar
-                  </Button>
-                </div>
-              )}
-            </>
+            <GiftCheckout
+              key={selectedGift.id}
+              gift={selectedGift}
+              onClose={handleClose}
+            />
           ) : null}
         </DialogContent>
       </Dialog>
