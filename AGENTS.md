@@ -4,10 +4,10 @@ Next.js 16 + React 19 app deployed to Cloudflare Workers via vinext.
 
 ## Commands
 
-- `npm run dev` — Next.js dev server (Turbopack)
-- `npm run dev:vinext` — vinext dev server on port 3001 (Vite + workerd, closer to production)
-- `npm run build` / `npm run build:vinext` — production builds
-- `npm run deploy:vinext` — deploy to Cloudflare Workers
+- `pnpm run dev` — Next.js dev server (Turbopack)
+- `pnpm run dev:vinext` — vinext dev server on port 3001 (Vite + workerd, closer to production)
+- `pnpm run build` / `pnpm run build:vinext` — production builds
+- `pnpm run deploy:vinext` — deploy to Cloudflare Workers
 ## Padrão de commits
 ```text
   feat, chore e etc seguido da mensagem em português

@@ -36,12 +36,12 @@ O site centraliza informações do evento, a história do casal, curiosidades, l
 ## Requisitos
 
 - Node.js na versão definida em `.nvmrc` (**26**)
-- npm
+- pnpm
 
 ## Instalação
 
 ```bash
-pnpm ci
+pnpm install --frozen-lockfile
 ```
 
 ## Desenvolvimento
@@ -66,15 +66,15 @@ A aplicação ficará disponível em `http://localhost:3001`.
 
 | Comando | Descrição |
 | --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento do Next.js |
-| `npm run build` | Gera o build de produção do Next.js |
-| `npm run start` | Inicia o build do Next.js em modo produção |
-| `npm run lint` | Executa o oxlin |
-| `npm run dev:vinext` | Inicia o ambiente Vinext/Vite na porta 3001 |
-| `npm run build:vinext` | Gera o build Vinext/Vite |
-| `npm run start:vinext` | Visualiza o build Vinext/Vite |
-| `npm run deploy:vinext` | Faz deploy para Cloudflare usando Vinext com warm cache |
-| `npm run deploy:response-store` | Faz deploy do worker auxiliar de Response Store |
+| `pnpm run dev` | Inicia o servidor de desenvolvimento do Next.js |
+| `pnpm run build` | Gera o build de produção do Next.js |
+| `pnpm run start` | Inicia o build do Next.js em modo produção |
+| `pnpm run lint` | Executa o oxlint |
+| `pnpm run dev:vinext` | Inicia o ambiente Vinext/Vite na porta 3001 |
+| `pnpm run build:vinext` | Gera o build Vinext/Vite |
+| `pnpm run start:vinext` | Visualiza o build Vinext/Vite |
+| `pnpm run deploy:vinext` | Faz deploy para Cloudflare usando Vinext com warm cache |
+| `pnpm run deploy:response-store` | Faz deploy do worker auxiliar de Response Store |
 
 ## Estrutura do projeto
 
