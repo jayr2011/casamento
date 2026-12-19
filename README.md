@@ -41,7 +41,7 @@ O site centraliza informações do evento, a história do casal, curiosidades, l
 ## Instalação
 
 ```bash
-npm ci
+pnpm ci
 ```
 
 ## Desenvolvimento
@@ -49,7 +49,7 @@ npm ci
 ### Next.js
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 A aplicação ficará disponível em `http://localhost:3000`.
@@ -57,7 +57,7 @@ A aplicação ficará disponível em `http://localhost:3000`.
 ### Vinext + Vite
 
 ```bash
-npm run dev:vinext
+pnpm run dev:vinext
 ```
 
 A aplicação ficará disponível em `http://localhost:3001`.
@@ -69,7 +69,7 @@ A aplicação ficará disponível em `http://localhost:3001`.
 | `npm run dev` | Inicia o servidor de desenvolvimento do Next.js |
 | `npm run build` | Gera o build de produção do Next.js |
 | `npm run start` | Inicia o build do Next.js em modo produção |
-| `npm run lint` | Executa o ESLint |
+| `npm run lint` | Executa o oxlin |
 | `npm run dev:vinext` | Inicia o ambiente Vinext/Vite na porta 3001 |
 | `npm run build:vinext` | Gera o build Vinext/Vite |
 | `npm run start:vinext` | Visualiza o build Vinext/Vite |
@@ -115,12 +115,12 @@ Alguns dados do evento estão centralizados diretamente nos componentes:
 Antes de publicar alterações, execute:
 
 ```bash
-npm run lint
-npm run build
+pnpm run lint
+pnpm run build
 ```
 
 Para validar o build voltado à Cloudflare/Vinext:
 
 ```bash
-npm run build:vinext
+pnpm run build:vinext
 ```
