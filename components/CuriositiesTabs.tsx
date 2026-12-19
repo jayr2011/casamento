@@ -92,8 +92,8 @@ export function CuriositiesTabs() {
           </div>
           <div className="lg:col-span-5 h-80 sm:h-95 rounded-xl overflow-hidden shadow-md">
             <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbDplXJJhzFpbYFoyCSZ6S56-alR36pVnkgoPJDLz5m5-gKa6G3EZhZadxMB-IFwl600qFb2Rjuf6ou-sGTr6PV8bNB0wgxA1_cbix5L4P5F9s41gqqxyDNlFru9977cfhV9K-kMj2cn_HhGC8nguoKNrBVF1QZe9R8_6q3GQ5nZarYoh9pgp4FLPZvH_jjwKIeayCE7TQHxuAJQbA7CJM_yC-olI4BeOPUmgcEwQe"
-              alt="Piquenique do primeiro eu te amo"
+              src="https://kteasxmauipqfossqfoq.supabase.co/storage/v1/object/public/fotos-casal/formatura.png"
+              alt="casal junto em uma formatura"
               width={600}
               height={640}
               loading="lazy"
