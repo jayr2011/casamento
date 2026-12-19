@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Card } from "@/components/ui/card";
 
 // Cerimônia às 16h no horário de Belém (UTC-3, sem horário de verão).
-const TARGET_TIMESTAMP = new Date("2025-10-24T16:00:00-03:00").getTime();
+const TARGET_TIMESTAMP = new Date("2027-02-22T16:00:00-03:00").getTime();
 
 const EMPTY_SUBSCRIBE = () => () => {};
 

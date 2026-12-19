@@ -22,9 +22,9 @@ const INFO_CARDS = [
   },
   {
     eyebrow: "Momento Inesquecível",
-    title: "Em Breve",
+    title: "22 de Fevereiro de 2027",
     description:
-      "A data exata será divulgada individualmente a todos os convidados confirmados por WhatsApp e e-mail.",
+      "Segunda-feira, às 16h00 — reserve este dia especial para celebrar conosco.",
   },
   {
     eyebrow: "Código de Vestimenta",
@@ -48,8 +48,8 @@ export default function ConfirmacaoRsvpPage() {
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
             Querido(a) convidado(a), sua presença tornará nosso dia ainda mais
-            inesquecível. Por favor, confirme com carinho até 30 dias antes do
-            evento.
+            inesquecível. Por favor, confirme com carinho até um dia antes do
+            evento (21 de Fevereiro de 2027).
           </p>
           <div className="mt-8 flex items-center gap-3 text-secondary">
             <Separator className="w-12 bg-secondary-fixed-dim" />

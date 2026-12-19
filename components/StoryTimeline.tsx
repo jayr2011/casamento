@@ -34,7 +34,7 @@ const MILESTONES = [
   },
   {
     id: "m4",
-    date: "Em Breve",
+    date: "22 de Fevereiro de 2027",
     title: "O Grande Dia",
     description:
       "A celebração cercada pelas pessoas que mais amamos na vida, festejando a união perante Deus e família.",

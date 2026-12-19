@@ -19,7 +19,7 @@ export function SiteFooter() {
               O Grande Dia
             </span>
             <div className="font-headline-md text-headline-md text-primary font-semibold">
-              24 • Outubro • 2025
+              22 • Fevereiro • 2027
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant">
               Quinta das Flores, Cerimonial Campestre
@@ -68,7 +68,7 @@ export function SiteFooter() {
         <Separator className="mt-space-xl mb-space-md bg-outline-variant/20" />
 
         <div className="text-center flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-body-sm text-body-sm">
-          <p>© 2025 Jair &amp; Aimée. Feito com amor para o nosso dia especial.</p>
+          <p>© 2027 Jair &amp; Aimée. Feito com amor para o nosso dia especial.</p>
           <p className="font-label-sm text-label-sm uppercase tracking-wider text-secondary">
             #CASAMENTOJAIREAIMEE
           </p>

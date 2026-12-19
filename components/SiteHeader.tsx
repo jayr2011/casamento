@@ -20,7 +20,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,16,12,0.04)]">
       <div className="bg-primary-container text-surface px-margin-mobile md:px-margin pb-space-xs pt-[max(var(--spacing-space-xs),env(safe-area-inset-top,0px))] text-center font-label-sm text-label-sm uppercase tracking-widest">
-        <span>24 de Outubro de 2025 • Quinta das Flores</span>
+        <span>22 de Fevereiro de 2027 • Quinta das Flores</span>
       </div>
 
       <div className="h-16 md:h-20 max-w-300 mx-auto px-margin-mobile md:px-gutter flex items-center justify-between gap-space-md">

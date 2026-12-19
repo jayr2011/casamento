@@ -11,9 +11,9 @@ const HERO_IMAGE_URL =
 const ESSENTIAL_INFO = [
   {
     label: "Quando",
-    title: "24 de Outubro de 2025",
+    title: "22 de Fevereiro de 2027",
     description:
-      "Sexta-feira, às 16h00 (início pontual da cerimônia ao pôr do sol).",
+      "Segunda-feira, às 16h00 (início pontual da cerimônia ao pôr do sol).",
   },
   {
     label: "Onde",
@@ -62,7 +62,7 @@ const HUB_CARDS = [
     eyebrow: "RSVP Online",
     title: "Confirmação de Presença",
     description:
-      "Por favor, confirme sua presença até o dia 30 de Setembro de 2025 para nos ajudar a organizar todos os detalhes com muito conforto e carinho para você.",
+      "Por favor, confirme sua presença até o dia 21 de Fevereiro de 2027 para nos ajudar a organizar todos os detalhes com muito conforto e carinho para você.",
     cta: "Confirmar Presença Agora",
     primaryCta: true,
   },
@@ -82,7 +82,7 @@ export default function HomePage() {
               </div>
 
               <span className="font-label-lg text-label-lg tracking-[0.2em] uppercase text-secondary font-medium mb-space-xs">
-                24 de Outubro de 2025 • Quinta das Flores
+                22 de Fevereiro de 2027 • Quinta das Flores
               </span>
 
               <h1 className="font-headline-display text-headline-display-mobile sm:text-headline-display text-primary tracking-tight font-semibold mt-1 mb-space-md">
