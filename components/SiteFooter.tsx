@@ -13,56 +13,6 @@ export function SiteFooter() {
               </span>
             </div>
           </div>
-
-          <div className="flex flex-col items-center text-center gap-space-xs">
-            <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary">
-              O Grande Dia
-            </span>
-            <div className="font-headline-md text-headline-md text-primary font-semibold">
-              22 • Fevereiro • 2027
-            </div>
-            <p className="font-body-sm text-body-sm text-on-surface-variant">
-              Quinta das Flores, Cerimonial Campestre
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center md:items-end gap-space-xs">
-            <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary">
-              Informações Úteis
-            </span>
-            <div className="flex flex-col items-center md:items-end gap-space-xs">
-              <Link
-                href="/"
-                className="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
-              >
-                Início
-              </Link>
-              <Link
-                href="/nossa-historia"
-                className="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
-              >
-                Nossa História
-              </Link>
-              <Link
-                href="/curiosidades"
-                className="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
-              >
-                Curiosidades
-              </Link>
-              <Link
-                href="/lista-de-presentes"
-                className="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
-              >
-                Lista de Presentes (Lojinha)
-              </Link>
-              <Link
-                href="/confirmacao-rsvp"
-                className="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
-              >
-                Confirmar Presença (RSVP)
-              </Link>
-            </div>
-          </div>
         </div>
 
         <Separator className="mt-space-xl mb-space-md bg-outline-variant/20" />
