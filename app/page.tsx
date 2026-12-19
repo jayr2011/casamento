@@ -266,7 +266,7 @@ export default function HomePage() {
                   <PixQrCode size={112} title="QR Code PIX" />
                 </div>
                 <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">
-                  Conta Banco C6 • Jair &amp; Aimée
+                  Conta Banco Itaú • Jair &amp; Aimée
                 </span>
               </Card>
             </div>

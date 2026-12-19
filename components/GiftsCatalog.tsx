@@ -34,11 +34,11 @@ interface GiftSubmission {
 
 const GIFTS: GiftItem[] = [
   {
-    id: "geladeira-side-by-side",
-    title: "Geladeira Side by Side Inox",
-    modalTitle: "Geladeira Side by Side para a Cozinha Nova",
+    id: "geladeira",
+    title: "Geladeira",
+    modalTitle: "Geladeira",
     description:
-      "Para manter sempre fresquinhos os ingredientes dos nossos almoços em família e os brindes com os amigos.",
+      "Para manter sempre fresquinhos os ingredientes dos nossos almoços em família.",
     category: "cozinha",
     categoryLabel: "Cozinha",
     categoryColorClass: "text-tertiary",
