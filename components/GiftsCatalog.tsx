@@ -175,7 +175,7 @@ function GiftCard({ gift, deferred, onSelect }: Readonly<GiftCardProps>) {
               type="button"
               size="pill"
               onClick={() => onSelect(gift)}
-              className="px-4 py-2.5 h-auto uppercase tracking-wider shadow-md"
+              className="px-4 py-2.5 h-auto uppercase tracking-wider"
             >
               Presentear
             </Button>
@@ -407,7 +407,7 @@ function GiftForm({ onSubmit }: Readonly<GiftFormProps>) {
         <Button
           type="submit"
           size="lg"
-          className="w-full py-3.5 h-auto uppercase tracking-wider font-semibold shadow-lg"
+          className="w-full py-3.5 h-auto uppercase tracking-wider font-semibold"
         >
           <span>Confirmar &amp; Ir para Pagamento</span>
         </Button>

@@ -82,7 +82,7 @@ export default function CuriosidadesPage() {
               asChild
               variant="icon"
               size="pill"
-              className="px-8 py-3.5 h-auto text-primary hover:bg-surface-bright shadow-md text-center"
+              className="px-8 py-3.5 h-auto text-primary text-center"
             >
               <Link href="/confirmacao-rsvp">Deixar Meu Recado</Link>
             </Button>
@@ -90,7 +90,7 @@ export default function CuriosidadesPage() {
               asChild
               variant="outline"
               size="pill"
-              className="px-8 py-3.5 h-auto bg-transparent text-on-primary border-surface-dim hover:bg-surface-container-lowest/10 hover:text-on-primary text-center"
+              className="px-8 py-3.5 h-auto text-on-primary hover:text-on-primary text-center"
             >
               <Link href="/lista-de-presentes">Ver Presentes</Link>
             </Button>

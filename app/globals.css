@@ -350,6 +350,259 @@
   );
 }
 
+.liquid-glass-btn {
+  position: relative;
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(18px) saturate(185%) brightness(1.04);
+  background-color: var(--glass-btn-bg);
+  border: 1px solid var(--glass-btn-border);
+  box-shadow: var(--glass-btn-shadow);
+  transition-property: background-color, border-color, box-shadow, color, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+.liquid-glass-btn::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--glass-btn-sheen);
+  opacity: var(--glass-btn-sheen-opacity, 0.78);
+  transition: opacity 220ms ease-out;
+}
+
+.liquid-glass-btn:hover:not(:disabled) {
+  background-color: var(--glass-btn-bg-hover, var(--glass-btn-bg));
+  border-color: var(--glass-btn-border-hover, var(--glass-btn-border));
+  box-shadow: var(--glass-btn-shadow-hover, var(--glass-btn-shadow));
+}
+
+.liquid-glass-btn:hover:not(:disabled)::before {
+  opacity: var(--glass-btn-sheen-opacity-hover, 1);
+}
+
+.liquid-glass-btn:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--color-secondary) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.liquid-glass-btn-default {
+  --glass-btn-bg: color-mix(in oklab, var(--color-primary-container) 80%, transparent);
+  --glass-btn-bg-hover: color-mix(in oklab, var(--color-primary) 84%, transparent);
+  --glass-btn-border: rgba(255, 255, 255, 0.34);
+  --glass-btn-border-hover: rgba(255, 255, 255, 0.5);
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 68%
+  );
+  --glass-btn-shadow:
+    0 8px 22px -6px rgba(90, 29, 34, 0.34),
+    0 2px 8px -2px rgba(41, 16, 12, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.16);
+  --glass-btn-shadow-hover:
+    0 12px 28px -6px rgba(90, 29, 34, 0.42),
+    0 4px 12px -2px rgba(41, 16, 12, 0.2),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.56),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.22);
+}
+
+.liquid-glass-btn-primary {
+  --glass-btn-bg: color-mix(in oklab, var(--color-primary) 80%, transparent);
+  --glass-btn-bg-hover: color-mix(in oklab, var(--color-primary-container) 84%, transparent);
+  --glass-btn-border: rgba(255, 255, 255, 0.32);
+  --glass-btn-border-hover: rgba(255, 255, 255, 0.48);
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.07) 42%,
+    transparent 68%
+  );
+  --glass-btn-shadow:
+    0 10px 26px -6px rgba(62, 7, 15, 0.4),
+    0 3px 10px -2px rgba(41, 16, 12, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.15);
+  --glass-btn-shadow-hover:
+    0 14px 30px -6px rgba(62, 7, 15, 0.48),
+    0 4px 12px -2px rgba(41, 16, 12, 0.22),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.54),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.22);
+}
+
+.liquid-glass-btn-gold {
+  --glass-btn-bg: color-mix(in oklab, var(--color-secondary) 82%, transparent);
+  --glass-btn-bg-hover: color-mix(in oklab, var(--color-secondary-fixed) 82%, transparent);
+  --glass-btn-border: rgba(255, 248, 220, 0.42);
+  --glass-btn-border-hover: rgba(255, 255, 255, 0.72);
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.08) 44%,
+    transparent 68%
+  );
+  --glass-btn-shadow:
+    0 8px 22px -6px rgba(106, 94, 28, 0.42),
+    0 2px 8px -2px rgba(33, 27, 0, 0.2),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.18);
+  --glass-btn-shadow-hover:
+    0 12px 26px -6px rgba(244, 227, 147, 0.36),
+    0 4px 10px -2px rgba(33, 27, 0, 0.18),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.liquid-glass-btn-secondary {
+  --glass-btn-bg: color-mix(in oklab, var(--color-secondary-fixed) 62%, transparent);
+  --glass-btn-bg-hover: color-mix(in oklab, var(--color-secondary-fixed-dim) 74%, transparent);
+  --glass-btn-border: rgba(255, 255, 255, 0.74);
+  --glass-btn-border-hover: rgba(255, 255, 255, 0.92);
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.14) 40%,
+    transparent 64%
+  );
+  --glass-btn-shadow:
+    0 0 0 0.5px rgba(106, 94, 28, 0.16),
+    0 6px 18px -6px rgba(106, 94, 28, 0.22),
+    0 2px 6px -2px rgba(33, 27, 0, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(106, 94, 28, 0.1);
+  --glass-btn-shadow-hover:
+    0 0 0 0.5px rgba(106, 94, 28, 0.22),
+    0 10px 22px -6px rgba(106, 94, 28, 0.28),
+    0 3px 8px -2px rgba(33, 27, 0, 0.1),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(106, 94, 28, 0.12);
+}
+
+.liquid-glass-btn-champagne {
+  --glass-btn-bg: color-mix(in oklab, var(--color-secondary-container) 34%, rgba(255, 255, 255, 0.24));
+  --glass-btn-bg-hover: color-mix(in oklab, var(--color-secondary-container) 50%, rgba(255, 255, 255, 0.34));
+  --glass-btn-border: color-mix(in oklab, var(--color-secondary) 42%, rgba(255, 255, 255, 0.7));
+  --glass-btn-border-hover: color-mix(in oklab, var(--color-secondary) 54%, rgba(255, 255, 255, 0.88));
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.12) 40%,
+    transparent 64%
+  );
+  --glass-btn-shadow:
+    0 4px 14px -4px rgba(106, 94, 28, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 1px rgba(106, 94, 28, 0.08);
+  --glass-btn-shadow-hover:
+    0 8px 18px -4px rgba(106, 94, 28, 0.2),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(106, 94, 28, 0.1);
+}
+
+.liquid-glass-btn-surface {
+  --glass-btn-bg: color-mix(in oklab, var(--color-surface-container-highest) 60%, rgba(255, 255, 255, 0.24));
+  --glass-btn-bg-hover: color-mix(in oklab, var(--color-surface-container-highest) 74%, rgba(255, 255, 255, 0.32));
+  --glass-btn-border: rgba(255, 255, 255, 0.8);
+  --glass-btn-border-hover: rgba(255, 255, 255, 0.96);
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.16) 38%,
+    transparent 62%
+  );
+  --glass-btn-shadow:
+    0 0 0 0.5px rgba(62, 7, 15, 0.1),
+    0 6px 18px -6px rgba(41, 16, 12, 0.14),
+    0 2px 6px -2px rgba(41, 16, 12, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(62, 7, 15, 0.06);
+  --glass-btn-shadow-hover:
+    0 0 0 0.5px rgba(62, 7, 15, 0.14),
+    0 10px 22px -6px rgba(41, 16, 12, 0.18),
+    0 3px 8px -2px rgba(41, 16, 12, 0.1),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(62, 7, 15, 0.08);
+}
+
+.liquid-glass-btn-icon {
+  --glass-btn-bg: rgba(255, 255, 255, 0.68);
+  --glass-btn-bg-hover: rgba(255, 255, 255, 0.84);
+  --glass-btn-border: rgba(255, 255, 255, 0.88);
+  --glass-btn-border-hover: rgba(255, 255, 255, 1);
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.18) 38%,
+    transparent 62%
+  );
+  --glass-btn-shadow:
+    0 0 0 0.5px rgba(62, 7, 15, 0.08),
+    0 8px 20px -6px rgba(41, 16, 12, 0.16),
+    0 2px 6px -2px rgba(41, 16, 12, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(62, 7, 15, 0.05);
+  --glass-btn-shadow-hover:
+    0 0 0 0.5px rgba(62, 7, 15, 0.12),
+    0 12px 24px -6px rgba(41, 16, 12, 0.2),
+    0 3px 8px -2px rgba(41, 16, 12, 0.1),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(62, 7, 15, 0.07);
+}
+
+.liquid-glass-btn-outline {
+  --glass-btn-bg: rgba(255, 255, 255, 0.12);
+  --glass-btn-bg-hover: rgba(255, 255, 255, 0.24);
+  --glass-btn-border: color-mix(in oklab, currentColor 28%, rgba(255, 255, 255, 0.36));
+  --glass-btn-border-hover: color-mix(in oklab, currentColor 40%, rgba(255, 255, 255, 0.56));
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.05) 42%,
+    transparent 66%
+  );
+  --glass-btn-sheen-opacity: 0.65;
+  --glass-btn-shadow:
+    0 4px 14px -6px rgba(41, 16, 12, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1);
+  --glass-btn-shadow-hover:
+    0 8px 18px -6px rgba(41, 16, 12, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.16);
+}
+
+.liquid-glass-btn-ghost {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  --glass-btn-bg: transparent;
+  --glass-btn-bg-hover: color-mix(in oklab, var(--color-primary-container) 12%, rgba(255, 255, 255, 0.36));
+  --glass-btn-border: transparent;
+  --glass-btn-border-hover: rgba(255, 255, 255, 0.6);
+  --glass-btn-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.1) 42%,
+    transparent 66%
+  );
+  --glass-btn-sheen-opacity: 0;
+  --glass-btn-sheen-opacity-hover: 0.8;
+  --glass-btn-shadow: none;
+  --glass-btn-shadow-hover:
+    0 4px 12px -4px rgba(41, 16, 12, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.72);
+}
+
+.liquid-glass-btn-ghost:hover:not(:disabled) {
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+}
+
 .liquid-glass-transition,
 .liquid-glass-morph {
   transition-property: background-color, color, opacity, box-shadow;
@@ -397,6 +650,25 @@
   .liquid-glass-morph:active {
     transform: scale(0.96);
   }
+
+  .liquid-glass-btn {
+    transition-property: transform, background-color, border-color, box-shadow, color, opacity;
+    transition-duration: 360ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-timing-function: linear(
+      0,
+      0.28 12%,
+      0.86 30%,
+      1.05 48%,
+      0.99 68%,
+      1.005 84%,
+      1
+    );
+  }
+
+  .liquid-glass-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
 }
 
 .liquid-glass-nav :where(a, button):focus-visible {
@@ -427,6 +699,62 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+
+  .liquid-glass-btn,
+  .liquid-glass-btn-ghost:hover:not(:disabled) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .liquid-glass-btn::before {
+    display: none;
+  }
+
+  .liquid-glass-btn-default {
+    --glass-btn-bg: var(--color-primary-container);
+    --glass-btn-bg-hover: var(--color-primary);
+  }
+
+  .liquid-glass-btn-primary {
+    --glass-btn-bg: var(--color-primary);
+    --glass-btn-bg-hover: var(--color-primary-container);
+  }
+
+  .liquid-glass-btn-gold {
+    --glass-btn-bg: var(--color-secondary);
+    --glass-btn-bg-hover: var(--color-secondary-fixed);
+  }
+
+  .liquid-glass-btn-secondary {
+    --glass-btn-bg: var(--color-secondary-fixed);
+    --glass-btn-bg-hover: var(--color-secondary-fixed-dim);
+  }
+
+  .liquid-glass-btn-champagne {
+    --glass-btn-bg: var(--color-secondary-container);
+    --glass-btn-bg-hover: var(--color-secondary-fixed-dim);
+  }
+
+  .liquid-glass-btn-surface {
+    --glass-btn-bg: var(--color-surface-container-highest);
+    --glass-btn-bg-hover: var(--color-surface-container-high);
+    --glass-btn-border: rgba(83, 67, 67, 0.25);
+  }
+
+  .liquid-glass-btn-icon {
+    --glass-btn-bg: var(--color-surface-container-lowest);
+    --glass-btn-bg-hover: var(--color-surface-container-high);
+    --glass-btn-border: rgba(83, 67, 67, 0.22);
+  }
+
+  .liquid-glass-btn-outline {
+    --glass-btn-bg: transparent;
+    --glass-btn-bg-hover: var(--color-surface-container);
+  }
+
+  .liquid-glass-btn-ghost {
+    --glass-btn-bg-hover: var(--color-surface-container);
+  }
 }
 
 @media (forced-colors: active) {
@@ -439,5 +767,15 @@
   .liquid-glass-pill {
     border: 2px solid Highlight;
     background: Canvas;
+  }
+
+  .liquid-glass-btn {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .liquid-glass-btn::before {
+    display: none;
   }
 }

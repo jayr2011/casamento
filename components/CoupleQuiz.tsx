@@ -321,7 +321,7 @@ export function CoupleQuiz() {
               variant="surface"
               size="pill"
               onClick={handleRestart}
-              className="h-auto px-6 py-2.5 bg-surface-container text-on-surface hover:bg-surface-container-high shadow-none font-label-md text-label-md"
+              className="h-auto px-6 py-2.5 text-on-surface font-label-md text-label-md"
             >
               Refazer Quiz
             </Button>

@@ -100,8 +100,9 @@ export function PixCopyBlock({ variant = "light" }: Readonly<PixCopyBlockProps>)
             />
             <Button
               type="button"
+              variant="gold"
               onClick={handleCopy}
-              className="h-10 px-5 rounded-lg bg-secondary text-on-primary tracking-wider uppercase hover:bg-secondary-fixed hover:text-on-secondary-fixed shrink-0"
+              className="h-10 px-5 rounded-lg tracking-wider uppercase shrink-0"
             >
               {copied ? (
                 <CheckIcon className="h-4.5 w-4.5" weight="bold" aria-hidden="true" />

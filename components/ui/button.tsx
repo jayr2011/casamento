@@ -4,24 +4,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-label-md text-label-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "liquid-glass-btn inline-flex items-center justify-center gap-2 whitespace-nowrap font-label-md text-label-md disabled:pointer-events-none disabled:opacity-50 cursor-pointer [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary-container text-on-primary shadow-sm hover:bg-primary active:scale-[0.99]",
-        primary:
-          "bg-primary text-on-primary shadow-md hover:bg-primary-container active:scale-[0.99]",
-        secondary:
-          "bg-secondary-fixed text-on-secondary-fixed shadow-sm hover:bg-secondary-fixed-dim active:scale-[0.99]",
-        champagne:
-          "border border-secondary/40 bg-secondary-container/20 text-on-surface hover:bg-secondary-container/40",
-        surface:
-          "bg-surface-container-highest text-primary shadow-sm hover:bg-surface-variant",
-        outline:
-          "border border-outline-variant bg-transparent text-on-surface hover:bg-surface-container",
-        ghost: "text-primary hover:bg-primary-container/10",
-        icon: "bg-surface-container-lowest text-primary shadow-sm hover:bg-surface-container-high",
+        default: "liquid-glass-btn-default text-on-primary",
+        primary: "liquid-glass-btn-primary text-on-primary",
+        gold: "liquid-glass-btn-gold text-on-primary hover:text-on-secondary-fixed",
+        secondary: "liquid-glass-btn-secondary text-on-secondary-fixed",
+        champagne: "liquid-glass-btn-champagne text-on-surface",
+        surface: "liquid-glass-btn-surface text-primary",
+        outline: "liquid-glass-btn-outline text-on-surface",
+        ghost: "liquid-glass-btn-ghost text-primary",
+        icon: "liquid-glass-btn-icon text-primary",
       },
       size: {
         default: "h-10 rounded-xl px-4 py-2",

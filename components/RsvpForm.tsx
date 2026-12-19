@@ -87,7 +87,7 @@ export function RsvpForm() {
         <Button
           type="submit"
           size="pill"
-          className="w-full py-4 h-auto px-8 uppercase tracking-wider shadow-[0_8px_24px_rgba(90,29,34,0.22)] hover:shadow-[0_12px_28px_rgba(191,176,101,0.35)] gap-3 group"
+          className="w-full py-4 h-auto px-8 uppercase tracking-wider gap-3 group"
         >
           <span>Confirmar Presença no Casamento</span>
           <ArrowRightIcon

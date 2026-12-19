@@ -66,7 +66,7 @@ export function SiteHeader() {
           <Button
             asChild
             size="pill"
-            className="hidden sm:inline-flex h-auto py-2 px-4 font-label-md text-label-md tracking-wider uppercase shadow-[0_4px_16px_rgba(90,29,34,0.18)]"
+            className="hidden sm:inline-flex h-auto py-2 px-4 font-label-md text-label-md tracking-wider uppercase"
           >
             <Link href="/lista-de-presentes">
               <span>Presentear os Noivos</span>
@@ -76,7 +76,6 @@ export function SiteHeader() {
             asChild
             variant="primary"
             size="icon"
-            className="shadow-sm"
           >
             <Link href="/confirmacao-rsvp" aria-label="Confirmação de Presença">
               <UserIcon className="h-4.5 w-4.5" weight="regular" aria-hidden="true" />
