@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { UserIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 
 const NAV_ITEMS = [
@@ -23,9 +22,9 @@ export function SiteHeader() {
         <span>22 de Fevereiro de 2027 • Quinta das Flores</span>
       </div>
 
-      <div className="h-16 md:h-20 max-w-300 mx-auto px-margin-mobile md:px-gutter flex items-center justify-between gap-space-md">
+      <div className="h-16 md:h-20 max-w-300 mx-auto px-margin-mobile md:px-gutter flex items-center justify-center sm:justify-between gap-space-md">
         <Link href="/" className="flex items-center gap-space-sm group">
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-center sm:items-start">
             <span className="font-headline-sm text-headline-sm text-primary tracking-tight font-medium group-hover:text-primary-container transition-colors">
               Jair &amp; Aimée
             </span>
@@ -62,26 +61,15 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-space-md">
-          <Button
-            asChild
-            size="pill"
-            className="hidden sm:inline-flex h-auto py-2 px-4 font-label-md text-label-md tracking-wider uppercase"
-          >
-            <Link href="/lista-de-presentes">
-              <span>Presentear os Noivos</span>
-            </Link>
-          </Button>
-          <Button
-            asChild
-            variant="primary"
-            size="icon"
-          >
-            <Link href="/confirmacao-rsvp" aria-label="Confirmação de Presença">
-              <UserIcon className="h-4.5 w-4.5" weight="regular" aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
+        <Button
+          asChild
+          size="pill"
+          className="hidden sm:inline-flex h-auto py-2 px-4 font-label-md text-label-md tracking-wider uppercase"
+        >
+          <Link href="/lista-de-presentes">
+            <span>Presentear os Noivos</span>
+          </Link>
+        </Button>
       </div>
     </header>
   );
