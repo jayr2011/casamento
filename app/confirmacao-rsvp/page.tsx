@@ -128,9 +128,8 @@ export default function ConfirmacaoRsvpPage() {
                 Dúvidas com o formulário?
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Caso precise de assistência para confirmar ou atualizar
-                acompanhantes, envie uma mensagem direta aos noivos via
-                WhatsApp.
+                Caso precise de assistência para confirmar ou atualizar sua
+                presença, envie uma mensagem direta aos noivos via WhatsApp.
               </p>
             </Card>
           </div>

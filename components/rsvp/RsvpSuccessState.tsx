@@ -2,19 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import type { Attendance } from "./rsvp-config";
 
 interface RsvpSuccessStateProps {
   fullName: string;
-  attendance: Attendance;
   onEdit: () => void;
 }
 
-export function RsvpSuccessState({
-  fullName,
-  attendance,
-  onEdit,
-}: RsvpSuccessStateProps) {
+export function RsvpSuccessState({ fullName, onEdit }: RsvpSuccessStateProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -31,9 +25,8 @@ export function RsvpSuccessState({
         Obrigado pela sua resposta{fullName ? `, ${fullName}` : ""}!
       </h3>
       <p className="font-body-lg text-body-lg text-on-surface-variant max-w-md mb-8">
-        {attendance === "yes"
-          ? "Seu registro foi enviado aos noivos com absoluto sucesso. Mal podemos esperar para comemorar este dia tão especial ao seu lado!"
-          : "Agradecemos muito pelo carinho em nos avisar. Você estará em nossos corações neste dia especial!"}
+        Seu registro foi enviado aos noivos com absoluto sucesso. Mal podemos
+        esperar para comemorar este dia tão especial ao seu lado!
       </p>
       <Button
         type="button"

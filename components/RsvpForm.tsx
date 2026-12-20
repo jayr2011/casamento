@@ -2,47 +2,26 @@
 
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { RsvpAttendanceSection } from "@/components/rsvp/RsvpAttendanceSection";
 import { RsvpContactSection } from "@/components/rsvp/RsvpContactSection";
-import { RsvpDietarySection } from "@/components/rsvp/RsvpDietarySection";
-import { RsvpGuestsSection } from "@/components/rsvp/RsvpGuestsSection";
-import { RsvpMessageSection } from "@/components/rsvp/RsvpMessageSection";
 import { RsvpSuccessState } from "@/components/rsvp/RsvpSuccessState";
 import { useRsvpForm } from "@/components/rsvp/useRsvpForm";
 
 export function RsvpForm() {
   const {
-    contact,
+    values,
     fullNameRef,
-    whatsappRef,
-    emailRef,
-    attendance,
-    setAttendance,
-    guestsCount,
-    setGuestsCount,
-    diets,
-    toggleDiet,
-    message,
-    setMessage,
+    inviteCodeRef,
     submitted,
     editResponse,
     errors,
     announcement,
-    isNotAttending,
     handleFieldChange,
     handleFieldBlur,
     handleSubmit,
   } = useRsvpForm();
 
   if (submitted) {
-    return (
-      <RsvpSuccessState
-        fullName={contact.fullName}
-        attendance={attendance}
-        onEdit={editResponse}
-      />
-    );
+    return <RsvpSuccessState fullName={values.fullName} onEdit={editResponse} />;
   }
 
   return (
@@ -52,52 +31,31 @@ export function RsvpForm() {
       </div>
 
       <RsvpContactSection
-        values={contact}
+        values={values}
         errors={errors}
         fullNameRef={fullNameRef}
-        whatsappRef={whatsappRef}
-        emailRef={emailRef}
+        inviteCodeRef={inviteCodeRef}
         onFieldChange={handleFieldChange}
         onFieldBlur={handleFieldBlur}
       />
-
-      <Separator className="bg-surface-container" />
-
-      <RsvpAttendanceSection value={attendance} onChange={setAttendance} />
-
-      <RsvpGuestsSection
-        value={guestsCount}
-        disabled={isNotAttending}
-        onChange={setGuestsCount}
-      />
-
-      <Separator className="bg-surface-container" />
-
-      <RsvpDietarySection
-        selected={diets}
-        disabled={isNotAttending}
-        onToggle={toggleDiet}
-      />
-
-      <Separator className="bg-surface-container" />
-
-      <RsvpMessageSection value={message} onChange={setMessage} />
 
       <div className="pt-4">
         <Button
           type="submit"
           size="pill"
-          className="w-full py-4 h-auto px-8 uppercase tracking-wider gap-3 group"
+          className="w-full h-auto whitespace-normal text-center px-5 py-3.5 sm:px-8 sm:py-4 text-label-md sm:text-label-lg uppercase tracking-wide sm:tracking-wider gap-2 sm:gap-3 group"
         >
-          <span>Confirmar Presença no Casamento</span>
+          <span className="min-w-0 text-balance">
+            Confirmar Presença no Casamento
+          </span>
           <ArrowRightIcon
-            className="h-5 w-5 transition-transform group-hover:translate-x-1"
+            className="h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1"
             weight="regular"
             aria-hidden="true"
           />
         </Button>
         <p className="text-center font-body-sm text-body-sm text-on-surface-variant mt-3">
-          Você receberá um comprovante de confirmação no seu e-mail cadastrado.
+          Utilize o código informado no seu convite físico ou digital.
         </p>
       </div>
     </form>

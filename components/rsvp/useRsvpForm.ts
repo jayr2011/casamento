@@ -3,25 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import type { SubmitEvent } from "react";
 import {
-  toggleDietaryOption,
   validateField,
-  type Attendance,
-  type ContactValues,
   type DirtyFields,
   type FieldErrors,
   type RequiredField,
+  type RsvpValues,
 } from "./rsvp-config";
 
 export function useRsvpForm() {
-  const [contact, setContact] = useState<ContactValues>({
+  const [values, setValues] = useState<RsvpValues>({
     fullName: "",
-    whatsapp: "",
-    email: "",
+    inviteCode: "",
   });
-  const [attendance, setAttendance] = useState<Attendance>("yes");
-  const [guestsCount, setGuestsCount] = useState("1");
-  const [diets, setDiets] = useState<string[]>(["nenhuma"]);
-  const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const [dirty, setDirty] = useState<DirtyFields>({});
@@ -29,8 +22,7 @@ export function useRsvpForm() {
   const [announcement, setAnnouncement] = useState("");
 
   const fullNameRef = useRef<HTMLInputElement>(null);
-  const whatsappRef = useRef<HTMLInputElement>(null);
-  const emailRef = useRef<HTMLInputElement>(null);
+  const inviteCodeRef = useRef<HTMLInputElement>(null);
   const announceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -60,16 +52,12 @@ export function useRsvpForm() {
     }, 500);
   }
 
-  function handleFieldChange(
-    field: RequiredField,
-    value: string,
-    inputEl?: HTMLInputElement | null
-  ) {
-    setContact((prev) => ({ ...prev, [field]: value }));
+  function handleFieldChange(field: RequiredField, value: string) {
+    setValues((prev) => ({ ...prev, [field]: value }));
     setDirty((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
 
     if (errors[field]) {
-      const nextError = validateField(field, value, inputEl);
+      const nextError = validateField(field, value);
       if (!nextError) {
         setErrors((prev) => ({ ...prev, [field]: undefined }));
         clearAnnouncement();
@@ -77,14 +65,10 @@ export function useRsvpForm() {
     }
   }
 
-  function handleFieldBlur(
-    field: RequiredField,
-    value: string,
-    inputEl?: HTMLInputElement | null
-  ) {
+  function handleFieldBlur(field: RequiredField, value: string) {
     if (!dirty[field] && !errors[field]) return;
 
-    const nextError = validateField(field, value, inputEl);
+    const nextError = validateField(field, value);
     setErrors((prev) => ({ ...prev, [field]: nextError }));
 
     if (nextError) {
@@ -94,32 +78,23 @@ export function useRsvpForm() {
     }
   }
 
-  function toggleDiet(value: string) {
-    setDiets((prev) => toggleDietaryOption(prev, value));
-  }
-
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const nextErrors: FieldErrors = {
-      fullName: validateField("fullName", contact.fullName),
-      whatsapp: validateField("whatsapp", contact.whatsapp),
-      email: validateField("email", contact.email, emailRef.current),
+      fullName: validateField("fullName", values.fullName),
+      inviteCode: validateField("inviteCode", values.inviteCode),
     };
 
-    setDirty({ fullName: true, whatsapp: true, email: true });
+    setDirty({ fullName: true, inviteCode: true });
     setErrors(nextErrors);
 
     if (nextErrors.fullName) {
       fullNameRef.current?.focus();
       return;
     }
-    if (nextErrors.whatsapp) {
-      whatsappRef.current?.focus();
-      return;
-    }
-    if (nextErrors.email) {
-      emailRef.current?.focus();
+    if (nextErrors.inviteCode) {
+      inviteCodeRef.current?.focus();
       return;
     }
 
@@ -128,23 +103,13 @@ export function useRsvpForm() {
   }
 
   return {
-    contact,
+    values,
     fullNameRef,
-    whatsappRef,
-    emailRef,
-    attendance,
-    setAttendance,
-    guestsCount,
-    setGuestsCount,
-    diets,
-    toggleDiet,
-    message,
-    setMessage,
+    inviteCodeRef,
     submitted,
     editResponse: () => setSubmitted(false),
     errors,
     announcement,
-    isNotAttending: attendance === "no",
     handleFieldChange,
     handleFieldBlur,
     handleSubmit,

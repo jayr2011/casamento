@@ -4,11 +4,7 @@ import type { ReactNode, RefObject } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RsvpFieldset } from "./RsvpFieldset";
-import type {
-  ContactValues,
-  FieldErrors,
-  RequiredField,
-} from "./rsvp-config";
+import type { FieldErrors, RequiredField, RsvpValues } from "./rsvp-config";
 
 interface RequiredFormFieldProps {
   id: string;
@@ -42,41 +38,31 @@ function RequiredFormField({
 }
 
 interface RsvpContactSectionProps {
-  values: ContactValues;
+  values: RsvpValues;
   errors: FieldErrors;
   fullNameRef: RefObject<HTMLInputElement | null>;
-  whatsappRef: RefObject<HTMLInputElement | null>;
-  emailRef: RefObject<HTMLInputElement | null>;
-  onFieldChange: (
-    field: RequiredField,
-    value: string,
-    inputEl?: HTMLInputElement | null
-  ) => void;
-  onFieldBlur: (
-    field: RequiredField,
-    value: string,
-    inputEl?: HTMLInputElement | null
-  ) => void;
+  inviteCodeRef: RefObject<HTMLInputElement | null>;
+  onFieldChange: (field: RequiredField, value: string) => void;
+  onFieldBlur: (field: RequiredField, value: string) => void;
 }
 
 export function RsvpContactSection({
   values,
   errors,
   fullNameRef,
-  whatsappRef,
-  emailRef,
+  inviteCodeRef,
   onFieldChange,
   onFieldBlur,
 }: RsvpContactSectionProps) {
   return (
-    <RsvpFieldset legend="1. Seus Dados" className="space-y-5">
+    <RsvpFieldset legend="Seus Dados" className="space-y-5">
       <p className="font-body-sm text-body-sm text-on-surface-variant mt-1!">
         * Campos obrigatórios
       </p>
 
       <RequiredFormField
         id="full-name"
-        label="Nome Completo do Convidado Principal"
+        label="Nome Completo do Convidado"
         error={errors.fullName}
       >
         <Input
@@ -96,60 +82,29 @@ export function RsvpContactSection({
         />
       </RequiredFormField>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <RequiredFormField
-          id="whatsapp"
-          label="Telefone / WhatsApp"
-          error={errors.whatsapp}
-        >
-          <Input
-            ref={whatsappRef}
-            id="whatsapp"
-            name="whatsapp"
-            type="tel"
-            inputMode="tel"
-            required
-            autoComplete="tel"
-            enterKeyHint="next"
-            aria-invalid={errors.whatsapp ? "true" : "false"}
-            aria-describedby={errors.whatsapp ? "whatsapp-error" : undefined}
-            value={values.whatsapp}
-            onChange={(e) => onFieldChange("whatsapp", e.target.value)}
-            onBlur={(e) => onFieldBlur("whatsapp", e.target.value)}
-            placeholder="(00) 00000-0000"
-          />
-        </RequiredFormField>
-
-        <RequiredFormField
-          id="email"
-          label="E-mail de Contato"
-          error={errors.email}
-        >
-          <Input
-            ref={emailRef}
-            id="email"
-            name="email"
-            type="email"
-            inputMode="email"
-            required
-            autoComplete="email"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            enterKeyHint="next"
-            aria-invalid={errors.email ? "true" : "false"}
-            aria-describedby={errors.email ? "email-error" : undefined}
-            value={values.email}
-            onChange={(e) =>
-              onFieldChange("email", e.target.value, e.currentTarget)
-            }
-            onBlur={(e) =>
-              onFieldBlur("email", e.target.value, e.currentTarget)
-            }
-            placeholder="seu.email@exemplo.com"
-          />
-        </RequiredFormField>
-      </div>
+      <RequiredFormField
+        id="invite-code"
+        label="Código do Convite"
+        error={errors.inviteCode}
+      >
+        <Input
+          ref={inviteCodeRef}
+          id="invite-code"
+          name="inviteCode"
+          type="text"
+          required
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="done"
+          aria-invalid={errors.inviteCode ? "true" : "false"}
+          aria-describedby={errors.inviteCode ? "invite-code-error" : undefined}
+          value={values.inviteCode}
+          onChange={(e) => onFieldChange("inviteCode", e.target.value)}
+          onBlur={(e) => onFieldBlur("inviteCode", e.target.value)}
+          placeholder="Digite o código do seu convite"
+        />
+      </RequiredFormField>
     </RsvpFieldset>
   );
 }
