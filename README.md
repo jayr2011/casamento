@@ -21,7 +21,7 @@ O site centraliza informações do evento, a história do casal, curiosidades, l
 - [Radix UI](https://www.radix-ui.com/) e componentes no padrão shadcn/ui
 - [Phosphor Icons](https://phosphoricons.com/)
 - [Vite](https://vite.dev/) + [Vinext](https://vinext.dev/) para build/execução alternativa
-- [Cloudflare Workers](https://workers.cloudflare.com/) para deploy e cache com Workers Response Store
+- [Cloudflare Workers](https://workers.cloudflare.com/) para deploy e cache estático com Workers Static Assets
 
 ## Rotas
 
@@ -73,8 +73,7 @@ A aplicação ficará disponível em `http://localhost:3001`.
 | `pnpm run dev:vinext` | Inicia o ambiente Vinext/Vite na porta 3001 |
 | `pnpm run build:vinext` | Gera o build Vinext/Vite |
 | `pnpm run start:vinext` | Visualiza o build Vinext/Vite |
-| `pnpm run deploy:vinext` | Faz deploy para Cloudflare usando Vinext com warm cache |
-| `pnpm run deploy:response-store` | Faz deploy do worker auxiliar de Response Store |
+| `pnpm run deploy:vinext` | Faz deploy para Cloudflare usando Vinext |
 
 ## Estrutura do projeto
 
@@ -88,7 +87,7 @@ components/                  Componentes de interface e seções interativas
   rsvp/                      Estado, validação e seções do formulário RSVP
   ui/                        Componentes base de UI
 lib/                         Utilitários compartilhados
-cloudflare.config.ts         Configuração dos workers Cloudflare
+cloudflare.config.ts         Configuração do worker Cloudflare
 vite.config.ts               Configuração Vinext/Vite/Cloudflare
 next.config.ts               Configuração Next.js
 ```
@@ -108,7 +107,7 @@ Alguns dados do evento estão centralizados diretamente nos componentes:
 - O formulário de RSVP e o modal de presentes atualmente validam os dados e exibem o estado de sucesso no navegador, mas não enviam as informações para um backend ou serviço externo.
 - O QR Code PIX usa um valor padrão de demonstração em `PixQrCode.tsx`; substitua pelo payload PIX real antes da publicação final.
 - As imagens do casal são carregadas de URLs externas do Googleusercontent/Unsplash.
-- O deploy em Cloudflare utiliza o worker principal `casamento-jair-aimee` e o worker auxiliar `casamento-jair-aimee-response-store`, configurados em `cloudflare.config.ts`.
+- O deploy em Cloudflare utiliza um único worker (`casamento-jair-aimee`) com cache estático via Workers Static Assets, configurado em `cloudflare.config.ts`.
 
 ## Verificação
 
