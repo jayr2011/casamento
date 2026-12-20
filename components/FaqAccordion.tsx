@@ -37,16 +37,13 @@ const FAQ_ITEMS = [
     question: "Posso levar crianças e bebês?",
     answer: (
       <>
-        Amamos as crianças! Contudo, devido à capacidade e estrutura do local
-        campestre, nosso evento será restrito aos convidados especificados
-        formalmente no convite nominal. Agradecemos imensamente a compreensão e
-        o carinho.
+        Amamos as crianças! Podem participar com certeza.
       </>
     ),
   },
   {
     id: "presentes",
-    question: "Como funciona a lista de presentes?",
+    question: "Como funciona o presente?",
     answer: (
       <>
         Disponibilizamos nossa lista virtual completa de presentes para o novo
