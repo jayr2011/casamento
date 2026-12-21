@@ -40,8 +40,8 @@ function RequiredFormField({
 interface RsvpContactSectionProps {
   values: RsvpValues;
   errors: FieldErrors;
-  fullNameRef: RefObject<HTMLInputElement | null>;
   inviteCodeRef: RefObject<HTMLInputElement | null>;
+  disabled?: boolean;
   onFieldChange: (field: RequiredField, value: string) => void;
   onFieldBlur: (field: RequiredField, value: string) => void;
 }
@@ -49,38 +49,16 @@ interface RsvpContactSectionProps {
 export function RsvpContactSection({
   values,
   errors,
-  fullNameRef,
   inviteCodeRef,
+  disabled,
   onFieldChange,
   onFieldBlur,
 }: RsvpContactSectionProps) {
   return (
-    <RsvpFieldset legend="Seus Dados" className="space-y-5">
+    <RsvpFieldset legend="Consulta do Convite" className="space-y-5">
       <p className="font-body-sm text-body-sm text-on-surface-variant mt-1!">
-        * Campos obrigatórios
+        * Campo obrigatório
       </p>
-
-      <RequiredFormField
-        id="full-name"
-        label="Nome Completo do Convidado"
-        error={errors.fullName}
-      >
-        <Input
-          ref={fullNameRef}
-          id="full-name"
-          name="fullName"
-          type="text"
-          required
-          autoComplete="name"
-          enterKeyHint="next"
-          aria-invalid={errors.fullName ? "true" : "false"}
-          aria-describedby={errors.fullName ? "full-name-error" : undefined}
-          value={values.fullName}
-          onChange={(e) => onFieldChange("fullName", e.target.value)}
-          onBlur={(e) => onFieldBlur("fullName", e.target.value)}
-          placeholder="Ex: Carlos Eduardo de Almeida"
-        />
-      </RequiredFormField>
 
       <RequiredFormField
         id="invite-code"
@@ -93,8 +71,10 @@ export function RsvpContactSection({
           name="inviteCode"
           type="text"
           required
+          disabled={disabled}
           autoComplete="off"
           autoCorrect="off"
+          autoCapitalize="characters"
           spellCheck={false}
           enterKeyHint="done"
           aria-invalid={errors.inviteCode ? "true" : "false"}
@@ -102,7 +82,8 @@ export function RsvpContactSection({
           value={values.inviteCode}
           onChange={(e) => onFieldChange("inviteCode", e.target.value)}
           onBlur={(e) => onFieldBlur("inviteCode", e.target.value)}
-          placeholder="Digite o código do seu convite"
+          placeholder="Ex: A7B9C2D4"
+          className="uppercase tracking-[0.18em]"
         />
       </RequiredFormField>
     </RsvpFieldset>

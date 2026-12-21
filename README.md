@@ -10,7 +10,7 @@ O site centraliza informações do evento, a história do casal, curiosidades, l
 - **Nossa História** com carrossel de fotos, narrativa do relacionamento, linha do tempo e galeria de memórias.
 - **Curiosidades** com estatísticas do casal, abas interativas, carrossel de momentos e quiz.
 - **Lista de Presentes** com catálogo de itens para o novo lar, contribuição de valor livre, modal de recado e área para PIX direto.
-- **RSVP** com formulário acessível de confirmação de presença, acompanhantes, restrições alimentares e mensagem aos noivos.
+- **RSVP** com consulta do convite pelo código, visualização do status atual e confirmação de presença persistida na API.
 - **Interface responsiva** com navegação principal, navegação inferior em dispositivos móveis e componentes acessíveis.
 
 ## Stack
@@ -62,6 +62,23 @@ pnpm run dev:vinext
 
 A aplicação ficará disponível em `http://localhost:3001`.
 
+## Integração com a API de RSVP
+
+O frontend consulta e confirma convites na API Rust do projeto `casamento-api`.
+Em desenvolvimento, quando nenhuma variável é definida, ele usa
+`http://localhost:8080` como endereço da API. Em produção, o endereço padrão é
+`https://casamento-api.fly.dev`.
+
+Para apontar para outro endereço, defina `NEXT_PUBLIC_API_URL` antes do build:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8080
+```
+
+Como a variável é pública, o valor é embutido no bundle do navegador durante o
+build. Variáveis configuradas apenas no runtime do Worker da Cloudflare não
+alteram esse bundle; em produção, libere a origem do site no CORS da API.
+
 ## Scripts
 
 | Comando | Descrição |
@@ -104,7 +121,8 @@ Alguns dados do evento estão centralizados diretamente nos componentes:
 
 ## Observações de implementação
 
-- O formulário de RSVP e o modal de presentes atualmente validam os dados e exibem o estado de sucesso no navegador, mas não enviam as informações para um backend ou serviço externo.
+- O formulário de RSVP consulta o convite pelo código e persiste a confirmação positiva na API. A recusa e os campos opcionais já existem na API, mas ainda não foram expostos nesta etapa do frontend.
+- O modal de presentes valida os dados e exibe o estado de sucesso no navegador, mas não envia as informações para um backend ou serviço externo.
 - O QR Code PIX usa um valor padrão de demonstração em `PixQrCode.tsx`; substitua pelo payload PIX real antes da publicação final.
 - As imagens do casal são carregadas de URLs externas do Googleusercontent/Unsplash.
 - O deploy em Cloudflare utiliza um único worker (`casamento-jair-aimee`) com cache estático via Workers Static Assets, configurado em `cloudflare.config.ts`.

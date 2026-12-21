@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { SubmitEvent } from "react";
 import {
+  confirmInvitePresence,
+  fetchInvite,
+  type Invite,
+} from "./rsvp-api";
+import {
+  normalizeInviteCode,
   validateField,
   type DirtyFields,
   type FieldErrors,
@@ -10,18 +16,28 @@ import {
   type RsvpValues,
 } from "./rsvp-config";
 
+export type RsvpStep = "code" | "review" | "success";
+type PendingAction = "lookup" | "confirm" | null;
+
+function errorMessage(error: unknown) {
+  return error instanceof Error && error.message
+    ? error.message
+    : "Não foi possível concluir a operação agora. Tente novamente.";
+}
+
 export function useRsvpForm() {
   const [values, setValues] = useState<RsvpValues>({
-    fullName: "",
     inviteCode: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [step, setStep] = useState<RsvpStep>("code");
+  const [invite, setInvite] = useState<Invite | null>(null);
+  const [pendingAction, setPendingAction] = useState<PendingAction>(null);
+  const [actionError, setActionError] = useState<string>();
 
   const [dirty, setDirty] = useState<DirtyFields>({});
   const [errors, setErrors] = useState<FieldErrors>({});
   const [announcement, setAnnouncement] = useState("");
 
-  const fullNameRef = useRef<HTMLInputElement>(null);
   const inviteCodeRef = useRef<HTMLInputElement>(null);
   const announceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -53,11 +69,12 @@ export function useRsvpForm() {
   }
 
   function handleFieldChange(field: RequiredField, value: string) {
-    setValues((prev) => ({ ...prev, [field]: value }));
+    const nextValue = value.toUpperCase();
+    setValues((prev) => ({ ...prev, [field]: nextValue }));
     setDirty((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
 
     if (errors[field]) {
-      const nextError = validateField(field, value);
+      const nextError = validateField(field, nextValue);
       if (!nextError) {
         setErrors((prev) => ({ ...prev, [field]: undefined }));
         clearAnnouncement();
@@ -78,40 +95,95 @@ export function useRsvpForm() {
     }
   }
 
-  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (step !== "code" || pendingAction) return;
 
-    const nextErrors: FieldErrors = {
-      fullName: validateField("fullName", values.fullName),
-      inviteCode: validateField("inviteCode", values.inviteCode),
-    };
+    const normalizedCode = normalizeInviteCode(values.inviteCode);
+    const nextError = validateField("inviteCode", normalizedCode);
 
-    setDirty({ fullName: true, inviteCode: true });
-    setErrors(nextErrors);
+    setDirty({ inviteCode: true });
+    setErrors({ inviteCode: nextError });
 
-    if (nextErrors.fullName) {
-      fullNameRef.current?.focus();
-      return;
-    }
-    if (nextErrors.inviteCode) {
+    if (nextError) {
       inviteCodeRef.current?.focus();
+      scheduleAnnouncement(nextError);
       return;
     }
 
+    setPendingAction("lookup");
     clearAnnouncement();
-    setSubmitted(true);
+
+    try {
+      const result = await fetchInvite(normalizedCode);
+      setValues({ inviteCode: normalizedCode });
+      setInvite(result);
+      setActionError(undefined);
+      setStep("review");
+      scheduleAnnouncement(`Convite encontrado para ${result.nome}.`);
+    } catch (error) {
+      const message = errorMessage(error);
+      setErrors({ inviteCode: message });
+      scheduleAnnouncement(message);
+      inviteCodeRef.current?.focus();
+    } finally {
+      setPendingAction(null);
+    }
+  }
+
+  async function confirmPresence() {
+    if (!invite || pendingAction) return;
+
+    setPendingAction("confirm");
+    setActionError(undefined);
+    clearAnnouncement();
+
+    try {
+      const updatedInvite = await confirmInvitePresence(invite);
+      setInvite(updatedInvite);
+      setStep("success");
+      scheduleAnnouncement(`Presença confirmada para ${updatedInvite.nome}.`);
+    } catch (error) {
+      const message = errorMessage(error);
+      setActionError(message);
+      scheduleAnnouncement(message);
+    } finally {
+      setPendingAction(null);
+    }
+  }
+
+  function resetForm() {
+    clearAnnouncement();
+    setValues({ inviteCode: "" });
+    setInvite(null);
+    setStep("code");
+    setPendingAction(null);
+    setActionError(undefined);
+    setDirty({});
+    setErrors({});
+  }
+
+  function returnToInvite() {
+    if (!invite) return;
+    clearAnnouncement();
+    setActionError(undefined);
+    setStep("review");
   }
 
   return {
     values,
-    fullNameRef,
     inviteCodeRef,
-    submitted,
-    editResponse: () => setSubmitted(false),
+    step,
+    invite,
+    pendingAction,
+    actionError,
     errors,
     announcement,
     handleFieldChange,
     handleFieldBlur,
     handleSubmit,
+    confirmPresence,
+    resetForm,
+    returnToInvite,
   };
 }
