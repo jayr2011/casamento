@@ -144,9 +144,6 @@ export default function HomePage() {
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-primary/80 via-transparent to-transparent" />
                     <div className="absolute bottom-space-md left-space-md right-space-md text-surface">
-                      <span className="block font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary-fixed mb-space-xs">
-                        Ensaio dos Noivos
-                      </span>
                       <p className="font-headline-sm text-headline-sm font-medium text-surface-bright leading-tight">
                         &ldquo;Para nós, todo dia é o início de um novo sorriso
                         compartilhado.&rdquo;
