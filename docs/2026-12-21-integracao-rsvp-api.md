@@ -12,14 +12,13 @@ O novo fluxo acontece em duas etapas visíveis para o convidado:
 1. O convidado informa apenas o código do convite; o frontend consulta
    `GET /convites/{codigo}`, exibe o nome oficial e o status atual do convite.
 2. Ao confirmar a revisão, o frontend envia `PUT /convites/{codigo}/confirmacao`
-   apenas com `{ "confirmado": true }`; os dados opcionais já existentes no
-   convite são preservados pela API (atualização parcial implementada em
-   2026-12-22). A tela de sucesso só aparece depois da confirmação ser persistida
-   pela API.
+   apenas com `{ "confirmado": true }`. A tela de sucesso só aparece depois da
+   confirmação ser persistida pela API.
 
-Desde 2026-12-22, as respostas públicas da API são minimizadas: o convite traz
-apenas `codigo`, `nome`, `status`, `criado_em` e `atualizado_em`, sem WhatsApp,
-e-mail, restrição alimentar ou mensagem.
+Desde 2026-12-22, a API não armazena mais nenhum dado pessoal opcional: os campos
+`whatsapp`, `email`, `restricao_alimentar` e `mensagem` foram removidos do schema
+por minimização de dados (nunca tiveram interface de preenchimento e não teriam
+uso). O convite é apenas `codigo`, `nome`, `status`, `criado_em` e `atualizado_em`.
 
 O campo de nome digitado foi removido porque a regra decidida foi que o código é
 suficiente para identificar o convite; o nome exibido passa a ser o nome oficial
@@ -52,7 +51,6 @@ ser persistida no banco em vez de apenas simular sucesso no navegador.
 ## Escopo não incluído
 
 - Recusa de presença pela interface.
-- Edição dos campos opcionais WhatsApp, e-mail, restrição alimentar e mensagem.
 - Validação do nome digitado, já que o código do convite é suficiente nesta etapa.
 
 ## Verificação

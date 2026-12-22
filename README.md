@@ -121,7 +121,7 @@ Alguns dados do evento estão centralizados diretamente nos componentes:
 
 ## Observações de implementação
 
-- O formulário de RSVP consulta o convite pelo código e persiste a confirmação positiva na API. A recusa e os campos opcionais já existem na API, mas ainda não foram expostos nesta etapa do frontend.
+- O formulário de RSVP consulta o convite pelo código e persiste a confirmação positiva na API. A recusa existe na API, mas ainda não foi exposta nesta etapa do frontend. A API não armazena nenhum dado pessoal além do nome oficial do convidado.
 - O modal de presentes valida os dados e exibe o estado de sucesso no navegador, mas não envia as informações para um backend ou serviço externo.
 - O QR Code PIX usa um valor padrão de demonstração em `PixQrCode.tsx`; substitua pelo payload PIX real antes da publicação final.
 - As imagens do casal são carregadas de URLs externas do Googleusercontent/Unsplash.
