@@ -139,7 +139,7 @@ export function useRsvpForm() {
     clearAnnouncement();
 
     try {
-      const updatedInvite = await confirmInvitePresence(invite);
+      const updatedInvite = await confirmInvitePresence(invite.codigo);
       setInvite(updatedInvite);
       setStep("success");
       scheduleAnnouncement(`Presença confirmada para ${updatedInvite.nome}.`);

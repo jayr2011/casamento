@@ -4,10 +4,6 @@ export interface Invite {
   codigo: string;
   nome: string;
   status: InviteStatus;
-  whatsapp?: string;
-  email?: string;
-  restricao_alimentar?: string;
-  mensagem?: string;
   criado_em: string;
   atualizado_em: string;
 }
@@ -64,16 +60,10 @@ export function fetchInvite(codigo: string) {
   return requestInvite(invitePath(codigo), { cache: "no-store" });
 }
 
-export function confirmInvitePresence(invite: Invite) {
-  return requestInvite(`${invitePath(invite.codigo)}/confirmacao`, {
+export function confirmInvitePresence(codigo: string) {
+  return requestInvite(`${invitePath(codigo)}/confirmacao`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      confirmado: true,
-      whatsapp: invite.whatsapp,
-      email: invite.email,
-      restricao_alimentar: invite.restricao_alimentar,
-      mensagem: invite.mensagem,
-    }),
+    body: JSON.stringify({ confirmado: true }),
   });
 }
