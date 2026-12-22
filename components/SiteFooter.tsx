@@ -1,3 +1,4 @@
+import { PwaInstallButton } from "@/components/PwaInstallButton";
 import { Separator } from "@/components/ui/separator";
 
 export function SiteFooter() {
@@ -11,6 +12,10 @@ export function SiteFooter() {
                 Jair &amp; Aimée
               </span>
             </div>
+          </div>
+
+          <div className="flex justify-center md:col-start-3 md:justify-end">
+            <PwaInstallButton />
           </div>
         </div>
 

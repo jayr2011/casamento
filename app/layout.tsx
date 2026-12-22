@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { PwaRegistration } from "@/components/PwaRegistration";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -28,6 +29,11 @@ export const metadata: Metadata = {
   title: "Casamento Jair & Aimée",
   description:
     "Portal oficial do casamento de Jair & Aimée: nossa história, curiosidades, lista de presentes e confirmação de presença (RSVP).",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Jair & Aimée",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -64,7 +70,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fcf9f0",
+  themeColor: "#5a1d22",
 };
 
 export default function RootLayout({
@@ -94,6 +100,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <MobileBottomNav />
+        <PwaRegistration />
       </body>
     </html>
   );
