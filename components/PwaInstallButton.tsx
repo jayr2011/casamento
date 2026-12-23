@@ -79,7 +79,7 @@ function persistDismissed() {
   }
 }
 
-function InstallStep({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+function InstallStep({ icon, children }: Readonly<{ icon: ReactNode; children: ReactNode }>) {
   return (
     <li className="flex items-center gap-3 rounded-2xl border border-white/75 bg-white/55 px-3.5 py-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),0_4px_12px_-4px_rgba(41,16,12,0.08)]">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/80 text-primary-container shadow-sm">
