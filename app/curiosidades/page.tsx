@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CoupleQuiz } from "@/components/CoupleQuiz";
 import { CuriositiesTabs } from "@/components/CuriositiesTabs";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = {
@@ -56,42 +54,6 @@ export default function CuriosidadesPage() {
       {/* INTERACTIVE QUIZ SECTION */}
       <section className="w-full max-w-5xl mx-auto px-6 lg:px-12 py-16 defer-render-section">
         <CoupleQuiz />
-      </section>
-
-      {/* BOTTOM CALLOUT BANNER */}
-      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 pb-16 defer-render-section">
-        <Card className="bg-primary text-on-primary border-0 rounded-3xl p-8 lg:p-14 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
-          <div className="space-y-2 max-w-xl text-center md:text-left">
-            <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim font-bold">
-              Faça parte dessa história
-            </span>
-            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg">
-              Tem alguma memória engraçada com a gente?
-            </h2>
-            <p className="font-body-md text-body-md text-inverse-on-surface/80">
-              Nosso álbum de recados digitais está aberto. Escreva seu momento favorito ou deixe uma
-              mensagem carinhosa para aquecer nossos corações.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full md:w-auto">
-            <Button
-              asChild
-              variant="icon"
-              size="pill"
-              className="px-8 py-3.5 h-auto text-primary text-center"
-            >
-              <Link href="/confirmacao-rsvp">Deixar Meu Recado</Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="pill"
-              className="px-8 py-3.5 h-auto text-on-primary hover:text-on-primary text-center"
-            >
-              <Link href="/lista-de-presentes">Ver Presentes</Link>
-            </Button>
-          </div>
-        </Card>
       </section>
     </div>
   );
