@@ -36,6 +36,7 @@ export function useRsvpForm() {
 
   const inviteCodeRef = useRef<HTMLInputElement>(null);
   const announceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoLookupRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -91,22 +92,7 @@ export function useRsvpForm() {
     }
   }
 
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (step !== "code" || pendingAction) return;
-
-    const normalizedCode = normalizeInviteCode(values.inviteCode);
-    const nextError = validateField("inviteCode", normalizedCode);
-
-    setDirty({ inviteCode: true });
-    setErrors({ inviteCode: nextError });
-
-    if (nextError) {
-      inviteCodeRef.current?.focus();
-      scheduleAnnouncement(nextError);
-      return;
-    }
-
+  async function lookupInvite(normalizedCode: string) {
     setPendingAction("lookup");
     clearAnnouncement();
 
@@ -125,6 +111,40 @@ export function useRsvpForm() {
     } finally {
       setPendingAction(null);
     }
+  }
+
+  useEffect(() => {
+    if (autoLookupRef.current) return;
+    autoLookupRef.current = true;
+
+    const codigoUrl = new URLSearchParams(window.location.search).get("codigo");
+    if (!codigoUrl) return;
+
+    const normalizedCode = normalizeInviteCode(codigoUrl);
+    if (validateField("inviteCode", normalizedCode)) return;
+
+    setValues({ inviteCode: normalizedCode });
+    setDirty({ inviteCode: true });
+    void lookupInvite(normalizedCode);
+  }, []);
+
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (step !== "code" || pendingAction) return;
+
+    const normalizedCode = normalizeInviteCode(values.inviteCode);
+    const nextError = validateField("inviteCode", normalizedCode);
+
+    setDirty({ inviteCode: true });
+    setErrors({ inviteCode: nextError });
+
+    if (nextError) {
+      inviteCodeRef.current?.focus();
+      scheduleAnnouncement(nextError);
+      return;
+    }
+
+    await lookupInvite(normalizedCode);
   }
 
   async function confirmPresence() {
