@@ -92,6 +92,38 @@ alteram esse bundle; em produção, libere a origem do site no CORS da API.
 | `pnpm run start:vinext`  | Visualiza o build Vinext/Vite                   |
 | `pnpm run deploy:vinext` | Faz deploy para Cloudflare usando Vinext        |
 
+## Versionamento automático (pre-push)
+
+O projeto usa um hook nativo do Git (sem Husky) em `.githooks/pre-push` para
+incrementar a versão do `package.json` a cada push para a `main`.
+
+O `pnpm install` executa o script `prepare`, que configura
+`git config core.hooksPath .githooks`. Para ativar manualmente:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Como funciona:
+
+1. Ao rodar `git push` para a `main`, o hook compara a versão do `package.json`
+   com a versão que já está no remoto.
+2. Se forem iguais, ele executa `npm version patch --no-git-tag-version` (por
+   exemplo, `0.9.0` → `0.9.1`) e cria o commit `chore: incrementa versão para X`.
+3. O push é abortado uma vez, porque o Git já definiu quais commits enviar antes
+   de rodar o hook. Basta rodar `git push` novamente para enviar o commit da
+   versão.
+
+Regras:
+
+- Pushes para outras branches e a criação da `main` no remoto são ignorados.
+- Para incrementar `minor` ou `major`, rode antes
+  `npm version minor --no-git-tag-version` (ou `major`) e faça o commit. Como a
+  versão local já será diferente da remota, o hook não incrementa de novo.
+- Se o `package.json` tiver alterações não commitadas, o hook aborta o push.
+- Nenhuma tag é criada e nenhum deploy é disparado.
+- Para ignorar o hook em uma situação pontual, use `git push --no-verify`.
+
 ## Estrutura do projeto
 
 ```text

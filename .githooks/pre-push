@@ -1,0 +1,49 @@
+#!/bin/sh
+
+zero_sha="0000000000000000000000000000000000000000"
+main_ref="refs/heads/main"
+
+pushing_main=false
+remote_sha=""
+
+while read -r local_ref local_sha remote_ref sha_on_remote; do
+  if [ "$local_ref" = "$main_ref" ] && [ "$remote_ref" = "$main_ref" ] && [ "$local_sha" != "$zero_sha" ]; then
+    pushing_main=true
+    remote_sha="$sha_on_remote"
+  fi
+done
+
+if [ "$pushing_main" != true ] || [ "$remote_sha" = "$zero_sha" ]; then
+  exit 0
+fi
+
+read_version() {
+  sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1
+}
+
+local_version=$(git show "HEAD:package.json" 2>/dev/null | read_version)
+remote_version=$(git show "$remote_sha:package.json" 2>/dev/null | read_version)
+
+if [ -z "$local_version" ] || [ -z "$remote_version" ]; then
+  exit 0
+fi
+
+if [ "$local_version" != "$remote_version" ]; then
+  exit 0
+fi
+
+if ! git diff --quiet HEAD -- package.json; then
+  echo "pre-push: package.json possui alteracoes nao commitadas. Commit ou descarte antes de enviar." >&2
+  exit 1
+fi
+
+npm version patch --no-git-tag-version >/dev/null || exit 1
+
+new_version=$(read_version < package.json)
+
+git add package.json
+git commit -m "chore: incrementa versão para $new_version" -- package.json >/dev/null || exit 1
+
+echo "pre-push: versão incrementada de $local_version para $new_version."
+echo "pre-push: push abortado para incluir o novo commit. Rode 'git push' novamente."
+exit 1
