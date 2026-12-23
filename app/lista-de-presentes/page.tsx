@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/card";
+import { CaixinhaMpButton } from "@/components/gifts/CaixinhaMpButton";
 import { GiftsCatalog } from "@/components/GiftsCatalog";
 import { PixCopyBlock } from "@/components/PixCopyBlock";
 import { PixQrCode } from "@/components/PixQrCode";
@@ -59,6 +60,8 @@ export default function ListaDePresentesPage() {
               </p>
 
               <PixCopyBlock variant="dark" />
+
+              <CaixinhaMpButton />
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-lg pt-4">
                 <div className="p-3 rounded-lg bg-surface-container-lowest/5">

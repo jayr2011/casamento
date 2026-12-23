@@ -1,20 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-import { Textarea } from "@/components/ui/textarea";
+import { GiftPaymentDialog } from "@/components/gifts/GiftPaymentDialog";
 
 interface GiftItem {
   id: string;
@@ -25,11 +17,6 @@ interface GiftItem {
   categoryLabel: string;
   categoryColorClass: string;
   image: string;
-}
-
-interface GiftSubmission {
-  guestName: string;
-  totalFormatted: string;
 }
 
 const GIFTS: GiftItem[] = [
@@ -81,33 +68,6 @@ const GIFTS: GiftItem[] = [
       "https://plus.unsplash.com/premium_photo-1677354539664-a7d5212ad42f?auto=format&fit=crop&w=600&q=70",
   },
 ];
-
-function validateGuestName(value: string) {
-  return value.trim().length < 2 ? "Erro: informe seu nome completo." : null;
-}
-
-function parseGiftAmount(value: string) {
-  const normalized = value.trim().replace(/\s/g, "");
-  const validFormat =
-    /^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(normalized) || /^\d+(?:,\d{1,2})?$/.test(normalized);
-
-  if (!validFormat) {
-    return null;
-  }
-
-  const amount = Number(normalized.replace(/\./g, "").replace(",", "."));
-  return amount > 0 ? amount : null;
-}
-
-function validateGiftAmount(value: string) {
-  return parseGiftAmount(value) === null ? "Erro: informe um valor válido maior que zero." : null;
-}
-
-function formatGiftAmount(value: string) {
-  const amount = parseGiftAmount(value);
-
-  return amount === null ? "0,00" : amount.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-}
 
 interface GiftCardProps {
   gift: GiftItem;
@@ -178,255 +138,6 @@ function GiftCard({ gift, deferred, onSelect }: Readonly<GiftCardProps>) {
   );
 }
 
-interface GiftThanksProps {
-  guestName: string;
-  totalFormatted: string;
-  onClose: () => void;
-}
-
-function GiftThanks({ guestName, totalFormatted, onClose }: Readonly<GiftThanksProps>) {
-  return (
-    <output className="block text-center py-6">
-      <h4 className="font-headline-md text-headline-md text-primary mb-2">
-        Muito Obrigado de Coração!
-      </h4>
-      <p className="font-body-md text-body-md text-on-surface-variant mb-6">
-        {guestName ? `${guestName}, seu` : "Seu"} presente e recado aqueceram nossos corações.
-        Finalize via PIX para nossa chave oficial (R$ {totalFormatted}) para confirmar o presente!
-      </p>
-      <Button
-        type="button"
-        variant="primary"
-        size="pill"
-        onClick={onClose}
-        className="px-6 py-2.5 h-auto uppercase tracking-wider"
-      >
-        Fechar
-      </Button>
-    </output>
-  );
-}
-
-interface GiftFormProps {
-  onSubmit: (submission: GiftSubmission) => void;
-}
-
-function GiftForm({ onSubmit }: Readonly<GiftFormProps>) {
-  const [guestName, setGuestName] = useState("");
-  const [guestNameDirty, setGuestNameDirty] = useState(false);
-  const [guestNameError, setGuestNameError] = useState<string | null>(null);
-  const [giftAmount, setGiftAmount] = useState("");
-  const [giftAmountDirty, setGiftAmountDirty] = useState(false);
-  const [giftAmountError, setGiftAmountError] = useState<string | null>(null);
-  const [guestMessage, setGuestMessage] = useState("");
-  const guestNameRef = useRef<HTMLInputElement>(null);
-  const giftAmountRef = useRef<HTMLInputElement>(null);
-  const totalFormatted = formatGiftAmount(giftAmount);
-
-  function handleGuestNameChange(value: string) {
-    setGuestName(value);
-    setGuestNameDirty(true);
-
-    if (guestNameError && !validateGuestName(value)) {
-      setGuestNameError(null);
-    }
-  }
-
-  function handleGuestNameBlur(value: string) {
-    if (guestNameDirty || guestNameError) {
-      setGuestNameError(validateGuestName(value));
-    }
-  }
-
-  function handleGiftAmountChange(value: string) {
-    setGiftAmount(value);
-    setGiftAmountDirty(true);
-
-    if (giftAmountError && !validateGiftAmount(value)) {
-      setGiftAmountError(null);
-    }
-  }
-
-  function handleGiftAmountBlur(value: string) {
-    if (giftAmountDirty || giftAmountError) {
-      setGiftAmountError(validateGiftAmount(value));
-    }
-  }
-
-  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const nameError = validateGuestName(guestName);
-    const amountError = validateGiftAmount(giftAmount);
-
-    setGuestNameDirty(true);
-    setGiftAmountDirty(true);
-    setGuestNameError(nameError);
-    setGiftAmountError(amountError);
-
-    if (nameError) {
-      guestNameRef.current?.focus();
-      return;
-    }
-
-    if (amountError) {
-      giftAmountRef.current?.focus();
-      return;
-    }
-
-    onSubmit({ guestName, totalFormatted });
-  }
-
-  return (
-    <form className="space-y-4" noValidate onSubmit={handleSubmit}>
-      <div className="space-y-1.5">
-        <Label
-          htmlFor="gift-guest-name"
-          className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
-        >
-          Seu Nome Completo{" "}
-          <span className="text-error" aria-hidden="true">
-            *
-          </span>
-        </Label>
-        <Input
-          ref={guestNameRef}
-          id="gift-guest-name"
-          name="guestName"
-          type="text"
-          required
-          autoComplete="name"
-          enterKeyHint="next"
-          aria-invalid={guestNameError ? "true" : "false"}
-          aria-describedby={guestNameError ? "gift-guest-name-error" : undefined}
-          value={guestName}
-          onChange={(e) => handleGuestNameChange(e.target.value)}
-          onBlur={(e) => handleGuestNameBlur(e.target.value)}
-          placeholder="Como quer ser identificado"
-        />
-        {guestNameError ? (
-          <p id="gift-guest-name-error" className="font-body-sm text-body-sm text-error">
-            {guestNameError}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="space-y-1.5">
-        <Label
-          htmlFor="gift-amount"
-          className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
-        >
-          Valor do Presente{" "}
-          <span className="text-error" aria-hidden="true">
-            *
-          </span>
-        </Label>
-        <p id="gift-amount-hint" className="font-body-sm text-body-sm text-on-surface-variant">
-          Escolha quanto deseja contribuir para este presente.
-        </p>
-        <div className="relative">
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-body-md text-on-surface-variant">
-            R$
-          </span>
-          <Input
-            ref={giftAmountRef}
-            id="gift-amount"
-            name="giftAmount"
-            type="text"
-            required
-            inputMode="decimal"
-            enterKeyHint="next"
-            aria-invalid={giftAmountError ? "true" : "false"}
-            aria-describedby={
-              giftAmountError ? "gift-amount-hint gift-amount-error" : "gift-amount-hint"
-            }
-            value={giftAmount}
-            onChange={(e) => handleGiftAmountChange(e.target.value)}
-            onBlur={(e) => handleGiftAmountBlur(e.target.value)}
-            placeholder="150,00"
-            className="pl-11"
-          />
-        </div>
-        {giftAmountError ? (
-          <p id="gift-amount-error" className="font-body-sm text-body-sm text-error">
-            {giftAmountError}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="space-y-1.5">
-        <Label
-          htmlFor="gift-guest-message"
-          className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold"
-        >
-          Mensagem de Carinho aos Noivos
-        </Label>
-        <Textarea
-          id="gift-guest-message"
-          name="guestMessage"
-          rows={3}
-          enterKeyHint="done"
-          value={guestMessage}
-          onChange={(e) => setGuestMessage(e.target.value)}
-          placeholder="Escreva votos de felicidade para Jair & Aimée..."
-          className="min-h-21"
-        />
-      </div>
-
-      <div className="pt-2">
-        <Separator className="bg-surface-container-high" />
-        <div className="flex justify-between items-center py-3">
-          <span className="font-label-lg text-label-lg text-on-surface-variant">
-            Total do Presente:
-          </span>
-          <span className="font-headline-sm text-headline-sm text-primary font-bold">
-            R$ {totalFormatted}
-          </span>
-        </div>
-        <Button
-          type="submit"
-          size="lg"
-          className="w-full py-3.5 h-auto uppercase tracking-wider font-semibold"
-        >
-          <span>Confirmar &amp; Ir para Pagamento</span>
-        </Button>
-      </div>
-    </form>
-  );
-}
-
-interface GiftCheckoutProps {
-  gift: GiftItem;
-  onClose: () => void;
-}
-
-function GiftCheckout({ gift, onClose }: Readonly<GiftCheckoutProps>) {
-  const [submission, setSubmission] = useState<GiftSubmission | null>(null);
-
-  return (
-    <>
-      <DialogHeader className="items-center text-center mb-2">
-        <span className="font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-2">
-          {gift.categoryLabel}
-        </span>
-        <DialogTitle>{gift.modalTitle}</DialogTitle>
-        <DialogDescription>
-          Preencha seus dados para enviar um recado com o presente.
-        </DialogDescription>
-      </DialogHeader>
-
-      {submission ? (
-        <GiftThanks
-          guestName={submission.guestName}
-          totalFormatted={submission.totalFormatted}
-          onClose={onClose}
-        />
-      ) : (
-        <GiftForm onSubmit={setSubmission} />
-      )}
-    </>
-  );
-}
-
 export function GiftsCatalog() {
   const [selectedGift, setSelectedGift] = useState<GiftItem | null>(null);
 
@@ -469,7 +180,13 @@ export function GiftsCatalog() {
       <Dialog open={Boolean(selectedGift)} onOpenChange={handleOpenChange}>
         <DialogContent>
           {selectedGift ? (
-            <GiftCheckout key={selectedGift.id} gift={selectedGift} onClose={handleClose} />
+            <GiftPaymentDialog
+              key={selectedGift.id}
+              titulo={`Presente: ${selectedGift.title}`}
+              modalTitle={selectedGift.modalTitle}
+              categoryLabel={selectedGift.categoryLabel}
+              presenteId={selectedGift.id}
+            />
           ) : null}
         </DialogContent>
       </Dialog>
