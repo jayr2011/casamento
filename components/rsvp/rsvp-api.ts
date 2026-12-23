@@ -57,10 +57,10 @@ export function fetchInvite(codigo: string) {
   return requestInvite(invitePath(codigo), { cache: "no-store" });
 }
 
-export function confirmInvitePresence(codigo: string) {
+export function updateInvitePresence(codigo: string, confirmado: boolean) {
   return requestInvite(`${invitePath(codigo)}/confirmacao`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ confirmado: true }),
+    body: JSON.stringify({ confirmado }),
   });
 }

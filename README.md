@@ -10,7 +10,7 @@ O site centraliza informações do evento, a história do casal, curiosidades, l
 - **Nossa História** com carrossel de fotos, narrativa do relacionamento, linha do tempo e galeria de memórias.
 - **Curiosidades** com estatísticas do casal, abas interativas, carrossel de momentos e quiz.
 - **Lista de Presentes** com catálogo de itens para o novo lar, contribuição de valor livre, modal de recado e área para PIX direto.
-- **RSVP** com consulta do convite pelo código, visualização do status atual e confirmação de presença persistida na API.
+- **RSVP** com consulta do convite pelo código, visualização do status atual e confirmação ou recusa de presença persistida na API.
 - **Interface responsiva** com navegação principal, navegação inferior em dispositivos móveis e componentes acessíveis.
 
 ## Stack
@@ -153,7 +153,7 @@ Alguns dados do evento estão centralizados diretamente nos componentes:
 
 ## Observações de implementação
 
-- O formulário de RSVP consulta o convite pelo código e persiste a confirmação positiva na API. A recusa existe na API, mas ainda não foi exposta nesta etapa do frontend. A API não armazena nenhum dado pessoal além do nome oficial do convidado.
+- O formulário de RSVP consulta o convite pelo código e persiste a confirmação ou recusa de presença na API. A API não armazena nenhum dado pessoal além do nome oficial do convidado.
 - O modal de presentes valida os dados e exibe o estado de sucesso no navegador, mas não envia as informações para um backend ou serviço externo.
 - O QR Code PIX usa um valor padrão de demonstração em `PixQrCode.tsx`; substitua pelo payload PIX real antes da publicação final.
 - As imagens do casal são carregadas de URLs externas do Googleusercontent/Unsplash.

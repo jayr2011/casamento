@@ -36,8 +36,7 @@ const INFO_CARDS = [
 export default function ConfirmacaoRsvpPage() {
   return (
     <div className="flex flex-col w-full">
-      {/* Top Ambient Banner & Header */}
-      <section className="relative w-full pt-12 pb-16 px-6 lg:px-12 overflow-hidden">
+      <section className="relative w-full pt-10 pb-10 sm:pt-12 sm:pb-12 px-6 lg:px-12 overflow-hidden">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
           <span className="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-4">
             Confirmação Oficial
@@ -57,8 +56,27 @@ export default function ConfirmacaoRsvpPage() {
         </div>
       </section>
 
-      {/* Key Information Bento Mosaic */}
-      <section className="w-full px-6 lg:px-12 max-w-6xl mx-auto -mt-4 mb-16">
+      <section className="w-full px-6 lg:px-12 max-w-3xl mx-auto mb-16 sm:mb-20">
+        <Card className="relative overflow-hidden rounded-2xl border border-primary/15 bg-surface-container-lowest p-7 sm:p-12 shadow-[0_20px_50px_-12px_rgba(62,7,15,0.12)] ring-1 ring-secondary-fixed-dim/40">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-primary via-secondary to-primary"
+          />
+          <RsvpForm />
+        </Card>
+
+        <Card className="mt-5 bg-surface-container/90 border border-outline-variant/25 px-6 py-4 rounded-xl shadow-none text-center sm:text-left sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <h3 className="font-label-lg text-label-lg text-primary shrink-0 mb-1 sm:mb-0">
+            Dúvidas com o formulário?
+          </h3>
+          <p className="font-body-sm text-body-sm text-on-surface-variant">
+            Caso precise de assistência para confirmar ou atualizar sua presença, envie uma mensagem
+            direta aos noivos via WhatsApp.
+          </p>
+        </Card>
+      </section>
+
+      <section className="w-full px-6 lg:px-12 max-w-6xl mx-auto mb-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {INFO_CARDS.map((card) => (
             <Card
@@ -79,13 +97,11 @@ export default function ConfirmacaoRsvpPage() {
         </div>
       </section>
 
-      {/* Editorial Split & Interactive RSVP Form */}
       <section className="w-full px-6 lg:px-12 max-w-6xl mx-auto mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Visual Card & Message (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <Card className="p-6 sm:p-8 shadow-[0_4px_24px_rgba(41,16,12,0.04)] relative">
-              <div className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden mb-6 shadow-sm">
+        <Card className="p-6 sm:p-8 shadow-[0_4px_24px_rgba(41,16,12,0.04)] overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-5">
+              <div className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden shadow-sm">
                 <img
                   src={RSVP_IMAGE_URL}
                   alt="Jair & Aimée"
@@ -104,39 +120,23 @@ export default function ConfirmacaoRsvpPage() {
                   </p>
                 </div>
               </div>
-              <div className="space-y-4">
-                <p className="font-body-md text-body-md text-on-surface-variant italic leading-relaxed">
-                  &ldquo;Amar é encontrar na felicidade do outro a sua própria celebração. Estamos
-                  preparando cada detalhe com amor e carinho para acolher você.&rdquo;
-                </p>
-                <div className="pt-3">
-                  <p className="font-label-lg text-label-lg text-primary">Esperamos por você</p>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant">
-                    Confirmação individual intransferível
-                  </p>
-                </div>
-              </div>
-            </Card>
-
-            <Card className="bg-surface-container border-none p-6 rounded-xl shadow-none">
-              <h3 className="font-label-lg text-label-lg text-primary mb-1">
-                Dúvidas com o formulário?
-              </h3>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Caso precise de assistência para confirmar ou atualizar sua presença, envie uma
-                mensagem direta aos noivos via WhatsApp.
+            </div>
+            <div className="md:col-span-7 space-y-5">
+              <p className="font-body-lg text-body-lg text-on-surface-variant italic leading-relaxed">
+                &ldquo;Amar é encontrar na felicidade do outro a sua própria celebração. Estamos
+                preparando cada detalhe com amor e carinho para acolher você.&rdquo;
               </p>
-            </Card>
+              <div className="pt-2">
+                <p className="font-headline-sm text-headline-sm text-primary">Esperamos por você</p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Confirmação individual intransferível
+                </p>
+              </div>
+            </div>
           </div>
-
-          {/* Right Form (7 cols) */}
-          <Card className="lg:col-span-7 p-6 sm:p-10 shadow-[0_12px_36px_-6px_rgba(41,16,12,0.06)] relative">
-            <RsvpForm />
-          </Card>
-        </div>
+        </Card>
       </section>
 
-      {/* FAQ Accordion Section */}
       <section className="w-full bg-surface-container-low py-16 px-6 lg:px-12 defer-render-section">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
           <div className="text-center mb-12">

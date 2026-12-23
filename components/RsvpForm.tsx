@@ -21,6 +21,7 @@ export function RsvpForm() {
     handleFieldBlur,
     handleSubmit,
     confirmPresence,
+    declinePresence,
     resetForm,
     returnToInvite,
   } = useRsvpForm();
@@ -35,7 +36,12 @@ export function RsvpForm() {
     return (
       <>
         {liveRegion}
-        <RsvpSuccessState guestName={invite.nome} onBack={returnToInvite} onReset={resetForm} />
+        <RsvpSuccessState
+          guestName={invite.nome}
+          status={invite.status}
+          onBack={returnToInvite}
+          onReset={resetForm}
+        />
       </>
     );
   }
@@ -47,8 +53,11 @@ export function RsvpForm() {
         <RsvpInviteReview
           invite={invite}
           error={actionError}
-          isConfirming={pendingAction === "confirm"}
+          pendingAction={
+            pendingAction === "confirm" || pendingAction === "decline" ? pendingAction : null
+          }
           onConfirm={confirmPresence}
+          onDecline={declinePresence}
           onUseAnotherCode={resetForm}
         />
       </>
@@ -56,7 +65,7 @@ export function RsvpForm() {
   }
 
   return (
-    <form className="flex flex-col gap-8" noValidate onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-6 sm:gap-7" noValidate onSubmit={handleSubmit}>
       {liveRegion}
 
       <RsvpContactSection
@@ -68,12 +77,12 @@ export function RsvpForm() {
         onFieldBlur={handleFieldBlur}
       />
 
-      <div className="pt-4">
+      <div className="pt-1">
         <Button
           type="submit"
           size="pill"
           disabled={pendingAction === "lookup"}
-          className="w-full h-auto whitespace-normal text-center px-5 py-3.5 sm:px-8 sm:py-4 text-label-md sm:text-label-lg uppercase tracking-wide sm:tracking-wider gap-2 sm:gap-3 group"
+          className="w-full h-auto whitespace-normal text-center px-6 py-4 sm:px-8 sm:py-4.5 text-label-md sm:text-label-lg uppercase tracking-wide sm:tracking-wider gap-2 sm:gap-3 group"
         >
           <span className="min-w-0 text-balance">
             {pendingAction === "lookup" ? "Consultando Convite..." : "Consultar Convite"}
@@ -85,7 +94,7 @@ export function RsvpForm() {
           />
         </Button>
         <p className="text-center font-body-sm text-body-sm text-on-surface-variant mt-3">
-          Utilize o código informado no seu convite físico ou digital.
+          Você poderá confirmar ou recusar sua presença na próxima etapa.
         </p>
       </div>
     </form>

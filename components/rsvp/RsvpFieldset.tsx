@@ -6,6 +6,7 @@ interface RsvpFieldsetProps {
   required?: boolean;
   disabled?: boolean;
   className?: string;
+  legendClassName?: string;
   children: ReactNode;
 }
 
@@ -14,6 +15,7 @@ export function RsvpFieldset({
   required = false,
   disabled,
   className,
+  legendClassName,
   children,
 }: RsvpFieldsetProps) {
   const isToggleable = disabled !== undefined;
@@ -31,7 +33,12 @@ export function RsvpFieldset({
         className,
       )}
     >
-      <legend className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">
+      <legend
+        className={cn(
+          "font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold",
+          legendClassName,
+        )}
+      >
         {legend}
         {required ? (
           <>

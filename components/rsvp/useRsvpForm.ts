@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SubmitEvent } from "react";
-import { confirmInvitePresence, fetchInvite, type Invite } from "./rsvp-api";
+import { fetchInvite, updateInvitePresence, type Invite } from "./rsvp-api";
 import {
   normalizeInviteCode,
   validateField,
@@ -13,7 +13,8 @@ import {
 } from "./rsvp-config";
 
 export type RsvpStep = "code" | "review" | "success";
-type PendingAction = "lookup" | "confirm" | null;
+export type RsvpPendingAction = "confirm" | "decline";
+type PendingAction = "lookup" | RsvpPendingAction | null;
 
 function errorMessage(error: unknown) {
   return error instanceof Error && error.message
@@ -147,18 +148,22 @@ export function useRsvpForm() {
     await lookupInvite(normalizedCode);
   }
 
-  async function confirmPresence() {
+  async function submitPresence(confirmado: boolean) {
     if (!invite || pendingAction) return;
 
-    setPendingAction("confirm");
+    setPendingAction(confirmado ? "confirm" : "decline");
     setActionError(undefined);
     clearAnnouncement();
 
     try {
-      const updatedInvite = await confirmInvitePresence(invite.codigo);
+      const updatedInvite = await updateInvitePresence(invite.codigo, confirmado);
       setInvite(updatedInvite);
       setStep("success");
-      scheduleAnnouncement(`Presença confirmada para ${updatedInvite.nome}.`);
+      scheduleAnnouncement(
+        confirmado
+          ? `Presença confirmada para ${updatedInvite.nome}.`
+          : `Recusa de presença registrada para ${updatedInvite.nome}.`,
+      );
     } catch (error) {
       const message = errorMessage(error);
       setActionError(message);
@@ -166,6 +171,14 @@ export function useRsvpForm() {
     } finally {
       setPendingAction(null);
     }
+  }
+
+  function confirmPresence() {
+    return submitPresence(true);
+  }
+
+  function declinePresence() {
+    return submitPresence(false);
   }
 
   function resetForm() {
@@ -199,6 +212,7 @@ export function useRsvpForm() {
     handleFieldBlur,
     handleSubmit,
     confirmPresence,
+    declinePresence,
     resetForm,
     returnToInvite,
   };

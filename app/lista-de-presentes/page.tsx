@@ -74,7 +74,7 @@ export default function ListaDePresentesPage() {
                     Instituição
                   </span>
                   <strong className="font-body-sm text-body-sm text-on-primary">
-                    Banco Inter (077)
+                    Banco Itaú
                   </strong>
                 </div>
                 <div className="p-3 rounded-lg bg-surface-container-lowest/5">

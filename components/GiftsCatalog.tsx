@@ -61,7 +61,7 @@ const GIFTS: GiftItem[] = [
     title: "Lava e Seca",
     modalTitle: "Lava e Seca para a Lavanderia",
     description:
-      "Roupas limpinhas e sequinhas em qualquer estação, com mais tempo livre para aproveitarmos juntos.",
+      "Roupas limpinhas e sequinhas para a Memezinha em qualquer estação.",
     category: "lavanderia",
     categoryLabel: "Lavanderia",
     categoryColorClass: "text-primary",

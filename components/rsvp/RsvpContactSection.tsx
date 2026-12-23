@@ -13,10 +13,10 @@ interface RequiredFormFieldProps {
   children: ReactNode;
 }
 
-function RequiredFormField({ id, label, error, children }: RequiredFormFieldProps) {
+function RequiredFormField({ id, label, error, children }: Readonly<RequiredFormFieldProps>) {
   return (
-    <div className="space-y-2">
-      <Label htmlFor={id} className="flex items-center gap-1.5">
+    <div className="space-y-2.5">
+      <Label htmlFor={id} className="flex items-center justify-center gap-1.5">
         {label}{" "}
         <span className="text-error" aria-hidden="true">
           *
@@ -24,7 +24,7 @@ function RequiredFormField({ id, label, error, children }: RequiredFormFieldProp
       </Label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="font-body-sm text-body-sm text-error">
+        <p id={`${id}-error`} className="font-body-sm text-body-sm text-error text-center">
           {error}
         </p>
       ) : null}
@@ -48,10 +48,21 @@ export function RsvpContactSection({
   disabled,
   onFieldChange,
   onFieldBlur,
-}: RsvpContactSectionProps) {
+}: Readonly<RsvpContactSectionProps>) {
   return (
-    <RsvpFieldset legend="Consulta do Convite" className="space-y-5">
-      <p className="font-body-sm text-body-sm text-on-surface-variant mt-1!">* Campo obrigatório</p>
+    <RsvpFieldset
+      legend="Consulta do Convite"
+      legendClassName="w-full text-center"
+      className="space-y-6"
+    >
+      <div className="space-y-2 text-center pt-2">
+        <h2 className="font-headline-md text-headline-md sm:text-headline-lg-mobile text-primary">
+          Consulte seu Convite
+        </h2>
+        <p className="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+          Digite o código de 8 caracteres informado no seu convite físico ou digital.
+        </p>
+      </div>
 
       <RequiredFormField id="invite-code" label="Código do Convite" error={errors.inviteCode}>
         <Input
@@ -72,9 +83,13 @@ export function RsvpContactSection({
           onChange={(e) => onFieldChange("inviteCode", e.target.value)}
           onBlur={(e) => onFieldBlur("inviteCode", e.target.value)}
           placeholder="Ex: A7B9C2D4"
-          className="uppercase tracking-[0.18em]"
+          className="min-h-14 sm:min-h-16 px-5 py-3.5 text-center font-semibold text-xl sm:text-2xl uppercase tracking-[0.28em] placeholder:font-normal placeholder:tracking-[0.18em] placeholder:text-base sm:placeholder:text-lg border-outline-variant/60"
         />
       </RequiredFormField>
+
+      <p className="font-body-sm text-body-sm text-on-surface-variant text-center">
+        * Campo obrigatório
+      </p>
     </RsvpFieldset>
   );
 }

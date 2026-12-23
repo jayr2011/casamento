@@ -3,44 +3,47 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import type { Invite, InviteStatus } from "./rsvp-api";
+import type { RsvpPendingAction } from "./useRsvpForm";
 
-const STATUS_CONTENT: Record<InviteStatus, { label: string; description: string; action: string }> =
-  {
-    pendente: {
-      label: "Aguardando resposta",
-      description: "Este convite ainda não possui uma confirmação registrada.",
-      action: "Confirmar Presença no Casamento",
-    },
-    confirmado: {
-      label: "Presença confirmada",
-      description: "Já existe uma confirmação registrada. Ao continuar, ela será atualizada.",
-      action: "Atualizar Confirmação",
-    },
-    recusado: {
-      label: "Presença recusada",
-      description:
-        "No momento este convite consta como recusado. Ao continuar, a resposta será atualizada para confirmado.",
-      action: "Atualizar para Confirmado",
-    },
-  };
+const STATUS_CONTENT: Record<InviteStatus, { label: string; description: string }> = {
+  pendente: {
+    label: "Aguardando resposta",
+    description: "Este convite ainda não possui uma confirmação registrada.",
+  },
+  confirmado: {
+    label: "Presença confirmada",
+    description:
+      "Sua presença já está confirmada. Caso não possa mais comparecer, você pode atualizar sua resposta abaixo.",
+  },
+  recusado: {
+    label: "Presença recusada",
+    description:
+      "No momento este convite consta como recusado. Caso seus planos tenham mudado, você pode confirmar sua presença abaixo.",
+  },
+};
 
 interface RsvpInviteReviewProps {
   invite: Invite;
   error?: string;
-  isConfirming: boolean;
+  pendingAction: RsvpPendingAction | null;
   onConfirm: () => void;
+  onDecline: () => void;
   onUseAnotherCode: () => void;
 }
 
 export function RsvpInviteReview({
   invite,
   error,
-  isConfirming,
+  pendingAction,
   onConfirm,
+  onDecline,
   onUseAnotherCode,
-}: RsvpInviteReviewProps) {
+}: Readonly<RsvpInviteReviewProps>) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const statusContent = STATUS_CONTENT[invite.status];
+  const isSubmitting = pendingAction !== null;
+  const showConfirm = invite.status !== "confirmado";
+  const showDecline = invite.status !== "recusado";
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -82,20 +85,34 @@ export function RsvpInviteReview({
       ) : null}
 
       <div className="flex flex-col gap-3 pt-1">
+        {showConfirm ? (
+          <Button
+            type="button"
+            size="pill"
+            disabled={isSubmitting}
+            onClick={onConfirm}
+            className="w-full h-auto whitespace-normal text-center px-5 py-3.5 sm:px-8 sm:py-4 text-label-md sm:text-label-lg uppercase tracking-wide sm:tracking-wider"
+          >
+            {pendingAction === "confirm" ? "Confirmando..." : "Confirmar Presença"}
+          </Button>
+        ) : null}
+        {showDecline ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="pill"
+            disabled={isSubmitting}
+            onClick={onDecline}
+            className="w-full h-auto whitespace-normal text-center px-5 py-3.5 sm:px-8 sm:py-4 text-label-md sm:text-label-lg uppercase tracking-wide sm:tracking-wider"
+          >
+            {pendingAction === "decline" ? "Registrando recusa..." : "Não Poderei Comparecer"}
+          </Button>
+        ) : null}
         <Button
           type="button"
+          variant="ghost"
           size="pill"
-          disabled={isConfirming}
-          onClick={onConfirm}
-          className="w-full h-auto whitespace-normal text-center px-5 py-3.5 sm:px-8 sm:py-4 text-label-md sm:text-label-lg uppercase tracking-wide sm:tracking-wider"
-        >
-          {isConfirming ? "Confirmando..." : statusContent.action}
-        </Button>
-        <Button
-          type="button"
-          variant="surface"
-          size="pill"
-          disabled={isConfirming}
+          disabled={isSubmitting}
           onClick={onUseAnotherCode}
           className="w-full h-auto px-5 py-3 uppercase tracking-wide"
         >
