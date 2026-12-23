@@ -25,13 +25,13 @@ O site centraliza informações do evento, a história do casal, curiosidades, l
 
 ## Rotas
 
-| Rota | Descrição |
-| --- | --- |
-| `/` | Página inicial e hub de navegação |
-| `/nossa-historia` | História do casal, linha do tempo e galeria |
-| `/curiosidades` | Curiosidades, bastidores e quiz interativo |
-| `/lista-de-presentes` | Catálogo de presentes e PIX |
-| `/confirmacao-rsvp` | Confirmação de presença e perguntas frequentes |
+| Rota                  | Descrição                                      |
+| --------------------- | ---------------------------------------------- |
+| `/`                   | Página inicial e hub de navegação              |
+| `/nossa-historia`     | História do casal, linha do tempo e galeria    |
+| `/curiosidades`       | Curiosidades, bastidores e quiz interativo     |
+| `/lista-de-presentes` | Catálogo de presentes e PIX                    |
+| `/confirmacao-rsvp`   | Confirmação de presença e perguntas frequentes |
 
 ## Requisitos
 
@@ -81,16 +81,16 @@ alteram esse bundle; em produção, libere a origem do site no CORS da API.
 
 ## Scripts
 
-| Comando | Descrição |
-| --- | --- |
-| `pnpm run dev` | Inicia o servidor de desenvolvimento do Next.js |
-| `pnpm run build` | Gera o build de produção do Next.js |
-| `pnpm run start` | Inicia o build do Next.js em modo produção |
-| `pnpm run lint` | Executa o oxlint |
-| `pnpm run dev:vinext` | Inicia o ambiente Vinext/Vite na porta 3001 |
-| `pnpm run build:vinext` | Gera o build Vinext/Vite |
-| `pnpm run start:vinext` | Visualiza o build Vinext/Vite |
-| `pnpm run deploy:vinext` | Faz deploy para Cloudflare usando Vinext |
+| Comando                  | Descrição                                       |
+| ------------------------ | ----------------------------------------------- |
+| `pnpm run dev`           | Inicia o servidor de desenvolvimento do Next.js |
+| `pnpm run build`         | Gera o build de produção do Next.js             |
+| `pnpm run start`         | Inicia o build do Next.js em modo produção      |
+| `pnpm run lint`          | Executa o oxlint                                |
+| `pnpm run dev:vinext`    | Inicia o ambiente Vinext/Vite na porta 3001     |
+| `pnpm run build:vinext`  | Gera o build Vinext/Vite                        |
+| `pnpm run start:vinext`  | Visualiza o build Vinext/Vite                   |
+| `pnpm run deploy:vinext` | Faz deploy para Cloudflare usando Vinext        |
 
 ## Estrutura do projeto
 

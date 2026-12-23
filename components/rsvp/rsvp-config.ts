@@ -9,14 +9,8 @@ export function normalizeInviteCode(value: string) {
   return value.trim().toUpperCase();
 }
 
-export function validateField(
-  field: RequiredField,
-  value: string
-): string | undefined {
-  if (
-    field === "inviteCode" &&
-    INVITE_CODE_PATTERN.test(normalizeInviteCode(value))
-  ) {
+export function validateField(field: RequiredField, value: string): string | undefined {
+  if (field === "inviteCode" && INVITE_CODE_PATTERN.test(normalizeInviteCode(value))) {
     return undefined;
   }
 

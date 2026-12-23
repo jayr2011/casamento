@@ -26,7 +26,7 @@ export function CountdownTimer() {
   const isClient = useSyncExternalStore(
     EMPTY_SUBSCRIBE,
     () => true,
-    () => false
+    () => false,
   );
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(PLACEHOLDER_DISPLAY);
 
@@ -35,9 +35,7 @@ export function CountdownTimer() {
       const diff = TARGET_TIMESTAMP - Date.now();
       if (diff > 0) {
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor(
-          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-        );
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((diff % (1000 * 60)) / 1000);
         setTimeLeft({
@@ -75,9 +73,7 @@ export function CountdownTimer() {
               </span>
             </Card>
             {idx < units.length - 1 ? (
-              <span className="text-primary font-bold text-headline-sm mb-3">
-                :
-              </span>
+              <span className="text-primary font-bold text-headline-sm mb-3">:</span>
             ) : null}
           </div>
         ))}

@@ -27,21 +27,18 @@ async function requestInvite(path: string, init?: RequestInit): Promise<Invite> 
     response = await fetch(`${apiBaseUrl}${path}`, init);
   } catch {
     throw new RsvpApiError(
-      "Não foi possível conectar à API. Verifique se ela está disponível e tente novamente."
+      "Não foi possível conectar à API. Verifique se ela está disponível e tente novamente.",
     );
   }
 
   if (response.status === 404) {
-    throw new RsvpApiError(
-      "Convite não encontrado. Confira o código informado.",
-      response.status
-    );
+    throw new RsvpApiError("Convite não encontrado. Confira o código informado.", response.status);
   }
 
   if (!response.ok) {
     throw new RsvpApiError(
       "Não foi possível concluir a operação agora. Tente novamente em instantes.",
-      response.status
+      response.status,
     );
   }
 

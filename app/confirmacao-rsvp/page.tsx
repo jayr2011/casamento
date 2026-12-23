@@ -23,8 +23,7 @@ const INFO_CARDS = [
   {
     eyebrow: "Momento Inesquecível",
     title: "22 de Fevereiro de 2027",
-    description:
-      "Segunda-feira, às 16h00 — reserve este dia especial para celebrar conosco.",
+    description: "Segunda-feira, às 16h00 — reserve este dia especial para celebrar conosco.",
   },
   {
     eyebrow: "Código de Vestimenta",
@@ -47,9 +46,8 @@ export default function ConfirmacaoRsvpPage() {
             Confirme sua Presença
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
-            Querido(a) convidado(a), sua presença tornará nosso dia ainda mais
-            inesquecível. Por favor, confirme com carinho até um dia antes do
-            evento (21 de Fevereiro de 2027).
+            Querido(a) convidado(a), sua presença tornará nosso dia ainda mais inesquecível. Por
+            favor, confirme com carinho até um dia antes do evento (21 de Fevereiro de 2027).
           </p>
           <div className="mt-8 flex items-center gap-3 text-secondary">
             <Separator className="w-12 bg-secondary-fixed-dim" />
@@ -108,14 +106,11 @@ export default function ConfirmacaoRsvpPage() {
               </div>
               <div className="space-y-4">
                 <p className="font-body-md text-body-md text-on-surface-variant italic leading-relaxed">
-                  &ldquo;Amar é encontrar na felicidade do outro a sua própria
-                  celebração. Estamos preparando cada detalhe com amor e carinho
-                  para acolher você.&rdquo;
+                  &ldquo;Amar é encontrar na felicidade do outro a sua própria celebração. Estamos
+                  preparando cada detalhe com amor e carinho para acolher você.&rdquo;
                 </p>
                 <div className="pt-3">
-                  <p className="font-label-lg text-label-lg text-primary">
-                    Esperamos por você
-                  </p>
+                  <p className="font-label-lg text-label-lg text-primary">Esperamos por você</p>
                   <p className="font-body-sm text-body-sm text-on-surface-variant">
                     Confirmação individual intransferível
                   </p>
@@ -128,8 +123,8 @@ export default function ConfirmacaoRsvpPage() {
                 Dúvidas com o formulário?
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Caso precise de assistência para confirmar ou atualizar sua
-                presença, envie uma mensagem direta aos noivos via WhatsApp.
+                Caso precise de assistência para confirmar ou atualizar sua presença, envie uma
+                mensagem direta aos noivos via WhatsApp.
               </p>
             </Card>
           </div>
@@ -152,8 +147,8 @@ export default function ConfirmacaoRsvpPage() {
               Perguntas Frequentes
             </h2>
             <p className="font-body-md text-body-md text-on-surface-variant max-w-lg mt-2">
-              Reunimos aqui as principais informações para você se planejar e
-              aproveitar cada instante sem preocupações.
+              Reunimos aqui as principais informações para você se planejar e aproveitar cada
+              instante sem preocupações.
             </p>
           </div>
           <FaqAccordion />

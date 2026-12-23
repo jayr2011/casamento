@@ -11,7 +11,7 @@ A observabilidade da Cloudflare foi habilitada no Worker `casamento-jair-aimee` 
 - `logs: { enabled: true, headSamplingRate: 1 }`
 - `traces: { enabled: true, headSamplingRate: 0.01 }`
 
-*(Atualizado em 2026-12-19: com a migração para `staticAssetsAdapter()`, o Worker auxiliar `casamento-jair-aimee-response-store` foi removido e a configuração de `observability` permanece diretamente no Worker principal.)*
+_(Atualizado em 2026-12-19: com a migração para `staticAssetsAdapter()`, o Worker auxiliar `casamento-jair-aimee-response-store` foi removido e a configuração de `observability` permanece diretamente no Worker principal.)_
 
 ## Arquivos alterados
 

@@ -14,7 +14,7 @@ const AccordionItem = React.forwardRef<
     ref={ref}
     className={cn(
       "bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden border border-outline-variant/20 transition-all duration-200",
-      className
+      className,
     )}
     {...props}
   />
@@ -30,7 +30,7 @@ const AccordionTrigger = React.forwardRef<
       ref={ref}
       className={cn(
         "flex flex-1 items-center justify-between py-5 px-6 text-left font-label-lg text-label-lg text-primary font-medium transition-all hover:text-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 cursor-pointer",
-        className
+        className,
       )}
       {...props}
     >
@@ -49,9 +49,7 @@ const AccordionContent = React.forwardRef<
     className="overflow-hidden font-body-md text-body-md text-on-surface-variant data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
     {...props}
   >
-    <div className={cn("px-6 pb-6 pt-1 leading-relaxed", className)}>
-      {children}
-    </div>
+    <div className={cn("px-6 pb-6 pt-1 leading-relaxed", className)}>{children}</div>
   </AccordionPrimitive.Content>
 ));
 AccordionContent.displayName = AccordionPrimitive.Content.displayName;

@@ -8,17 +8,20 @@ Next.js 16 + React 19 app deployed to Cloudflare Workers via vinext.
 - `pnpm run dev:vinext` — vinext dev server on port 3001 (Vite + workerd, closer to production)
 - `pnpm run build` / `pnpm run build:vinext` — production builds
 - `pnpm run deploy:vinext` — deploy to Cloudflare Workers
+- `pnpm run fmt` - formata os arquivos
+
 ## Padrão de commits
+
 ```text
   feat, chore e etc seguido da mensagem em português
 ```
+
 ## Documentação de mudanças
 
 Antes de qualquer mudança chamar a skill grill-me
 
 Sempre que o agente fizer qualquer mudança no projeto, ele deve documentá-la
 no diretório `docs/` como um arquivo `.md` contendo a data e o que foi feito.
-Caso haja mudanças nessa implementaçao deve editar a doc para ficar igual
 
 - Nome do arquivo: `docs/YYYY-MM-DD-descricao-curta.md`
   (ex: `docs/2026-12-16-ajuste-layout-home.md`)

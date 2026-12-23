@@ -5,10 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import {
-  LiquidGlassToast,
-  type LiquidGlassToastData,
-} from "@/components/LiquidGlassToast";
+import { LiquidGlassToast, type LiquidGlassToastData } from "@/components/LiquidGlassToast";
 
 interface QuizOption {
   letter: string;
@@ -81,8 +78,7 @@ const QUESTIONS: QuizQuestion[] = [
   {
     id: 3,
     eyebrow: "Pergunta #3",
-    question:
-      "Qual o destino escolhido para o roteiro dos sonhos da Lua de Mel?",
+    question: "Qual o destino escolhido para o roteiro dos sonhos da Lua de Mel?",
     options: [
       { letter: "A", label: "Cabanas de gelo na Noruega", isCorrect: true },
       {
@@ -102,9 +98,7 @@ export function CoupleQuiz() {
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
   const [announcement, setAnnouncement] = useState("");
-  const [toastContent, setToastContent] = useState<LiquidGlassToastData | null>(
-    null,
-  );
+  const [toastContent, setToastContent] = useState<LiquidGlassToastData | null>(null);
   const [toastVisible, setToastVisible] = useState(false);
 
   const toastTimerRef = useRef<number | null>(null);
@@ -138,9 +132,7 @@ export function CoupleQuiz() {
   }
 
   const currentQuestion = QUESTIONS[stepIndex];
-  const progressPercent = finished
-    ? 100
-    : Math.round(((stepIndex + 1) / QUESTIONS.length) * 100);
+  const progressPercent = finished ? 100 : Math.round(((stepIndex + 1) / QUESTIONS.length) * 100);
 
   function handleAnswer(option: QuizOption) {
     if (selectedOption) return;
@@ -168,9 +160,7 @@ export function CoupleQuiz() {
       setSelectedOption(null);
     } else {
       setFinished(true);
-      setAnnouncement(
-        `Quiz concluído. Você acertou ${score} de ${QUESTIONS.length} perguntas.`,
-      );
+      setAnnouncement(`Quiz concluído. Você acertou ${score} de ${QUESTIONS.length} perguntas.`);
     }
   }
 
@@ -207,134 +197,126 @@ export function CoupleQuiz() {
   return (
     <>
       <Card className="border-0 rounded-3xl p-6 sm:p-12 shadow-[0_8px_32px_-4px_rgba(41,16,12,0.06)] relative overflow-hidden">
-      <div className="sr-only" aria-live="polite">
-        {announcement}
-      </div>
-      <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12">
-        <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-3">
-          <span>Quiz dos Convidados</span>
+        <div className="sr-only" aria-live="polite">
+          {announcement}
         </div>
-        <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">
-          O quanto você conhece Jair &amp; Aimée?
-        </h2>
-        <p className="font-body-md text-body-md text-on-surface-variant mt-2">
-          Teste sua afinidade com o casal e veja se você merece um lugar de
-          honra na mesa principal!
-        </p>
-
-        <Progress
-          value={progressPercent}
-          className="mt-6"
-          indicatorClassName="bg-none bg-primary"
-          aria-label="Progresso do quiz"
-        />
-        <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mt-2 font-semibold">
-          {finished
-            ? "Quiz Concluído"
-            : `Pergunta ${stepIndex + 1} de ${QUESTIONS.length}`}
-        </span>
-      </div>
-
-      {!finished ? (
-        <div className="flex flex-col space-y-6">
-          <div className="text-center sm:text-left">
-            <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">
-              {currentQuestion.eyebrow}
-            </span>
-            <h3 className="font-headline-sm text-headline-sm text-primary mt-1">
-              {currentQuestion.question}
-            </h3>
+        <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-widest font-semibold text-secondary mb-3">
+            <span>Quiz dos Convidados</span>
           </div>
+          <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">
+            O quanto você conhece Jair &amp; Aimée?
+          </h2>
+          <p className="font-body-md text-body-md text-on-surface-variant mt-2">
+            Teste sua afinidade com o casal e veja se você merece um lugar de honra na mesa
+            principal!
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {currentQuestion.options.map((opt) => {
-              const isSelected = selectedOption?.letter === opt.letter;
-              let cardClass =
-                "p-5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all text-left flex items-start gap-4 cursor-pointer";
+          <Progress
+            value={progressPercent}
+            className="mt-6"
+            indicatorClassName="bg-none bg-primary"
+            aria-label="Progresso do quiz"
+          />
+          <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mt-2 font-semibold">
+            {finished ? "Quiz Concluído" : `Pergunta ${stepIndex + 1} de ${QUESTIONS.length}`}
+          </span>
+        </div>
 
-              if (selectedOption) {
-                if (isSelected && opt.isCorrect) {
-                  cardClass =
-                    "p-5 rounded-xl bg-secondary-container text-on-secondary-fixed font-semibold transition-all text-left flex items-start gap-4";
-                } else if (isSelected && !opt.isCorrect) {
-                  cardClass =
-                    "p-5 rounded-xl bg-error-container text-on-error-container transition-all text-left flex items-start gap-4";
-                } else {
-                  cardClass =
-                    "p-5 rounded-xl bg-surface-container opacity-60 cursor-not-allowed transition-all text-left flex items-start gap-4";
+        {!finished ? (
+          <div className="flex flex-col space-y-6">
+            <div className="text-center sm:text-left">
+              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">
+                {currentQuestion.eyebrow}
+              </span>
+              <h3 className="font-headline-sm text-headline-sm text-primary mt-1">
+                {currentQuestion.question}
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {currentQuestion.options.map((opt) => {
+                const isSelected = selectedOption?.letter === opt.letter;
+                let cardClass =
+                  "p-5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all text-left flex items-start gap-4 cursor-pointer";
+
+                if (selectedOption) {
+                  if (isSelected && opt.isCorrect) {
+                    cardClass =
+                      "p-5 rounded-xl bg-secondary-container text-on-secondary-fixed font-semibold transition-all text-left flex items-start gap-4";
+                  } else if (isSelected && !opt.isCorrect) {
+                    cardClass =
+                      "p-5 rounded-xl bg-error-container text-on-error-container transition-all text-left flex items-start gap-4";
+                  } else {
+                    cardClass =
+                      "p-5 rounded-xl bg-surface-container opacity-60 cursor-not-allowed transition-all text-left flex items-start gap-4";
+                  }
                 }
-              }
 
-              return (
-                <button
-                  key={opt.letter}
+                return (
+                  <button
+                    key={opt.letter}
+                    type="button"
+                    disabled={Boolean(selectedOption)}
+                    onClick={() => handleAnswer(opt)}
+                    className={cardClass}
+                  >
+                    <span className="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-md shrink-0">
+                      {opt.letter}
+                    </span>
+                    <span className="font-body-md text-body-md text-on-surface">{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedOption ? (
+              <div className="flex justify-end">
+                <Button
                   type="button"
-                  disabled={Boolean(selectedOption)}
-                  onClick={() => handleAnswer(opt)}
-                  className={cardClass}
+                  variant="primary"
+                  size="pill"
+                  onClick={handleNext}
+                  className="h-auto px-5 py-2 font-label-sm uppercase tracking-wider text-label-sm font-bold"
                 >
-                  <span className="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-md shrink-0">
-                    {opt.letter}
-                  </span>
-                  <span className="font-body-md text-body-md text-on-surface">
-                    {opt.label}
-                  </span>
-                </button>
-              );
-            })}
+                  <span>{stepIndex + 1 < QUESTIONS.length ? "Próxima" : "Ver Resultado"}</span>
+                </Button>
+              </div>
+            ) : null}
           </div>
-
-          {selectedOption ? (
-            <div className="flex justify-end">
+        ) : (
+          <div className="flex flex-col items-center text-center py-6 space-y-6">
+            <div>
+              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">
+                Resultado Concluído
+              </span>
+              <h3 className="font-headline-lg text-headline-lg text-primary mt-1">
+                {resultCopy.title}
+              </h3>
+              <p className="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mt-2">
+                {resultCopy.desc}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4">
               <Button
                 type="button"
-                variant="primary"
+                variant="surface"
                 size="pill"
-                onClick={handleNext}
-                className="h-auto px-5 py-2 font-label-sm uppercase tracking-wider text-label-sm font-bold"
+                onClick={handleRestart}
+                className="h-auto px-6 py-2.5 text-on-surface font-label-md text-label-md"
               >
-                <span>
-                  {stepIndex + 1 < QUESTIONS.length
-                    ? "Próxima"
-                    : "Ver Resultado"}
-                </span>
+                Refazer Quiz
+              </Button>
+              <Button
+                asChild
+                size="pill"
+                className="h-auto px-6 py-2.5 font-label-md text-label-md"
+              >
+                <Link href="/confirmacao-rsvp">Confirmar Presença (RSVP)</Link>
               </Button>
             </div>
-          ) : null}
-        </div>
-      ) : (
-        <div className="flex flex-col items-center text-center py-6 space-y-6">
-          <div>
-            <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">
-              Resultado Concluído
-            </span>
-            <h3 className="font-headline-lg text-headline-lg text-primary mt-1">
-              {resultCopy.title}
-            </h3>
-            <p className="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mt-2">
-              {resultCopy.desc}
-            </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button
-              type="button"
-              variant="surface"
-              size="pill"
-              onClick={handleRestart}
-              className="h-auto px-6 py-2.5 text-on-surface font-label-md text-label-md"
-            >
-              Refazer Quiz
-            </Button>
-            <Button
-              asChild
-              size="pill"
-              className="h-auto px-6 py-2.5 font-label-md text-label-md"
-            >
-              <Link href="/confirmacao-rsvp">Confirmar Presença (RSVP)</Link>
-            </Button>
-          </div>
-        </div>
-      )}
+        )}
       </Card>
       <LiquidGlassToast toast={toastContent} visible={toastVisible} />
     </>

@@ -6,8 +6,7 @@ import { PixQrCode } from "@/components/PixQrCode";
 
 export const metadata: Metadata = {
   title: "Lista de Presentes • Jair & Aimée",
-  description:
-    "Lista de presentes oficial para mobiliar a nova casa de Jair & Aimée.",
+  description: "Lista de presentes oficial para mobiliar a nova casa de Jair & Aimée.",
 };
 
 export default function ListaDePresentesPage() {
@@ -27,10 +26,9 @@ export default function ListaDePresentesPage() {
                 Presentes para o Novo Lar
               </h1>
               <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
-                Sua presença é nosso maior presente! Se desejar nos agraciar,
-                criamos uma lista de presentes para equipar a cozinha e a
-                lavanderia do nosso novo lar. Contribua com o valor que desejar
-                em cada presente.
+                Sua presença é nosso maior presente! Se desejar nos agraciar, criamos uma lista de
+                presentes para equipar a cozinha e a lavanderia do nosso novo lar. Contribua com o
+                valor que desejar em cada presente.
               </p>
             </div>
           </div>
@@ -55,9 +53,9 @@ export default function ListaDePresentesPage() {
                 Prefere presentear sem escolher um item da lista?
               </h2>
               <p className="font-body-lg text-body-lg text-surface-container-high/90 mb-8 leading-relaxed">
-                Se preferir definir um valor livre com carinho para nossa
-                caixinha de casamento, você pode transferir com facilidade
-                instantânea diretamente para nossa conta conjunta.
+                Se preferir definir um valor livre com carinho para nossa caixinha de casamento,
+                você pode transferir com facilidade instantânea diretamente para nossa conta
+                conjunta.
               </p>
 
               <PixCopyBlock variant="dark" />
@@ -83,9 +81,7 @@ export default function ListaDePresentesPage() {
                   <span className="block font-label-sm text-label-sm text-secondary-fixed">
                     Tipo de Chave
                   </span>
-                  <strong className="font-body-sm text-body-sm text-on-primary">
-                    E-mail
-                  </strong>
+                  <strong className="font-body-sm text-body-sm text-on-primary">E-mail</strong>
                 </div>
               </div>
             </div>

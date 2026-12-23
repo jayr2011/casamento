@@ -12,7 +12,6 @@ const NAV_ITEMS = [
   { href: "/confirmacao-rsvp", label: "Confirmação (RSVP)" },
 ];
 
-
 export function SiteHeader() {
   const pathname = usePathname();
 
@@ -34,15 +33,9 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        <nav
-          className="hidden lg:flex items-center gap-space-lg"
-          aria-label="Navegação principal"
-        >
+        <nav className="hidden lg:flex items-center gap-space-lg" aria-label="Navegação principal">
           {NAV_ITEMS.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+            const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
             return (
               <Link

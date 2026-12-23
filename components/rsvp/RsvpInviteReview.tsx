@@ -4,28 +4,25 @@ import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import type { Invite, InviteStatus } from "./rsvp-api";
 
-const STATUS_CONTENT: Record<
-  InviteStatus,
-  { label: string; description: string; action: string }
-> = {
-  pendente: {
-    label: "Aguardando resposta",
-    description: "Este convite ainda não possui uma confirmação registrada.",
-    action: "Confirmar Presença no Casamento",
-  },
-  confirmado: {
-    label: "Presença confirmada",
-    description:
-      "Já existe uma confirmação registrada. Ao continuar, ela será atualizada.",
-    action: "Atualizar Confirmação",
-  },
-  recusado: {
-    label: "Presença recusada",
-    description:
-      "No momento este convite consta como recusado. Ao continuar, a resposta será atualizada para confirmado.",
-    action: "Atualizar para Confirmado",
-  },
-};
+const STATUS_CONTENT: Record<InviteStatus, { label: string; description: string; action: string }> =
+  {
+    pendente: {
+      label: "Aguardando resposta",
+      description: "Este convite ainda não possui uma confirmação registrada.",
+      action: "Confirmar Presença no Casamento",
+    },
+    confirmado: {
+      label: "Presença confirmada",
+      description: "Já existe uma confirmação registrada. Ao continuar, ela será atualizada.",
+      action: "Atualizar Confirmação",
+    },
+    recusado: {
+      label: "Presença recusada",
+      description:
+        "No momento este convite consta como recusado. Ao continuar, a resposta será atualizada para confirmado.",
+      action: "Atualizar para Confirmado",
+    },
+  };
 
 interface RsvpInviteReviewProps {
   invite: Invite;
@@ -64,9 +61,7 @@ export function RsvpInviteReview({
         </h3>
         <p className="font-body-sm text-body-sm text-on-surface-variant">
           Código{" "}
-          <span className="font-semibold tracking-[0.2em] text-on-surface">
-            {invite.codigo}
-          </span>
+          <span className="font-semibold tracking-[0.2em] text-on-surface">{invite.codigo}</span>
         </p>
       </div>
 
@@ -74,9 +69,7 @@ export function RsvpInviteReview({
         <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary">
           Status atual
         </span>
-        <p className="font-label-lg text-label-lg text-primary mt-1">
-          {statusContent.label}
-        </p>
+        <p className="font-label-lg text-label-lg text-primary mt-1">{statusContent.label}</p>
         <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
           {statusContent.description}
         </p>

@@ -9,11 +9,7 @@ interface RsvpSuccessStateProps {
   onReset: () => void;
 }
 
-export function RsvpSuccessState({
-  guestName,
-  onBack,
-  onReset,
-}: RsvpSuccessStateProps) {
+export function RsvpSuccessState({ guestName, onBack, onReset }: RsvpSuccessStateProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -30,8 +26,8 @@ export function RsvpSuccessState({
         Presença confirmada{guestName ? `, ${guestName}` : ""}!
       </h3>
       <p className="font-body-lg text-body-lg text-on-surface-variant max-w-md mb-8">
-        Sua confirmação foi registrada com sucesso. Mal podemos esperar para
-        comemorar este dia tão especial ao seu lado!
+        Sua confirmação foi registrada com sucesso. Mal podemos esperar para comemorar este dia tão
+        especial ao seu lado!
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
         <Button

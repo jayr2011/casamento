@@ -3,13 +3,7 @@ const STATIC_CACHE = `casamento-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `casamento-pages-${CACHE_VERSION}`;
 const NAVIGATION_TIMEOUT_MS = 3000;
 
-const PRECACHE_URLS = [
-  "/offline",
-  "/icon-192.png",
-  "/icon.png",
-  "/apple-icon.png",
-  "/favicon.ico",
-];
+const PRECACHE_URLS = ["/offline", "/icon-192.png", "/icon.png", "/apple-icon.png", "/favicon.ico"];
 
 const PUBLIC_ASSET_PATHS = new Set([
   "/icon-192.png",
@@ -22,12 +16,7 @@ const PUBLIC_ASSET_PATHS = new Set([
 ]);
 
 function isCacheableBasicResponse(response) {
-  return (
-    Boolean(response) &&
-    response.ok &&
-    response.status === 200 &&
-    response.type === "basic"
-  );
+  return Boolean(response) && response.ok && response.status === 200 && response.type === "basic";
 }
 
 function shouldBypassRequest(request, url) {
@@ -159,10 +148,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (
-    PUBLIC_ASSET_PATHS.has(url.pathname) ||
-    url.pathname.startsWith("/screenshots/")
-  ) {
+  if (PUBLIC_ASSET_PATHS.has(url.pathname) || url.pathname.startsWith("/screenshots/")) {
     event.respondWith(staleWhileRevalidate(request, event));
     return;
   }

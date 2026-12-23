@@ -1,27 +1,19 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { FocusEvent, PointerEvent } from "react";
 import { Card } from "@/components/ui/card";
 
 const SLIDES = [
   {
     title: "A Primeira tarde",
-    description:
-      "Primeira tarde que passamos juntos.",
+    description: "Primeira tarde que passamos juntos.",
     image:
       "https://kteasxmauipqfossqfoq.supabase.co/storage/v1/object/public/fotos-casal/primeira-tarde.jpg",
   },
   {
     title: "A Primeira viagem",
-    description:
-      "A primeira veajem juntos para Bragança.",
+    description: "A primeira veajem juntos para Bragança.",
     image:
       "https://kteasxmauipqfossqfoq.supabase.co/storage/v1/object/public/fotos-casal/benquereca-braganca.jpg",
   },
@@ -64,7 +56,7 @@ export function StoryCarousel() {
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
-    () => false
+    () => false,
   );
 
   const autoPaused = isHovered || isFocusWithin || prefersReducedMotion;

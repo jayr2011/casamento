@@ -21,8 +21,7 @@ type CuriosityKey = (typeof TABS)[number]["value"];
 
 export function CuriositiesTabs() {
   const [activeTab, setActiveTab] = useState<CuriosityKey>("eu-te-amo");
-  const activeLabel =
-    TABS.find((tab) => tab.value === activeTab)?.label ?? "";
+  const activeLabel = TABS.find((tab) => tab.value === activeTab)?.label ?? "";
 
   return (
     <div className="flex flex-col gap-10">
@@ -30,10 +29,7 @@ export function CuriositiesTabs() {
         Curiosidade exibida: {activeLabel}
       </div>
       <div className="flex items-center justify-center">
-        <Select
-          value={activeTab}
-          onValueChange={(value) => setActiveTab(value as CuriosityKey)}
-        >
+        <Select value={activeTab} onValueChange={(value) => setActiveTab(value as CuriosityKey)}>
           <SelectTrigger
             aria-label="Selecionar curiosidade"
             className="w-full max-w-sm rounded-xl bg-surface-container-lowest border-outline-variant/40 font-label-md text-label-md font-medium text-primary shadow-sm"
@@ -60,7 +56,8 @@ export function CuriositiesTabs() {
               Quem teve a audácia de falar primeiro?
             </h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-             Foi numa noite chuvosa em Belém depois de tantos momentos juntos Jair simplesmente soltou:{" "}
+              Foi numa noite chuvosa em Belém depois de tantos momentos juntos Jair simplesmente
+              soltou:{" "}
               <em className="text-primary font-serif font-medium">
                 &ldquo;Eu te amo, sabia?&rdquo;
               </em>
@@ -84,8 +81,8 @@ export function CuriositiesTabs() {
                   </span>
                 </div>
                 <span className="font-body-sm text-body-sm text-on-surface-variant">
-                  Na enquete com os padrinhos, a quase unanimidade cravou: Jair
-                  não aguentaria guardar esse sentimento por mais de três meses!
+                  Na enquete com os padrinhos, a quase unanimidade cravou: Jair não aguentaria
+                  guardar esse sentimento por mais de três meses!
                 </span>
               </div>
             </Card>
@@ -125,16 +122,14 @@ export function CuriositiesTabs() {
               O Sagrado Poke dos Finais de Semana
             </h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-              Tudo começou no dia <strong>24 de novembro de 2025</strong>.
-              Nenhum dos dois conseguia decidir o que jantar em uma noite
-              chuvosa. A solução improvisada foi pedir poke de salmão duplo com
-              cream cheese e chips de batata-doce.
+              Tudo começou no dia <strong>24 de novembro de 2025</strong>. Nenhum dos dois conseguia
+              decidir o que jantar em uma noite chuvosa. A solução improvisada foi pedir poke de
+              salmão duplo com cream cheese e chips de batata-doce.
             </p>
             <p className="font-body-md text-body-md text-on-surface-variant">
-              Aquela refeição despretensiosa virou pacto de estado. Desde
-              então, seja sexta após a maratona da semana ou domingo no
-              aconchego do sofá, sentar descalços para saborear o mesmo pedido
-              virou o refúgio mais gostoso da rotina.
+              Aquela refeição despretensiosa virou pacto de estado. Desde então, seja sexta após a
+              maratona da semana ou domingo no aconchego do sofá, sentar descalços para saborear o
+              mesmo pedido virou o refúgio mais gostoso da rotina.
             </p>
             <div className="flex flex-col gap-2 pt-2">
               <span className="inline-flex items-center gap-2 font-label-md text-label-md text-on-surface font-medium">
@@ -158,15 +153,14 @@ export function CuriositiesTabs() {
               Costa Amalfitana &amp; Mar Mediterrâneo
             </h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-              Paredões rochosos vertiginosos, vilas coloridas cravadas no
-              penhasco e o cheiro doce de limão siciliano ao entardecer. A lua de
-              mel foi arquitetada detalhe por detalhe em noites intermináveis de
-              mapas abertos e taças de vinho.
+              Paredões rochosos vertiginosos, vilas coloridas cravadas no penhasco e o cheiro doce
+              de limão siciliano ao entardecer. A lua de mel foi arquitetada detalhe por detalhe em
+              noites intermináveis de mapas abertos e taças de vinho.
             </p>
             <p className="font-body-md text-body-md text-on-surface-variant">
-              O itinerário inclui um passeio de barco particular ao redor de
-              Capri, explorar os becos floridos de Positano e terminar comendo
-              massas artesanais numa taverna escondida em Ravello.
+              O itinerário inclui um passeio de barco particular ao redor de Capri, explorar os
+              becos floridos de Positano e terminar comendo massas artesanais numa taverna escondida
+              em Ravello.
             </p>
             <div className="grid grid-cols-3 gap-3 pt-2">
               {[
@@ -223,10 +217,9 @@ export function CuriositiesTabs() {
               Pontualidade Britânica vs. Charme do Atraso
             </h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-              Jair considera estar pronto 15 minutos antes como &ldquo;estar em
-              cima da hora&rdquo;. Ele já está de sapato amarrado, perfume
-              passado e chave na mão enquanto Aimée está escolhendo
-              pacientemente o brinco ideal ouvindo podcast.
+              Jair considera estar pronto 15 minutos antes como &ldquo;estar em cima da hora&rdquo;.
+              Ele já está de sapato amarrado, perfume passado e chave na mão enquanto Aimée está
+              escolhendo pacientemente o brinco ideal ouvindo podcast.
             </p>
             <div className="space-y-3 pt-2">
               <Card className="p-4 rounded-xl bg-surface-container border-0 shadow-none">
@@ -235,9 +228,8 @@ export function CuriositiesTabs() {
                     A fórmula de paz
                   </h3>
                   <p className="font-body-sm text-body-sm text-on-surface-variant">
-                    Jair aprendeu a avisar horários com 30 minutos de
-                    antecedência psicológica. Resultado: chegam sempre
-                    impecavelmente perfeitos e sem estresse.
+                    Jair aprendeu a avisar horários com 30 minutos de antecedência psicológica.
+                    Resultado: chegam sempre impecavelmente perfeitos e sem estresse.
                   </p>
                 </div>
               </Card>
@@ -247,9 +239,8 @@ export function CuriositiesTabs() {
                     Mania de temperatura
                   </h3>
                   <p className="font-body-sm text-body-sm text-on-surface-variant">
-                    A eterna batalha termostática: Jair quer o ar-condicionado a
-                    19°C estilo polo ártico; Aimée enrolada em duas mantas
-                    implorando por 23°C.
+                    A eterna batalha termostática: Jair quer o ar-condicionado a 19°C estilo polo
+                    ártico; Aimée enrolada em duas mantas implorando por 23°C.
                   </p>
                 </div>
               </Card>

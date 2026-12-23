@@ -12,20 +12,17 @@ const ESSENTIAL_INFO = [
   {
     label: "Quando",
     title: "22 de Fevereiro de 2027",
-    description:
-      "Segunda-feira, às 16h00 (início pontual da cerimônia ao pôr do sol).",
+    description: "Segunda-feira, às 16h00 (início pontual da cerimônia ao pôr do sol).",
   },
   {
     label: "Onde",
     title: "Quinta das Flores",
-    description:
-      "Cerimonial Campestre • Salão Nobre dos Jardins, Belém - PA.",
+    description: "Cerimonial Campestre • Salão Nobre dos Jardins, Belém - PA.",
   },
   {
     label: "Traje Sugerido",
     title: "Passeio Completo",
-    description:
-      "Elegante e confortável para celebrar em ambiente ajardinado.",
+    description: "Elegante e confortável para celebrar em ambiente ajardinado.",
   },
 ];
 
@@ -96,31 +93,20 @@ export default function HomePage() {
               </div>
 
               <p className="font-body-md text-body-md text-on-surface-variant max-w-lg mb-space-lg leading-relaxed">
-                É uma alegria imensa compartilhar este momento tão especial com
-                você! Criamos este portal com todo carinho para reunir cada
-                detalhe da nossa celebração, nossa história e a lista de
-                presentes.
+                É uma alegria imensa compartilhar este momento tão especial com você! Criamos este
+                portal com todo carinho para reunir cada detalhe da nossa celebração, nossa história
+                e a lista de presentes.
               </p>
 
               <CountdownTimer />
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-space-md w-full sm:w-auto">
-                <Button
-                  asChild
-                  variant="primary"
-                  size="pill"
-                  className="w-full sm:w-auto"
-                >
+                <Button asChild variant="primary" size="pill" className="w-full sm:w-auto">
                   <Link href="/confirmacao-rsvp">
                     <span>Confirmar Presença (RSVP)</span>
                   </Link>
                 </Button>
-                <Button
-                  asChild
-                  variant="primary"
-                  size="pill"
-                  className="w-full sm:w-auto"
-                >
+                <Button asChild variant="primary" size="pill" className="w-full sm:w-auto">
                   <Link href="/lista-de-presentes">
                     <span>Ver Lista de Presentes</span>
                   </Link>
@@ -192,49 +178,37 @@ export default function HomePage() {
               Explore Nosso Casamento
             </h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
-              Acesse as seções exclusivas preparadas com carinho para você
-              navegar e fazer parte dessa celebração.
+              Acesse as seções exclusivas preparadas com carinho para você navegar e fazer parte
+              dessa celebração.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
-            {HUB_CARDS.map(
-              ({
-                href,
-                eyebrow,
-                title,
-                description,
-                cta,
-                primaryCta,
-              }) => (
-                <Card
-                  key={href}
-                  className="bg-surface rounded-3xl p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 border border-outline-variant/20"
-                >
-                  <div className="flex flex-col">
-                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold mb-1">
-                      {eyebrow}
-                    </span>
-                    <h3 className="font-headline-md text-headline-md text-primary font-semibold mb-space-xs">
-                      {title}
-                    </h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-md">
-                      {description}
-                    </p>
-                  </div>
-                  <div>
-                    <Button
-                      asChild
-                      variant={primaryCta ? "primary" : "surface"}
-                    >
-                      <Link href={href}>
-                        <span>{cta}</span>
-                      </Link>
-                    </Button>
-                  </div>
-                </Card>
-              )
-            )}
+            {HUB_CARDS.map(({ href, eyebrow, title, description, cta, primaryCta }) => (
+              <Card
+                key={href}
+                className="bg-surface rounded-3xl p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 border border-outline-variant/20"
+              >
+                <div className="flex flex-col">
+                  <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold mb-1">
+                    {eyebrow}
+                  </span>
+                  <h3 className="font-headline-md text-headline-md text-primary font-semibold mb-space-xs">
+                    {title}
+                  </h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-md">
+                    {description}
+                  </p>
+                </div>
+                <div>
+                  <Button asChild variant={primaryCta ? "primary" : "surface"}>
+                    <Link href={href}>
+                      <span>{cta}</span>
+                    </Link>
+                  </Button>
+                </div>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -252,8 +226,8 @@ export default function HomePage() {
                   Presenteie com qualquer valor via PIX
                 </h3>
                 <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-md">
-                  Se preferir praticidade, envie um PIX de qualquer valor
-                  diretamente para os noivos:
+                  Se preferir praticidade, envie um PIX de qualquer valor diretamente para os
+                  noivos:
                 </p>
                 <PixCopyBlock variant="light" />
               </div>

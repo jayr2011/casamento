@@ -4,10 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  LiquidGlassToast,
-  type LiquidGlassToastData,
-} from "@/components/LiquidGlassToast";
+import { LiquidGlassToast, type LiquidGlassToastData } from "@/components/LiquidGlassToast";
 
 interface PixCopyBlockProps {
   variant?: "light" | "dark";
@@ -22,9 +19,7 @@ async function copyToClipboard(text: string): Promise<void> {
 export function PixCopyBlock({ variant = "light" }: Readonly<PixCopyBlockProps>) {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
-  const [toastContent, setToastContent] = useState<LiquidGlassToastData | null>(
-    null,
-  );
+  const [toastContent, setToastContent] = useState<LiquidGlassToastData | null>(null);
   const [toastVisible, setToastVisible] = useState(false);
 
   const copiedTimerRef = useRef<number | null>(null);

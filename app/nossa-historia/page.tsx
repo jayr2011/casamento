@@ -6,8 +6,7 @@ import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
   title: "Nossa História • Jair & Aimée",
-  description:
-    "Conheça a história e a linha do tempo de Jair & Aimée.",
+  description: "Conheça a história e a linha do tempo de Jair & Aimée.",
 };
 
 const HANDS_PHOTO_URL =
@@ -50,8 +49,7 @@ export default function NossaHistoriaPage() {
             </h2>
             <Card className="p-8 rounded-xl bg-surface-container-low border-0 shadow-sm mb-8">
               <p className="font-headline-sm text-headline-sm italic text-on-surface leading-relaxed">
-                Não foi coincidência; parecia que nossas risadas já se conheciam
-                de outras vidas.
+                Não foi coincidência; parecia que nossas risadas já se conheciam de outras vidas.
               </p>
               <Separator className="my-4 bg-outline-variant/20" />
               <div className="flex items-center justify-between">
@@ -79,29 +77,25 @@ export default function NossaHistoriaPage() {
           {/* Right Column */}
           <div className="lg:col-span-7 flex flex-col space-y-6 text-on-surface-variant font-body-lg text-body-lg leading-relaxed">
             <p className="first-letter:font-headline-display first-letter:text-5xl first-letter:text-primary-container first-letter:float-left first-letter:mr-3 first-letter:font-bold">
-              Tudo começou com um convite despretensioso para comer poke em uma
-              noite. O plano inicial era uma refeição rápida após
-              um dia atarefado, mas assim que nos sentamos à mesa, o relógio
-              pareceu parar. O que seria uma hora transformou-se em conversas
-              intermináveis sobre músicas favoritas, sonhos de infância e
-              perspectivas sobre o mundo.
+              Tudo começou com um convite despretensioso para comer poke em uma noite. O plano
+              inicial era uma refeição rápida após um dia atarefado, mas assim que nos sentamos à
+              mesa, o relógio pareceu parar. O que seria uma hora transformou-se em conversas
+              intermináveis sobre músicas favoritas, sonhos de infância e perspectivas sobre o
+              mundo.
             </p>
             <p>
-              O entrosamento foi imediato e desconcertante pela facilidade. Não
-              havia constrangimentos, pausas forçadas ou filtros: ríamos como
-              velhos amigos que finalmente se reencontraram. A sintonia entre o
-              Jair — muito engraçado e carinhoso — e a
-              Aimée — vibrante, intensa e dona de um sorriso radiante — tornou
-              claro que aquele encontro marcaria nossas vidas para sempre.
+              O entrosamento foi imediato e desconcertante pela facilidade. Não havia
+              constrangimentos, pausas forçadas ou filtros: ríamos como velhos amigos que finalmente
+              se reencontraram. A sintonia entre o Jair — muito engraçado e carinhoso — e a Aimée —
+              vibrante, intensa e dona de um sorriso radiante — tornou claro que aquele encontro
+              marcaria nossas vidas para sempre.
             </p>
             <p>
-              Nos dias que se seguiram, a presença um do outro tornou-se
-              essencial. Veio o primeiro beijo no Mercado de São Braz,
-              embalado pelos sabores e pela boemia do lugar. Vieram os passeios
-              no fim de tarde, as viagens espontâneas de final de semana onde
-              cantávamos alto na estrada, as receitas testadas juntos (nem todas
-              com sucesso!) e a construção diária de uma cumplicidade
-              inabalável.
+              Nos dias que se seguiram, a presença um do outro tornou-se essencial. Veio o primeiro
+              beijo no Mercado de São Braz, embalado pelos sabores e pela boemia do lugar. Vieram os
+              passeios no fim de tarde, as viagens espontâneas de final de semana onde cantávamos
+              alto na estrada, as receitas testadas juntos (nem todas com sucesso!) e a construção
+              diária de uma cumplicidade inabalável.
             </p>
           </div>
         </div>

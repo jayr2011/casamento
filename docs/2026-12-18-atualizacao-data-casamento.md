@@ -6,7 +6,7 @@
 
 Todas as referências à data do casamento, dia da semana, contagem regressiva, prazo de confirmação de presença (RSVP), placeholders `"Em Breve"` e ano do copyright no rodapé foram atualizadas para **22 de Fevereiro de 2027** (segunda-feira, às 16h00, horário de Belém / UTC-3). O prazo de confirmação foi ajustado para até um dia antes do evento (**21 de Fevereiro de 2027**).
 
-As datas históricas do relacionamento e do noivado em *Nossa História*, *Curiosidades*, *Quiz* e nos marcos anteriores da *Linha do Tempo* foram mantidas sem alteração.
+As datas históricas do relacionamento e do noivado em _Nossa História_, _Curiosidades_, _Quiz_ e nos marcos anteriores da _Linha do Tempo_ foram mantidas sem alteração.
 
 ## Arquivos alterados
 

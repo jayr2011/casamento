@@ -13,12 +13,7 @@ interface RequiredFormFieldProps {
   children: ReactNode;
 }
 
-function RequiredFormField({
-  id,
-  label,
-  error,
-  children,
-}: RequiredFormFieldProps) {
+function RequiredFormField({ id, label, error, children }: RequiredFormFieldProps) {
   return (
     <div className="space-y-2">
       <Label htmlFor={id} className="flex items-center gap-1.5">
@@ -56,15 +51,9 @@ export function RsvpContactSection({
 }: RsvpContactSectionProps) {
   return (
     <RsvpFieldset legend="Consulta do Convite" className="space-y-5">
-      <p className="font-body-sm text-body-sm text-on-surface-variant mt-1!">
-        * Campo obrigatório
-      </p>
+      <p className="font-body-sm text-body-sm text-on-surface-variant mt-1!">* Campo obrigatório</p>
 
-      <RequiredFormField
-        id="invite-code"
-        label="Código do Convite"
-        error={errors.inviteCode}
-      >
+      <RequiredFormField id="invite-code" label="Código do Convite" error={errors.inviteCode}>
         <Input
           ref={inviteCodeRef}
           id="invite-code"

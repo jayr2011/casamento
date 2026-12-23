@@ -34,17 +34,13 @@ function subscribeStandalone(callback: () => void) {
 
 function getStandaloneSnapshot() {
   const nav = window.navigator as NavigatorWithStandalone;
-  return (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    nav.standalone === true
-  );
+  return window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true;
 }
 
 function isIosDevice() {
   return (
     /iPad|iPhone|iPod/.test(window.navigator.userAgent) ||
-    (window.navigator.platform === "MacIntel" &&
-      window.navigator.maxTouchPoints > 1)
+    (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1)
   );
 }
 
@@ -127,12 +123,7 @@ export function PwaInstallButton() {
 
   return (
     <>
-      <Button
-        type="button"
-        variant="surface"
-        size="sm"
-        onClick={() => setIosSheetOpen(true)}
-      >
+      <Button type="button" variant="surface" size="sm" onClick={() => setIosSheetOpen(true)}>
         <DownloadSimpleIcon className="h-4 w-4" weight="bold" aria-hidden="true" />
         <span>Instalar App</span>
       </Button>
@@ -154,8 +145,7 @@ export function PwaInstallButton() {
                       Instalar no iPhone ou iPad
                     </DialogPrimitive.Title>
                     <DialogPrimitive.Description className="mt-1 font-body-sm text-body-sm text-on-surface-variant">
-                      Adicione o site do casamento à tela inicial para abrir como
-                      um aplicativo.
+                      Adicione o site do casamento à tela inicial para abrir como um aplicativo.
                     </DialogPrimitive.Description>
                   </div>
 
@@ -173,8 +163,7 @@ export function PwaInstallButton() {
                       <ExportIcon className="h-4.5 w-4.5" weight="bold" aria-hidden="true" />
                     </span>
                     <span className="leading-snug">
-                      1. Toque no ícone de <strong>Compartilhar</strong> na barra
-                      do navegador.
+                      1. Toque no ícone de <strong>Compartilhar</strong> na barra do navegador.
                     </span>
                   </li>
                   <li className="flex items-center gap-3 rounded-2xl border border-white/75 bg-white/55 px-3.5 py-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),0_4px_12px_-4px_rgba(41,16,12,0.08)]">
@@ -191,8 +180,8 @@ export function PwaInstallButton() {
                       <CheckCircleIcon className="h-4.5 w-4.5" weight="bold" aria-hidden="true" />
                     </span>
                     <span className="leading-snug">
-                      3. Toque em <strong>&ldquo;Adicionar&rdquo;</strong> no
-                      canto superior direito para confirmar.
+                      3. Toque em <strong>&ldquo;Adicionar&rdquo;</strong> no canto superior direito
+                      para confirmar.
                     </span>
                   </li>
                 </ol>
@@ -204,17 +193,12 @@ export function PwaInstallButton() {
                     aria-hidden="true"
                   />
                   <span>
-                    Abriu pelo WhatsApp ou Instagram? Toque para abrir no Safari
-                    primeiro.
+                    Abriu pelo WhatsApp ou Instagram? Toque para abrir no Safari primeiro.
                   </span>
                 </p>
 
                 <DialogPrimitive.Close asChild>
-                  <Button
-                    type="button"
-                    variant="default"
-                    className="mt-4 w-full rounded-full"
-                  >
+                  <Button type="button" variant="default" className="mt-4 w-full rounded-full">
                     Entendi
                   </Button>
                 </DialogPrimitive.Close>

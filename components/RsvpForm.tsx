@@ -35,11 +35,7 @@ export function RsvpForm() {
     return (
       <>
         {liveRegion}
-        <RsvpSuccessState
-          guestName={invite.nome}
-          onBack={returnToInvite}
-          onReset={resetForm}
-        />
+        <RsvpSuccessState guestName={invite.nome} onBack={returnToInvite} onReset={resetForm} />
       </>
     );
   }
@@ -80,9 +76,7 @@ export function RsvpForm() {
           className="w-full h-auto whitespace-normal text-center px-5 py-3.5 sm:px-8 sm:py-4 text-label-md sm:text-label-lg uppercase tracking-wide sm:tracking-wider gap-2 sm:gap-3 group"
         >
           <span className="min-w-0 text-balance">
-            {pendingAction === "lookup"
-              ? "Consultando Convite..."
-              : "Consultar Convite"}
+            {pendingAction === "lookup" ? "Consultando Convite..." : "Consultar Convite"}
           </span>
           <ArrowRightIcon
             className="h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1"

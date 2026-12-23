@@ -15,20 +15,17 @@ const ESSENTIAL_INFO = [
   {
     label: "Quando",
     title: "22 de Fevereiro de 2027",
-    description:
-      "Segunda-feira, às 16h00 (início pontual da cerimônia ao pôr do sol).",
+    description: "Segunda-feira, às 16h00 (início pontual da cerimônia ao pôr do sol).",
   },
   {
     label: "Onde",
     title: "Quinta das Flores",
-    description:
-      "Cerimonial Campestre • Salão Nobre dos Jardins, Belém - PA.",
+    description: "Cerimonial Campestre • Salão Nobre dos Jardins, Belém - PA.",
   },
   {
     label: "Traje Sugerido",
     title: "Passeio Completo",
-    description:
-      "Elegante e confortável para celebrar em ambiente ajardinado.",
+    description: "Elegante e confortável para celebrar em ambiente ajardinado.",
   },
 ];
 
@@ -50,9 +47,9 @@ export default function OfflinePage() {
           </h1>
 
           <p className="font-body-md text-body-md text-on-surface-variant max-w-xl leading-relaxed mb-space-lg">
-            Esta página ainda não está disponível sem internet. A consulta e a
-            confirmação de presença (RSVP) exigem conexão ativa, mas você pode
-            conferir abaixo os detalhes principais do nosso grande dia.
+            Esta página ainda não está disponível sem internet. A consulta e a confirmação de
+            presença (RSVP) exigem conexão ativa, mas você pode conferir abaixo os detalhes
+            principais do nosso grande dia.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-space-md">

@@ -37,8 +37,7 @@ const GIFTS: GiftItem[] = [
     id: "geladeira",
     title: "Geladeira",
     modalTitle: "Geladeira",
-    description:
-      "Para manter sempre fresquinhos os ingredientes dos nossos almoços em família.",
+    description: "Para manter sempre fresquinhos os ingredientes dos nossos almoços em família.",
     category: "cozinha",
     categoryLabel: "Cozinha",
     categoryColorClass: "text-tertiary",
@@ -90,8 +89,7 @@ function validateGuestName(value: string) {
 function parseGiftAmount(value: string) {
   const normalized = value.trim().replace(/\s/g, "");
   const validFormat =
-    /^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(normalized) ||
-    /^\d+(?:,\d{1,2})?$/.test(normalized);
+    /^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(normalized) || /^\d+(?:,\d{1,2})?$/.test(normalized);
 
   if (!validFormat) {
     return null;
@@ -102,17 +100,13 @@ function parseGiftAmount(value: string) {
 }
 
 function validateGiftAmount(value: string) {
-  return parseGiftAmount(value) === null
-    ? "Erro: informe um valor válido maior que zero."
-    : null;
+  return parseGiftAmount(value) === null ? "Erro: informe um valor válido maior que zero." : null;
 }
 
 function formatGiftAmount(value: string) {
   const amount = parseGiftAmount(value);
 
-  return amount === null
-    ? "0,00"
-    : amount.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  return amount === null ? "0,00" : amount.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
 }
 
 interface GiftCardProps {
@@ -126,7 +120,7 @@ function GiftCard({ gift, deferred, onSelect }: Readonly<GiftCardProps>) {
     <Card
       className={cn(
         "group flex flex-col overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300",
-        deferred && "defer-render-card"
+        deferred && "defer-render-card",
       )}
     >
       <div className="relative h-56 w-full overflow-hidden bg-surface-container-high">
@@ -146,14 +140,12 @@ function GiftCard({ gift, deferred, onSelect }: Readonly<GiftCardProps>) {
           <span
             className={cn(
               "block font-label-sm text-label-sm uppercase tracking-widest font-semibold mb-1",
-              gift.categoryColorClass
+              gift.categoryColorClass,
             )}
           >
             {gift.categoryLabel}
           </span>
-          <h3 className="font-headline-sm text-headline-sm text-primary mb-2">
-            {gift.title}
-          </h3>
+          <h3 className="font-headline-sm text-headline-sm text-primary mb-2">{gift.title}</h3>
           <p className="font-body-sm text-body-sm text-on-surface-variant mb-6 line-clamp-2">
             {gift.description}
           </p>
@@ -199,9 +191,8 @@ function GiftThanks({ guestName, totalFormatted, onClose }: Readonly<GiftThanksP
         Muito Obrigado de Coração!
       </h4>
       <p className="font-body-md text-body-md text-on-surface-variant mb-6">
-        {guestName ? `${guestName}, seu` : "Seu"} presente e recado aqueceram
-        nossos corações. Finalize via PIX para nossa chave oficial (R${" "}
-        {totalFormatted}) para confirmar o presente!
+        {guestName ? `${guestName}, seu` : "Seu"} presente e recado aqueceram nossos corações.
+        Finalize via PIX para nossa chave oficial (R$ {totalFormatted}) para confirmar o presente!
       </p>
       <Button
         type="button"
@@ -306,19 +297,14 @@ function GiftForm({ onSubmit }: Readonly<GiftFormProps>) {
           autoComplete="name"
           enterKeyHint="next"
           aria-invalid={guestNameError ? "true" : "false"}
-          aria-describedby={
-            guestNameError ? "gift-guest-name-error" : undefined
-          }
+          aria-describedby={guestNameError ? "gift-guest-name-error" : undefined}
           value={guestName}
           onChange={(e) => handleGuestNameChange(e.target.value)}
           onBlur={(e) => handleGuestNameBlur(e.target.value)}
           placeholder="Como quer ser identificado"
         />
         {guestNameError ? (
-          <p
-            id="gift-guest-name-error"
-            className="font-body-sm text-body-sm text-error"
-          >
+          <p id="gift-guest-name-error" className="font-body-sm text-body-sm text-error">
             {guestNameError}
           </p>
         ) : null}
@@ -334,10 +320,7 @@ function GiftForm({ onSubmit }: Readonly<GiftFormProps>) {
             *
           </span>
         </Label>
-        <p
-          id="gift-amount-hint"
-          className="font-body-sm text-body-sm text-on-surface-variant"
-        >
+        <p id="gift-amount-hint" className="font-body-sm text-body-sm text-on-surface-variant">
           Escolha quanto deseja contribuir para este presente.
         </p>
         <div className="relative">
@@ -354,9 +337,7 @@ function GiftForm({ onSubmit }: Readonly<GiftFormProps>) {
             enterKeyHint="next"
             aria-invalid={giftAmountError ? "true" : "false"}
             aria-describedby={
-              giftAmountError
-                ? "gift-amount-hint gift-amount-error"
-                : "gift-amount-hint"
+              giftAmountError ? "gift-amount-hint gift-amount-error" : "gift-amount-hint"
             }
             value={giftAmount}
             onChange={(e) => handleGiftAmountChange(e.target.value)}
@@ -366,10 +347,7 @@ function GiftForm({ onSubmit }: Readonly<GiftFormProps>) {
           />
         </div>
         {giftAmountError ? (
-          <p
-            id="gift-amount-error"
-            className="font-body-sm text-body-sm text-error"
-          >
+          <p id="gift-amount-error" className="font-body-sm text-body-sm text-error">
             {giftAmountError}
           </p>
         ) : null}
@@ -491,11 +469,7 @@ export function GiftsCatalog() {
       <Dialog open={Boolean(selectedGift)} onOpenChange={handleOpenChange}>
         <DialogContent>
           {selectedGift ? (
-            <GiftCheckout
-              key={selectedGift.id}
-              gift={selectedGift}
-              onClose={handleClose}
-            />
+            <GiftCheckout key={selectedGift.id} gift={selectedGift} onClose={handleClose} />
           ) : null}
         </DialogContent>
       </Dialog>

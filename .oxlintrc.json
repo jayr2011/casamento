@@ -1,23 +1,15 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "eslint",
-    "import",
-  ],
+  "plugins": ["typescript", "eslint", "import"],
   "categories": {
     "correctness": "error",
-    "suspicious": "warn",
-    
+    "suspicious": "warn"
   },
   "rules": {
-      "eslint/no-unused-vars": "error",
-      "import/no-unassigned-import": [
-        "warn",
-        {"allow": ["**/*.css"]}
-      ]
+    "eslint/no-unused-vars": "error",
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
   },
   "env": {
     "builtin": true
-  },
+  }
 }

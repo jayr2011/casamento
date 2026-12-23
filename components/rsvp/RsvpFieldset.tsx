@@ -28,7 +28,7 @@ export function RsvpFieldset({
           "transition-opacity duration-200",
           disabled ? "opacity-35" : "opacity-100",
         ],
-        className
+        className,
       )}
     >
       <legend className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">

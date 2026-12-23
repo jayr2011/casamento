@@ -16,11 +16,7 @@ function buildRefractMapDataUri(gradientId: string) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-export function LiquidGlassFilter({
-  id = "liquid-glass-refract",
-}: {
-  readonly id?: string;
-}) {
+export function LiquidGlassFilter({ id = "liquid-glass-refract" }: { readonly id?: string }) {
   const refractMapDataUri = buildRefractMapDataUri(`${id}-gradient`);
 
   return (
@@ -30,19 +26,8 @@ export function LiquidGlassFilter({
       className="pointer-events-none fixed h-0 w-0 overflow-hidden"
     >
       <defs>
-        <filter
-          id={id}
-          colorInterpolationFilters="sRGB"
-          x="0%"
-          y="0%"
-          width="100%"
-          height="100%"
-        >
-          <feImage
-            result="refract-map"
-            preserveAspectRatio="none"
-            href={refractMapDataUri}
-          />
+        <filter id={id} colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
+          <feImage result="refract-map" preserveAspectRatio="none" href={refractMapDataUri} />
           <feDisplacementMap
             in="SourceGraphic"
             in2="refract-map"

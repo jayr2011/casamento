@@ -7,8 +7,7 @@ import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Curiosidades dos Noivos • Jair & Aimée",
-  description:
-    "Segredos, manias cotidianas, bastidores e quiz interativo de Jair & Aimée.",
+  description: "Segredos, manias cotidianas, bastidores e quiz interativo de Jair & Aimée.",
 };
 
 const STATS = [
@@ -28,8 +27,8 @@ export default function CuriosidadesPage() {
             Curiosidades dos Noivos
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-            Coisas engraçadas, manias cotidianas e detalhes que só quem convive
-            de perto conhece bem. Uma viagem íntima pelo nosso universo a dois.
+            Coisas engraçadas, manias cotidianas e detalhes que só quem convive de perto conhece
+            bem. Uma viagem íntima pelo nosso universo a dois.
           </p>
         </div>
 
@@ -40,9 +39,7 @@ export default function CuriosidadesPage() {
               key={stat.label}
               className="bg-surface-container border-0 p-6 rounded-xl flex flex-col items-center text-center shadow-sm"
             >
-              <span className="font-headline-md text-headline-md text-primary">
-                {stat.value}
-              </span>
+              <span className="font-headline-md text-headline-md text-primary">{stat.value}</span>
               <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary mt-1">
                 {stat.label}
               </span>
@@ -72,9 +69,8 @@ export default function CuriosidadesPage() {
               Tem alguma memória engraçada com a gente?
             </h2>
             <p className="font-body-md text-body-md text-inverse-on-surface/80">
-              Nosso álbum de recados digitais está aberto. Escreva seu momento
-              favorito ou deixe uma mensagem carinhosa para aquecer nossos
-              corações.
+              Nosso álbum de recados digitais está aberto. Escreva seu momento favorito ou deixe uma
+              mensagem carinhosa para aquecer nossos corações.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full md:w-auto">

@@ -2,11 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SubmitEvent } from "react";
-import {
-  confirmInvitePresence,
-  fetchInvite,
-  type Invite,
-} from "./rsvp-api";
+import { confirmInvitePresence, fetchInvite, type Invite } from "./rsvp-api";
 import {
   normalizeInviteCode,
   validateField,

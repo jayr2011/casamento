@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { BookOpenIcon, GiftIcon, HouseIcon, UsersIcon, UserCheckIcon } from "@phosphor-icons/react";
@@ -58,9 +52,7 @@ export function MobileBottomNav() {
   );
 
   const supportsSvgRefraction =
-    isClient &&
-    "chrome" in window &&
-    !/iPad|iPhone|iPod/.test(navigator.userAgent);
+    isClient && "chrome" in window && !/iPad|iPhone|iPod/.test(navigator.userAgent);
 
   const [minimizedPath, setMinimizedPath] = useState<string | null>(null);
   const isMinimized = !prefersReducedMotion && minimizedPath === pathname;
@@ -153,8 +145,7 @@ export function MobileBottomNav() {
 
       const nearTop = currentY <= 48;
       const nearBottom =
-        currentY + window.innerHeight >=
-        document.documentElement.scrollHeight - 64;
+        currentY + window.innerHeight >= document.documentElement.scrollHeight - 64;
 
       if (nearTop || nearBottom) {
         downAccum = 0;
@@ -207,17 +198,9 @@ export function MobileBottomNav() {
     const innerWidth = Math.max(1, rect.width - 8);
     const slotWidth = innerWidth / PRIMARY_NAV_ITEMS.length;
     const relX = clientX - rect.left;
-    const clampedX = Math.max(
-      4,
-      Math.min(rect.width - slotWidth - 4, relX - slotWidth / 2),
-    );
-    const rawIndex = Math.floor(
-      ((relX - 4) / innerWidth) * PRIMARY_NAV_ITEMS.length,
-    );
-    const index = Math.max(
-      0,
-      Math.min(PRIMARY_NAV_ITEMS.length - 1, rawIndex),
-    );
+    const clampedX = Math.max(4, Math.min(rect.width - slotWidth - 4, relX - slotWidth / 2));
+    const rawIndex = Math.floor(((relX - 4) / innerWidth) * PRIMARY_NAV_ITEMS.length);
+    const index = Math.max(0, Math.min(PRIMARY_NAV_ITEMS.length - 1, rawIndex));
     return { x: clampedX, width: slotWidth, index };
   };
 
@@ -273,9 +256,7 @@ export function MobileBottomNav() {
     }
 
     const wasScrubbing = state.isScrubbing;
-    const finalScrub = wasScrubbing
-      ? scrubState ?? computeScrubFromClientX(e.clientX)
-      : null;
+    const finalScrub = wasScrubbing ? (scrubState ?? computeScrubFromClientX(e.clientX)) : null;
 
     pointerStartRef.current = {
       pointerId: -1,
@@ -314,16 +295,12 @@ export function MobileBottomNav() {
   const showLens = isScrubbing || (activePrimaryIndex >= 0 && pillStyle !== null);
 
   const minimizedActiveItem =
-    activePrimaryIndex >= 0
-      ? PRIMARY_NAV_ITEMS[activePrimaryIndex]
-      : PRIMARY_NAV_ITEMS[0];
+    activePrimaryIndex >= 0 ? PRIMARY_NAV_ITEMS[activePrimaryIndex] : PRIMARY_NAV_ITEMS[0];
   const MinimizedIcon = minimizedActiveItem.Icon;
 
   return (
     <>
-      {supportsSvgRefraction ? (
-        <LiquidGlassFilter id="liquid-glass-refract" />
-      ) : null}
+      {supportsSvgRefraction ? <LiquidGlassFilter id="liquid-glass-refract" /> : null}
 
       <nav
         ref={navRef}
@@ -344,19 +321,14 @@ export function MobileBottomNav() {
               className="pointer-events-auto relative h-[48px] px-4 rounded-full liquid-glass-surface liquid-glass-morph flex items-center gap-2 text-primary-container font-semibold text-xs cursor-pointer"
             >
               {supportsSvgRefraction ? (
-                <span
-                  aria-hidden="true"
-                  className="liquid-glass-refraction"
-                />
+                <span aria-hidden="true" className="liquid-glass-refraction" />
               ) : null}
               <MinimizedIcon
                 className="relative z-10 h-4.5 w-4.5"
                 weight="bold"
                 aria-hidden="true"
               />
-              <span className="relative z-10 tracking-tight">
-                {minimizedActiveItem.label}
-              </span>
+              <span className="relative z-10 tracking-tight">{minimizedActiveItem.label}</span>
             </button>
           ) : (
             <div
@@ -372,9 +344,7 @@ export function MobileBottomNav() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 rounded-full overflow-hidden"
               >
-                {supportsSvgRefraction ? (
-                  <div className="liquid-glass-refraction" />
-                ) : null}
+                {supportsSvgRefraction ? <div className="liquid-glass-refraction" /> : null}
 
                 {activeLens ? (
                   <div
@@ -394,9 +364,7 @@ export function MobileBottomNav() {
               <div className="relative z-10 grid grid-cols-4 h-full items-center">
                 {PRIMARY_NAV_ITEMS.map(({ href, label, Icon }, index) => {
                   const isActive = isRouteActive(pathname, href);
-                  const isHighlighted = isScrubbing
-                    ? scrubState.index === index
-                    : isActive;
+                  const isHighlighted = isScrubbing ? scrubState.index === index : isActive;
 
                   return (
                     <Link
@@ -426,9 +394,7 @@ export function MobileBottomNav() {
                         weight={isHighlighted ? "bold" : "regular"}
                         aria-hidden="true"
                       />
-                      <span className="text-[10px] leading-none tracking-tight">
-                        {label}
-                      </span>
+                      <span className="text-[10px] leading-none tracking-tight">{label}</span>
                     </Link>
                   );
                 })}

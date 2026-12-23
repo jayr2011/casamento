@@ -79,10 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
-    >
+    <html lang="pt-BR" className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}>
       <head>
         <link rel="preconnect" href="https://lh3.googleusercontent.com" />
       </head>
@@ -91,11 +88,7 @@ export default function RootLayout({
           Pular para o conteúdo
         </a>
         <SiteHeader />
-        <main
-          id="conteudo-principal"
-          tabIndex={-1}
-          className="flex-1 w-full bg-surface"
-        >
+        <main id="conteudo-principal" tabIndex={-1} className="flex-1 w-full bg-surface">
           {children}
         </main>
         <SiteFooter />

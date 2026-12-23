@@ -114,18 +114,14 @@ export function StoryTimeline() {
                     <div className="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
                       {contentBlock}
                     </div>
-                    <div className="md:w-1/2 md:pl-12 hidden md:block">
-                      {noteCard(false)}
-                    </div>
+                    <div className="md:w-1/2 md:pl-12 hidden md:block">{noteCard(false)}</div>
                   </>
                 ) : (
                   <>
                     <div className="md:w-1/2 md:pr-12 md:text-right hidden md:block">
                       {noteCard(true)}
                     </div>
-                    <div className="md:w-1/2 md:pl-12 pl-16">
-                      {contentBlock}
-                    </div>
+                    <div className="md:w-1/2 md:pl-12 pl-16">{contentBlock}</div>
                   </>
                 )}
               </div>
